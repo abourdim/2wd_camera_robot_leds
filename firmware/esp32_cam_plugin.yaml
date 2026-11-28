@@ -44,6 +44,12 @@
 #   Sumo       circles until a micro switch touches the other robot, then pushes
 #   Morse      the switch is a Morse key (letters on the OLED); text typed on the
 #              web page is sent with the buzzer and the RGB LEDs
+#   Max power  battery test: every load on (camera + decode on both cores,
+#              all LEDs white/on, OLED all white, wheels at the Speed slider cycling
+#              forward / left / right / back every 5 s,
+#              optional buzzer)
+#              until the battery dies. The run time is saved every minute and
+#              shown at the next boot ("Last max-power run").
 #   Clock face internet time on the OLED (with the eyes: 15 s eyes, 5 s clock);
 #              night light: warm RGB glow when the room goes dark
 #   OLED eyes: robot eyes that blink, look where the board drives and show a
@@ -118,6 +124,17 @@ esphome:
       - rtttl.play: "boot:d=16,o=6,b=200:c,g"
       - script.execute: selftest
       - script.execute: cam_boot_recover
+      - lambda: |-
+          if (id(bt_running)) {                       // the board died during the test
+            id(bt_last) = id(bt_minutes);
+            id(bt_last_how) = 0;
+            id(bt_running) = false;
+            id(oled_hold_until) = millis() + 30000;
+            id(oled).show_page(id(page_battery));
+            id(buzzer).play("bt:d=8,o=6,b=160:c,e,g,c7");
+            ESP_LOGW("battery", "Last max-power run: %d h %02d min (battery died)", id(bt_last) / 60, id(bt_last) % 60);
+          }
+          id(bt_result_publish).execute();
 
 esp32:
   board: esp32cam
@@ -126,6 +143,9 @@ esp32:
     type: arduino
 
 psram:   # AI-Thinker 4 MB PSRAM (uses GPIO16, left free on this board)
+
+preferences:
+  flash_write_interval: 1min   # the battery test counter is saved at this rate
 
 logger:
   baud_rate: 0             # GPIO1/3 are the I2C bus; logs go to the web page / API
@@ -305,6 +325,25 @@ globals:
     initial_value: "false"
   - id: photo_count
     type: int
+    initial_value: "0"
+  - id: bt_running         # Max power test in progress (kept in flash: a reboot = the battery died)
+    type: bool
+    restore_value: true
+    initial_value: "false"
+  - id: bt_minutes         # minutes of the running test (kept in flash, written every minute)
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: bt_last            # result of the last finished test, minutes (-1 = none)
+    type: int
+    restore_value: true
+    initial_value: "-1"
+  - id: bt_last_how        # 0 = the battery died, 1 = stopped by hand
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: bt_start_ms        # millis() when the test started (this boot)
+    type: uint32_t
     initial_value: "0"
   - id: sumo_t0            # Sumo: round start
     type: uint32_t
@@ -535,6 +574,27 @@ display:
             it.printf(0, 32, id(f12), "%s", id(pt_lines)[2].c_str());
             it.printf(0, 48, id(f12), "%s", id(pt_lines)[3].c_str());
           }
+      - id: page_power
+        lambda: |-
+          // Max power test: every pixel on draws the most current from the OLED
+          const int W = it.get_width(), H = it.get_height();
+          it.filled_rectangle(0, 0, W, H);
+          it.filled_rectangle(6, H / 2 - 15, W - 12, 30, COLOR_OFF);
+          const uint32_t s = (millis() - id(bt_start_ms)) / 1000;
+          it.printf(W / 2, H / 2 - 14, id(f12), COLOR_ON, TextAlign::TOP_CENTER, "MAX POWER %u:%02u:%02u",
+                    (unsigned) (s / 3600), (unsigned) ((s / 60) % 60), (unsigned) (s % 60));
+          it.printf(W / 2, H / 2 + 1, id(f12), COLOR_ON, TextAlign::TOP_CENTER, "%d min  motors %d%%",
+                    id(bt_minutes), (int) id(speed_pct).state);
+      - id: page_battery
+        lambda: |-
+          bool tall = it.get_height() > 32;
+          it.print(0, 0, id(f12), "Last max-power run");
+          if (id(bt_last) < 0) { it.print(0, 16, id(f12), "none yet"); return; }
+          it.printf(0, 16, id(f12), "%d h %02d min", id(bt_last) / 60, id(bt_last) % 60);
+          if (tall) {
+            it.print(0, 32, id(f12), id(bt_last_how) == 0 ? "until power off" : "stopped by hand");
+            it.print(0, 48, id(f12), "+/- 1 min");
+          }
       - id: page_health
         lambda: |-
           bool tall = it.get_height() > 32;
@@ -746,7 +806,8 @@ interval:
             id(oled).show_next_page();
             auto *p = id(oled).get_active_page();
             if (p == id(page_viewfinder) || p == id(page_test) || p == id(page_photo) ||
-                p == id(page_eyes) || p == id(page_morse)) continue;
+                p == id(page_eyes) || p == id(page_morse) || p == id(page_power)) continue;
+            if (p == id(page_battery) && id(bt_last) < 0) continue;
             if (p == id(page_clock) && !clock_ok) continue;
             break;
           }
@@ -816,6 +877,15 @@ interval:
             c.perform();
           }
 
+  # Max power test: count minutes (saved to flash at flash_write_interval)
+  - interval: 1min
+    then:
+      - lambda: |-
+          if (id(demo_mode) != 7 || !id(bt_running)) return;
+          id(bt_minutes) += 1;
+          id(bt_now).publish_state(id(bt_minutes));
+          ESP_LOGI("battery", "Max power test: %d min", id(bt_minutes));
+
   # Night light: warm glow on the RGB LEDs after 10 s of darkness
   - interval: 2s
     then:
@@ -834,7 +904,7 @@ interval:
             if (l > thr || id(peek_covered)) { dark_since = 0; return; }
             if (dark_since == 0) dark_since = now;
             if (now - dark_since < 10000) return;
-            if (id(dance).is_running() || id(guard_alarm).is_running() || id(photo_booth_run).is_running() ||
+            if (id(demo_mode) == 7 || id(dance).is_running() || id(guard_alarm).is_running() || id(photo_booth_run).is_running() ||
                 demo::morse::sending_index >= 0) return;
             id(night_on) = true;
             bright_since = 0;
@@ -862,7 +932,8 @@ interval:
           const uint32_t now = millis();
           const bool morse_on = id(morse_key).state || demo::morse::sending_index >= 0;
           display::DisplayPage *want = nullptr;
-          if (morse_on) want = id(page_morse);
+          if (id(demo_mode) == 7) want = id(page_power);
+          else if (morse_on) want = id(page_morse);
           else if (id(eyes_switch).state)
             want = (id(clock_switch).state && id(sntp_time).now().is_valid() && (now / 1000) % 20 >= 15)
                        ? id(page_clock) : id(page_eyes);
@@ -871,6 +942,12 @@ interval:
           if (want != nullptr && now >= id(oled_hold_until) && id(oled).get_active_page() != want) {
             id(oled).show_page(want);
             id(oled).update();
+            return;
+          }
+          // max power: redraw the timer once a second
+          static uint32_t last_pw = 0;
+          if (id(oled).get_active_page() == id(page_power)) {
+            if (now - last_pw >= 1000) { last_pw = now; id(oled).update(); }
             return;
           }
           // clock: redraw once a second
@@ -908,7 +985,7 @@ interval:
           const uint32_t now = millis();
           const int mode = id(demo_mode);
           // camera frames for the viewfinder, the guard dog and the production test
-          if (id(vf_switch).state || mode == 3 || mode == 4 || id(pt_running) || id(photo_pending) ||
+          if (id(vf_switch).state || mode == 3 || mode == 4 || mode == 7 || id(pt_running) || id(photo_pending) ||
               (id(eyes_switch).state && id(eyes_follow).state))
             id(cam).request_image(camera::WEB_REQUESTER);
           if (mode == 0) return;
@@ -1076,6 +1153,23 @@ interval:
                 if (now - id(demo_t0) > id(demo_span)) next(1, rnd(600, 1200));
                 break;
             }
+          } else if (mode == 7) {                           // ---- Max power (battery test)
+            // Wheels at the Speed slider (live), cycling forward > left > right > back, 5 s each:
+            // every change of direction adds the start-up surge of a reversing motor.
+            static const float dirs[4][2] = {{0, 1}, {-1, 0}, {1, 0}, {0, -1}};
+            const int step = (int) (((now - id(bt_start_ms)) / 5000) % 4);
+            go(dirs[step][0], dirs[step][1]);              // also feeds the drive watchdog
+            static uint32_t last_load = 0;
+            if (now - last_load > 5000) {                   // re-assert the loads every 5 s
+              last_load = now;
+              auto c = id(rgb_chain).turn_on();
+              c.set_effect("None"); c.set_rgb(1, 1, 1); c.set_brightness(1.0); c.set_transition_length(0);
+              c.perform();
+              for (auto *l : id(bar_y)) if (!l->remote_values.is_on()) { auto d = l->turn_on(); d.perform(); }
+              for (auto *l : id(bar_g)) if (!l->remote_values.is_on()) { auto d = l->turn_on(); d.perform(); }
+              if (id(mp_buzzer).state) { id(buzzer_out).update_frequency(2000); id(buzzer_out).set_level(0.5); }
+              else id(buzzer_out).set_level(0);
+            }
           } else if (mode == 3) {                           // ---- Guard dog
             if (now < id(guard_armed_at) || id(guard_alarm).is_running()) return;
             if (demo::motion_score > id(guard_sens).state) {
@@ -1172,6 +1266,16 @@ script:
             - delay: 250ms
       - script.execute: leds_give_back
       - script.execute: stop_all
+
+  # ------------------------------------------------------------ battery test result
+  - id: bt_result_publish
+    then:
+      - lambda: |-
+          if (id(bt_last) < 0) { id(bt_result).publish_state("none yet"); return; }
+          char b[64];
+          snprintf(b, sizeof(b), "%d h %02d min (%s)", id(bt_last) / 60, id(bt_last) % 60,
+                   id(bt_last_how) == 0 ? "until power off" : "stopped by hand");
+          id(bt_result).publish_state(b);
 
   # ------------------------------------------------------------ switch click
   - id: sw_click_action
@@ -1512,6 +1616,15 @@ script:
 # ---------------------------------------------------------------- Controls
 button:
   - platform: template
+    name: "Max power test: start"
+    web_server: { sorting_group_id: g_health, sorting_weight: 19 }
+    icon: mdi:lightning-bolt
+    on_press:
+      - lambda: |-
+          auto c = id(demo_sel).make_call();
+          c.set_option("Max power ⚡");
+          c.perform();
+  - platform: template
     name: "Turtle: run"
     web_server: { sorting_group_id: g_turtle, sorting_weight: 3 }
     icon: mdi:play
@@ -1833,25 +1946,53 @@ select:
     web_server: { sorting_group_id: g_demo, sorting_weight: 1 }
     icon: mdi:robot-happy
     optimistic: true
-    options: ["Off", "Explorer 🤖", "Moth 🦋", "Guard dog 🚨", "Follow 👋", "Turtle 🐢", "Sumo 🥊"]
+    options: ["Off", "Explorer 🤖", "Moth 🦋", "Guard dog 🚨", "Follow 👋", "Turtle 🐢", "Sumo 🥊", "Max power ⚡"]
     initial_option: "Off"      # never restored: the board starts still
     on_value:
       - lambda: |-
           const int prev = id(demo_mode);
           id(demo_mode) = (int) i;
           id(demo_state) = 0;
-          // Sumo pushes at 100 %; give the Speed slider back afterwards
-          if (prev == 6 && i != 6 && id(sumo_saved_speed) >= 0) {
+          // Sumo runs at 100 %; give the Speed slider back afterwards
+          // (Max power follows the Speed slider live, so you set its motor load)
+          const bool full_prev = prev == 6, full_now = i == 6;
+          if (full_prev && (int) i != prev && id(sumo_saved_speed) >= 0) {
             auto c = id(speed_pct).make_call(); c.set_value(id(sumo_saved_speed)); c.perform();
             id(sumo_saved_speed) = -1;
           }
-          if (i == 6) {
+          if (full_now) {
             if (id(sumo_saved_speed) < 0) id(sumo_saved_speed) = id(speed_pct).state;
             auto c = id(speed_pct).make_call(); c.set_value(100); c.perform();
+          }
+          if (i == 6) {
             id(sumo_t0) = millis();
             id(buzzer).play("sumo:d=4,o=5,b=60:c,c,c,2c6");
           }
           if (prev == 5 && i != 5) id(drive).execute(0.0f, 0.0f);
+          // Max power battery test: start / stop
+          if (i == 7 && prev != 7) {
+            id(bt_running) = true;
+            id(bt_minutes) = 0;
+            id(bt_start_ms) = millis();
+            id(bt_now).publish_state(0);
+            id(leds_take).execute();
+            id(bar_paused) = true;
+            global_preferences->sync();                  // the "running" flag must be in flash now
+            ESP_LOGW("battery", "Max power test started: leave it until the board powers off");
+          }
+          if (prev == 7 && i != 7) {
+            if (id(bt_running)) {                        // stopped by hand
+              id(bt_last) = id(bt_minutes);
+              id(bt_last_how) = 1;
+              id(bt_running) = false;
+              global_preferences->sync();
+              id(bt_result_publish).execute();
+            }
+            id(buzzer_out).set_level(0);
+            id(bar_mask) = -1;
+            id(bar_paused) = false;
+            id(leds_give_back).execute();
+          }
           id(demo_t0) = millis();
           id(demo_span) = 4000;
           id(demo_dir) = 1;
@@ -1862,9 +2003,10 @@ select:
           id(drive).execute(0.0f, 0.0f);
           demo::track_reset = true;
           static const char *msg[] = {"Ready", "Explorer: go!", "Moth: seeking light", "Guard: arming 5 s",
-                                      "Follow: wave at me", "Turtle: running", "SUMO! 3.. 2.. 1.."};
-          id(test_msg) = msg[i < 7 ? i : 0];
-          ESP_LOGI("demo", "Demo mode: %s", msg[i < 7 ? i : 0]);
+                                      "Follow: wave at me", "Turtle: running", "SUMO! 3.. 2.. 1..",
+                                      "Max power test"};
+          id(test_msg) = msg[i < 8 ? i : 0];
+          ESP_LOGI("demo", "Demo mode: %s", msg[i < 8 ? i : 0]);
   - platform: template
     id: bar_mode_sel
     name: "LED bar mode"
@@ -1936,6 +2078,13 @@ select:
           }
 
 switch:
+  - platform: template
+    id: mp_buzzer
+    name: "Max power: buzzer"          # 2 kHz tone the whole test
+    web_server: { sorting_group_id: g_health, sorting_weight: 22 }
+    icon: mdi:volume-high
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
   - platform: template
     id: morse_key
     name: "Morse key (switch)"
@@ -2199,7 +2348,7 @@ binary_sensor:
       # Bumper: a micro switch hit while driving stops the motors at once
       - if:
           condition:
-            lambda: "return id(demo_mode) != 1 && id(demo_mode) != 6 && id(sw_bumper).state && (id(cur_l) != 0 || id(cur_r) != 0);"
+            lambda: "return id(demo_mode) != 1 && id(demo_mode) != 6 && id(demo_mode) != 7 && id(sw_bumper).state && (id(cur_l) != 0 || id(cur_r) != 0);"
           then:
             - logger.log: { level: WARN, format: "Switch hit while driving: stop" }
             - script.execute: stop_all
@@ -2246,6 +2395,14 @@ binary_sensor:
 
 # ---------------------------------------------------------------- Health
 sensor:
+  - platform: template
+    id: bt_now
+    name: "Max power test minutes"
+    web_server: { sorting_group_id: g_health, sorting_weight: 23 }
+    icon: mdi:timer-outline
+    unit_of_measurement: "min"
+    accuracy_decimals: 0
+    update_interval: never
   - platform: template
     id: light_lvl
     name: "Light level"
@@ -2325,6 +2482,12 @@ text:
 
 text_sensor:
   - platform: template
+    id: bt_result
+    name: "Last max-power run"
+    web_server: { sorting_group_id: g_health, sorting_weight: 20 }
+    icon: mdi:battery-clock
+    update_interval: never
+  - platform: template
     id: turtle_status
     name: "Turtle status"
     web_server: { sorting_group_id: g_turtle, sorting_weight: 7 }
@@ -2384,11 +2547,12 @@ esp32_camera:
           return;
         }
         // Viewfinder (~4 fps) and motion tracking (~3 fps) share one decode
-        const bool want_vf = id(vf_switch).state;
+        const bool max_power = id(demo_mode) == 7;            // decode every frame, full size
+        const bool want_vf = id(vf_switch).state || max_power;
         const bool want_track = id(demo_mode) == 4 || (id(eyes_switch).state && id(eyes_follow).state);
         static uint32_t last_dec = 0;
         if (!want_vf && !want_track) return;
-        if (now - last_dec < (want_vf ? 250u : 300u)) return;
+        if (!max_power && now - last_dec < (want_vf ? 250u : 300u)) return;
         last_dec = now;
         const bool still = id(cur_l) == 0 && id(cur_r) == 0 && !id(peek_covered);
         if (!demo::submit(image.data, image.length, want_vf ? demo::JOB_VIEWFINDER : demo::JOB_TRACK, still)) return;

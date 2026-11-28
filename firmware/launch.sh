@@ -4,7 +4,7 @@
 #   ./launch.sh            show the menu
 #   ./launch.sh <step>     run one step directly, for example: ./launch.sh compile
 #
-# Steps: check install wifi config compile usb ota logs open test clean all prodtest demo help
+# Steps: check install wifi config compile usb ota logs open test clean all prodtest demo battery help
 #
 # Every command is printed (after a ▶) before it runs, so you can see
 # exactly what the computer is doing.
@@ -477,7 +477,10 @@ do_test() {
   fi
 }
 
-urlenc() { printf '%s' "$1" | sed 's/%/%25/g; s/ /%20/g; s/:/%3A/g; s/=/%3D/g'; }
+urlenc() {   # urlenc "text": percent-encode for a URL (spaces, ':', '/', emoji ...)
+  "$(esphome_python)" -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$1" 2>/dev/null \
+    || printf '%s' "$1" | sed 's/%/%25/g; s/ /%20/g; s/:/%3A/g; s/=/%3D/g'
+}
 
 do_prodtest() {
   title "🏭 Production test"
@@ -502,7 +505,7 @@ do_prodtest() {
 do_demo() {
   title "🎮 Demo mode"
   ask_board
-  local modes=("Off" "Explorer 🤖" "Moth 🦋" "Guard dog 🚨" "Follow 👋" "Turtle 🐢" "Sumo 🥊") m
+  local modes=("Off" "Explorer 🤖" "Moth 🦋" "Guard dog 🚨" "Follow 👋" "Turtle 🐢" "Sumo 🥊" "Max power ⚡") m
   info "Explorer drives alone, Moth follows light, Guard dog watches the camera,"
   info "Follow turns to your hand, Turtle runs the web page program, Sumo pushes."
   select m in "${modes[@]}"; do [ -n "$m" ] && break; done
@@ -513,6 +516,60 @@ do_demo() {
   else
     bad "No answer from $BOARD"; return 1
   fi
+}
+
+# Battery test: start "Max power", then log the board every 30 s until it stops answering.
+do_battery() {
+  title "🔋 Battery test (max power until power off)"
+  ask_board
+  command -v curl >/dev/null 2>&1 || { bad "curl is needed"; return 1; }
+  local st
+  get_state() { curl -s -m 5 "http://$BOARD/$1" | sed -n 's/.*"state":"\([^"]*\)".*/\1/p'; }
+  st="$(get_state "text_sensor/Last%20max-power%20run")"
+  [ -n "$st" ] && info "Last result stored on the board: $st"
+  cat <<EOF
+  ${BOLD}${WHITE}Before you start:${OFF}
+  ${YELLOW}  1. Charge with the board switched OFF (U6) until the TP4056 LED is green.
+     2. Unplug USB-C, switch the board ON, wait for the IP on the OLED.
+     3. LIFT THE ROBOT: the wheels run the whole test, forward, left, right, back,
+        5 s each, at the Speed slider (Drive group, 20-100 %, change it any time).
+        Optional: "Max power: buzzer" on the web page, and http://$BOARD:8080
+        open on a PC to load the Wi-Fi too.
+     4. Keep this PC awake. Stop the test any time with Ctrl+C (the board keeps going).${OFF}
+EOF
+  ask_yes "Start the max power test now?" || return 0
+  show_cmd curl -X POST "http://$BOARD/select/Demo%20mode/set?option=Max%20power%20%E2%9A%A1"
+  curl -s -f -m 5 -X POST -d "" "http://$BOARD/select/Demo%20mode/set?option=$(urlenc "Max power ⚡")" >/dev/null \
+    || { bad "No answer from $BOARD"; return 1; }
+  local log; log="battery_$(date +%Y%m%d_%H%M).csv"
+  echo "time,elapsed_s,uptime_s,test_min,rssi_dbm,temp_c" > "$log"
+  ok "Test started. Logging every 30 s to $log"
+  local t0 now el up mins rssi temp miss=0 last_ok=0
+  t0=$(date +%s)
+  while true; do
+    now=$(date +%s); el=$(( now - t0 ))
+    up="$(curl -s -m 5 "http://$BOARD/sensor/Uptime" | sed -n 's/.*"value":\([0-9.]*\).*/\1/p')"
+    if [ -n "$up" ]; then
+      miss=0; last_ok=$el
+      mins="$(get_state "sensor/Max%20power%20test%20minutes" | sed 's/ min//')"
+      rssi="$(get_state "sensor/Wi-Fi%20RSSI" | sed 's/ dBm//')"
+      temp="$(get_state "sensor/ESP32%20temperature" | sed 's/ .*//')"
+      echo "$(date +%F\ %T),$el,${up%.*},$mins,$rssi,$temp" >> "$log"
+      printf '\r  %s⏱  %02d:%02d:%02d  board up %ss  saved %s min  %s dBm  %s °C   %s' "$CYAN" \
+        $((el / 3600)) $(((el / 60) % 60)) $((el % 60)) "${up%.*}" "${mins:-?}" "${rssi:-?}" "${temp:-?}" "$OFF"
+    else
+      miss=$((miss + 1))
+      echo "$(date +%F\ %T),$el,,,," >> "$log"
+      printf '\r  %s… no answer (%d)%s                                        ' "$YELLOW" "$miss" "$OFF"
+      if [ $miss -ge 4 ]; then
+        echo
+        ok "The board stopped answering. Runtime on battery: $((last_ok / 3600)) h $(((last_ok / 60) % 60)) min (± 30 s)"
+        info "Log: $log  ·  After recharging, the board shows its own count under 'Last max-power run'."
+        return 0
+      fi
+    fi
+    sleep 30
+  done
 }
 
 do_clean() {
@@ -532,7 +589,7 @@ do_all() {
 
 do_help() {
   printf 'Usage: %s [step]\n\n' "$0"
-  printf 'Steps: check install wifi config compile usb ota logs open test clean all prodtest demo\n'
+  printf 'Steps: check install wifi config compile usb ota logs open test clean all prodtest demo battery\n'
   printf 'Without a step, a menu is shown. Set BOARD_IP to skip typing the address, PORT to pick the USB port.\n'
 }
 
@@ -564,6 +621,7 @@ menu() {
     printf '  %s12%s  🚀 All (install > compile > flash > logs)\n' "$RED$BOLD" "$OFF"
     printf '  %s13%s  🏭 Production test\n'    "$GREEN$BOLD"   "$OFF"
     printf '  %s14%s  🎮 Demo mode\n'          "$YELLOW$BOLD"  "$OFF"
+    printf '  %s15%s  🔋 Battery test (max power until power off)\n' "$GREEN$BOLD" "$OFF"
     printf '  %s 0%s  👋 Quit\n\n'             "$WHITE$BOLD"   "$OFF"
     local c
     read -r -p "${BOLD}  Pick a number: ${OFF}" c
@@ -571,7 +629,7 @@ menu() {
       1) do_check ;;   2) do_install ;; 3) do_wifi ;;  4) do_config ;;
       5) do_compile ;; 6) do_usb ;;     7) do_ota ;;   8) do_logs ;;
       9) do_open ;;   10) do_test ;;   11) do_clean ;; 12) do_all ;;
-      13) do_prodtest ;; 14) do_demo ;;
+      13) do_prodtest ;; 14) do_demo ;; 15) do_battery ;;
       0|q|Q) printf '\n  👋 Bye! Have fun with your board!\n\n'; exit 0 ;;
       *) bad "Pick a number from the list" ;;
     esac
@@ -595,6 +653,7 @@ case "${1:-}" in
   all)     do_all ;;
   prodtest) do_prodtest ;;
   demo)    do_demo ;;
+  battery) do_battery ;;
   help|-h|--help) do_help ;;
   *) bad "Unknown step: $1"; do_help; exit 1 ;;
 esac
