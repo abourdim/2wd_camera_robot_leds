@@ -189,12 +189,16 @@ need_secrets() {
   fi
 }
 
-# Firmware built by PlatformIO, only if newer than the config and the Wi-Fi
-# settings (so a Wi-Fi change always triggers a new build).
+# Firmware built by PlatformIO, only if newer than every source file: the
+# config, the Wi-Fi settings and the included files (demo.h, drive.js, ...).
 firmware_file() {
-  local f=".esphome/build/$NAME/.pioenvs/$NAME/firmware.factory.bin"
+  local f=".esphome/build/$NAME/.pioenvs/$NAME/firmware.factory.bin" src
   [ -f "$f" ] || f=".esphome/build/$NAME/.pioenvs/$NAME/firmware.bin"
-  [ -f "$f" ] && [ "$f" -nt "$YAML" ] && { [ ! -f secrets.yaml ] || [ "$f" -nt secrets.yaml ]; } && echo "$f"
+  [ -f "$f" ] || return 1
+  for src in "$YAML" secrets.yaml *.h *.js *.webp; do
+    [ -f "$src" ] && [ "$src" -nt "$f" ] && return 1
+  done
+  echo "$f"
 }
 
 # USB serial adapters only (skips Intel AMT, Bluetooth and built-in COM ports)
