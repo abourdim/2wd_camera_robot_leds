@@ -30,8 +30,10 @@ button { font: inherit; }
 
 header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-block: 14px 10px; }
 header.top h1 { font-size: 1.45rem; letter-spacing: -.01em; }
-header.top h1 small { font-family: var(--body); font-weight: 500; font-size: .85rem; color: var(--muted); margin-left: 8px; }
-.steps { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+header.top h1 small { font-family: var(--body); font-weight: 500; font-size: .85rem; color: var(--muted); margin-inline-start: 8px; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg.lang { margin-inline-start: auto; }
+.seg.lang button { padding: 5px 10px; font-size: .85rem; }
 .step { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 99px;
   border: 1px solid var(--line); color: var(--muted); }
 .step.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
@@ -55,7 +57,7 @@ header.top h1 small { font-family: var(--body); font-weight: 500; font-size: .85
 .mat { position: relative; border-radius: 14px; overflow: hidden; background-color: var(--mat);
   background-image: linear-gradient(var(--mat-grid) 1px, transparent 1px), linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px);
   background-size: 24px 24px; touch-action: none; height: min(78vh, 780px); min-height: 380px; }
-.mat svg { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+.mat svg { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; direction: ltr; }   /* board text stays left-to-right in Arabic */
 .mat svg.panning { cursor: grabbing; }
 .hintbar { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; justify-content: center; pointer-events: none; }
 .hintbar span { background: rgba(10, 20, 26, .82); color: #eef4f7; padding: 7px 12px; border-radius: 8px; font-size: .9rem; max-width: 100%; }
@@ -99,7 +101,7 @@ header.top h1 small { font-family: var(--body); font-weight: 500; font-size: .85
 .info { font-size: .9rem; color: var(--ink); }
 .info .tip { color: var(--muted); margin-top: 4px; }
 .info .acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-.tray .scroll { max-height: min(54vh, 560px); overflow: auto; padding-right: 2px; }
+.tray .scroll { max-height: min(54vh, 560px); overflow: auto; padding-inline-end: 2px; }
 @media (max-width: 860px) { .tray .scroll { max-height: none; } }
 
 /* report */
@@ -114,19 +116,24 @@ header.top h1 small { font-family: var(--body); font-weight: 500; font-size: .85
 .row b { font-weight: 600; }
 .row .d { color: var(--muted); font-size: .9rem; }
 .ref { font-family: var(--mono); color: var(--accent); cursor: pointer; text-decoration: underline dotted; border: 0; background: none; padding: 0; }
-.usb { margin-left: auto; }
-.issues { margin: 8px 0 0; padding-left: 18px; }
+.usb { margin-inline-start: auto; }
+.issues { margin: 8px 0 0; padding-inline-start: 18px; }
 .issues li { margin: 4px 0; }
 .note { color: var(--muted); font-size: .85rem; }
 footer { color: var(--muted); font-size: .82rem; padding-block: 0 24px; }
 </style>
 
 <header class="top">
-  <h1>ESP32-CAM v5 Assembly Bench <small>practise building the plugin board before you solder it</small></h1>
+  <h1><span data-t="title">ESP32-CAM v5 Assembly Bench</span> <small data-t="subtitle">practise building the plugin board before you solder it</small></h1>
+  <div class="seg lang" role="group" aria-label="Language">
+    <button data-lang="en" aria-pressed="false">EN</button>
+    <button data-lang="fr" aria-pressed="false">FR</button>
+    <button data-lang="ar" aria-pressed="false">عربي</button>
+  </div>
   <div class="steps" aria-label="Steps">
-    <span class="step on" id="st1">1 · Place the parts</span>
-    <span class="step" id="st2">2 · Check</span>
-    <span class="step" id="st3">3 · Power on</span>
+    <span class="step on" id="st1" data-t="st1">1 · Place the parts</span>
+    <span class="step" id="st2" data-t="st2">2 · Check</span>
+    <span class="step" id="st3" data-t="st3">3 · Power on</span>
   </div>
 </header>
 
@@ -134,54 +141,54 @@ footer { color: var(--muted); font-size: .82rem; padding-block: 0 24px; }
   <section class="boardpane">
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Board side">
-        <button id="sideF" aria-pressed="true">Top side</button>
-        <button id="sideB" aria-pressed="false">Bottom side</button>
+        <button id="sideF" aria-pressed="true" data-t="sideF">Top side</button>
+        <button id="sideB" aria-pressed="false" data-t="sideB">Bottom side</button>
       </div>
-      <label class="kit"><input type="checkbox" id="kit" checked> Workshop kit: small SMD parts already soldered</label>
+      <label class="kit"><input type="checkbox" id="kit" checked> <span data-t="kit">Workshop kit: small SMD parts already soldered</span></label>
       <span class="spacer"></span>
-      <button class="btn" id="checkBtn">Check my board</button>
-      <button class="btn primary" id="powerBtn">⚡ Power on</button>
+      <button class="btn" id="checkBtn" data-t="check">Check my board</button>
+      <button class="btn primary" id="powerBtn" data-t="power">⚡ Power on</button>
     </div>
     <div class="mat" id="mat">
-      <svg id="board" aria-label="The bare ESP32-CAM plugin board v5"></svg>
+      <svg id="board" aria-label="ESP32-CAM plugin board v5"></svg>
       <div class="zoom">
-        <button id="zin" aria-label="Zoom in">+</button>
-        <button id="zout" aria-label="Zoom out">−</button>
-        <button id="zfit" aria-label="Show the whole board">⤢</button>
+        <button id="zin" aria-label="+">+</button>
+        <button id="zout" aria-label="−">−</button>
+        <button id="zfit" aria-label="⤢">⤢</button>
       </div>
-      <div class="hintbar"><span id="hint">Pick a part in the tray, then tap its place on the board.</span></div>
+      <div class="hintbar"><span id="hint"></span></div>
     </div>
     <section class="report" id="report" hidden>
-      <h2><span id="repTitle">Power-on test</span> <span class="verdict" id="verdict"></span>
-        <button class="btn usb" id="usbBtn">🔌 Plug in USB-C</button></h2>
+      <h2><span id="repTitle"></span> <span class="verdict" id="verdict"></span>
+        <button class="btn usb" id="usbBtn"></button></h2>
       <div class="rows" id="rows"></div>
     </section>
   </section>
 
   <aside class="tray">
     <div class="card">
-      <h2>Your board <span class="count" id="progTxt">0 / 0</span></h2>
+      <h2><span data-t="yourBoard">Your board</span> <span class="count" id="progTxt">0 / 0</span></h2>
       <div class="meter"><i id="progBar"></i></div>
-      <div class="info" id="info" style="margin-top:10px">Tap a part below. The places where it fits light up on the board.</div>
+      <div class="info" id="info" style="margin-top:10px"></div>
     </div>
     <div class="card">
-      <h2>Parts tray</h2>
+      <h2 data-t="tray">Parts tray</h2>
       <div class="scroll" id="tray"></div>
     </div>
     <div class="card">
-      <h2>Teacher</h2>
+      <h2 data-t="teacher">Teacher</h2>
       <div class="info">
         <div class="acts" style="margin-top:0">
-          <button class="btn" id="fillBtn">Fill correctly</button>
-          <button class="btn" id="breakBtn">Break something</button>
-          <button class="btn" id="resetBtn">Start again</button>
+          <button class="btn" id="fillBtn" data-t="fill">Fill correctly</button>
+          <button class="btn" id="breakBtn" data-t="break">Break something</button>
+          <button class="btn" id="resetBtn" data-t="reset">Start again</button>
         </div>
-        <div class="tip" id="teachTip">“Break something” hides one realistic mistake in a finished board. Power it on and find it.</div>
+        <div class="tip" id="teachTip"></div>
       </div>
     </div>
   </aside>
 </main>
-<footer>Board, pads and positions come from the real KiCad files of the ESP32-CAM plugin board v5. The power-on test follows its real circuit: which resistor feeds which LED, the NeoPixel chain D3 → D2 → D1 → D4, the I²C bus, the power path and the charger.</footer>
+<footer data-t="footer">Board, pads and positions come from the real KiCad files of the ESP32-CAM plugin board v5.</footer>
 
 <!-- Board data, embedded so the page also works when opened straight from disk (file://).
      Written by tools/make_bench_data.py between the two markers. -->
@@ -195,22 +202,359 @@ const NS = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
 let D, BX0, BY0, BX1, BY1, BW, BH, SL = {}, PT = {};
 const KIT_CLASSES = new Set(["p0805", "soic16", "so8", "sot23", "usbc"]);
-const st = { kit: true, side: "F", placed: {}, jp: { JP1: false, JP2: false }, selPart: null, selRef: null, report: false, usb: false, broken: null };
+const st = { kit: true, side: "F", placed: {}, jp: { JP1: false, JP2: false }, selPart: null, selRef: null, report: false, usb: false, broken: null, lang: "en" };
 
-// ------------------------------------------------------------------ helpers
+// ================================================================== texts (en / fr / ar)
+const R = (ref) => `<button class="ref" data-ref="${ref}">${ref}</button>`;
+const RS = (refs) => refs.map(R).join(", ");
+const TXT = {
+en: {
+  title: "ESP32-CAM v5 Assembly Bench", subtitle: "practise building the plugin board before you solder it",
+  st1: "1 · Place the parts", st2: "2 · Check", st3: "3 · Power on",
+  sideF: "Top side", sideB: "Bottom side", kit: "Workshop kit: small SMD parts already soldered",
+  check: "Check my board", power: "⚡ Power on", yourBoard: "Your board", tray: "Parts tray", teacher: "Teacher",
+  fill: "Fill correctly", break: "Break something", reset: "Start again",
+  footer: "Board, pads and positions come from the real KiCad files of the ESP32-CAM plugin board v5. The power-on test follows its real circuit: which resistor feeds which LED, the NeoPixel chain D3 → D2 → D1 → D4, the I²C bus, the power path and the charger.",
+  partsN: (d, t) => `${d} / ${t} parts`,
+  hintStart: "Pick a part in the tray, then tap its place on the board.",
+  infoStart: "Tap a part below. The places where it fits light up on the board.",
+  hintPick: (l) => `Now tap a highlighted place for: ${l}.`,
+  noFit: (l, r) => `${l} does not fit in ${r}. Try a highlighted place.`,
+  placedTurn: (r) => `${r} placed. Check its direction: tap “Turn it” if the marks do not match.`,
+  placed: (r) => `${r} placed.`, emptyPick: (r) => `${r} is empty. Pick a part in the tray first.`, empty: (r) => `${r}: empty place.`,
+  pre: "(pre-soldered)", turn: "↻ Turn it", remove: "✕ Take it off",
+  free: (n, o, side) => `${n} free place${n === 1 ? "" : "s"} for this kind of part on this side${o ? `, ${o} on the ${side} side` : ""}.`,
+  sideName: { F: "top", B: "bottom" },
+  jp: (r, closed) => `<b class="mono">${r}</b> · solder jumper, now <b>${closed ? "closed" : "open"}</b>.`,
+  jp2: "JP2 joins the battery line straight to 3.3 V. Leave it open!", jp1: "JP1 joins the ESP32-CAM's extra GND pin to ground. Open or closed both work.",
+  jpAdd: "Add a solder blob", jpDel: "Remove the solder",
+  teachTip: "“Break something” hides one realistic mistake in a finished board. Power it on and find it.",
+  teachHidden: (r) => `One mistake is hidden in this board. Power it on and use the report to find it. (Teacher: it is at ${r}.)`,
+  hintBroken: "A mistake is hidden somewhere. Press ⚡ Power on and investigate.",
+  hintFilled: "Every part is placed correctly. Try ⚡ Power on, or “Break something”.",
+  noData: "The board data is missing: run tools/make_bench_data.py, or open the page from a web server.",
+  groups: ["Lights", "Modules", "Chips", "Sound & switches", "Power & connectors", "Small SMD parts"],
+  label: {
+    res: (p) => `Resistor ${ohms(p.ohm)}`, cap: (p) => `Capacitor ${capVal(p)}`, led0805: (p) => `LED 0805 ${p.color === "red" ? "red" : "green"}`,
+    led3: (p) => `LED 3 mm ${p.color}`, rgb: () => "RGB LED TX1812 (NeoPixel)", ecap: () => "Electrolytic 470 µF 10 V",
+    ic: (p) => ({ L9110: "L9110 motor driver", TP4056: "TP4056 charger", PCF8574A: "PCF8574A expander", AP2112: "AP2112K 3.3 V regulator" }[p.chip]),
+    term: () => "Screw terminal, 2 pins", usbc: () => "USB-C socket (power)", jst: () => "JST-PH battery socket", buzzer: () => "Buzzer 12 mm",
+    tact: () => "Push button (BOOT)", micro: () => "Micro switch (bumper)", slide: () => "Power switch", oled: () => "OLED 0.96\" module", esp32: () => "ESP32-CAM module",
+  },
+  tips: {
+    res: (p) => `SMD resistors carry a 3-digit code: ${p.mark} = ${p.mark.slice(0, 2)} followed by ${p.mark[2]} zero(s) ohms. No direction.`,
+    cap: () => "Ceramic capacitors have no marking and no direction. Keep them in their labelled strip so you know the value.",
+    led0805: () => "The green line on the LED marks the cathode (−). It goes to the side marked on the board.",
+    led3: () => "The flat side of the LED and its short leg are the cathode (−). They go to the square pad.",
+    rgb: () => "Turn it until the cut corner sits on the corner marked on the board (pin 1). Four ways fit, only one is right.",
+    ecap: () => "The grey stripe with “−” is the negative side. The “+” on the board marks the other pad. Backwards, it can pop.",
+    ic: () => "Find the dot on the chip (pin 1). It goes to the dot or notch printed next to pin 1 on the board.",
+    term: () => "Screw terminal: the openings face the edge of the board, where the wires come in.",
+    usbc: () => "USB-C socket: the opening faces the edge of the board.", jst: () => "Battery socket: the opening faces the edge of the board.",
+    buzzer: () => "The buzzer sits over its two holes. This one has no + or −.", tact: () => "Push button: it fits one way, any of its square positions works.",
+    micro: () => "Micro switch: the lever points out of the board, so it can bump into things.", slide: () => "Power switch: the knob faces the edge so you can reach it.",
+    oled: () => "Read the pin names: GND, VCC, SCL, SDA on the screen must match the same names printed on the board.",
+    esp32: () => "Camera at the top, antenna (white) at the bottom. Turned around, the power lands on the wrong pins.",
+  },
+  ck: {
+    allGood: "<b>Every part is in place and turned the right way.</b><div class='tip'>Now press ⚡ Power on.</div>",
+    sum: (m, w, t) => `<b>${m} missing · ${w} wrong part${w === 1 ? "" : "s"} · ${t} turned the wrong way</b>`,
+    turned: (r, tip) => `${R(r)} is the right part but points the wrong way. ${tip}`,
+    wrong: (r) => `${R(r)} does not hold the part the board asks for. Read the value next to ${r} on the board, or tap it to see what is there.`,
+    jp2: () => `${R("JP2")} has solder on it. Should it?`,
+    todo: (list, more) => `Still to place: ${list}${more ? "…" : ""}.`, red: "Red outlines on the board show the places to look at.",
+  },
+  rep: { title: "Power-on test", titleUsb: "Power-on test (USB-C plugged in)", usbIn: "🔌 Plug in USB-C", usbOut: "🔌 Unplug USB-C",
+    v: { ok: "WORKS", warn: "WORKS, WITH WARNINGS", fail: "SOMETHING IS WRONG", fire: "DANGER: SWITCH OFF" },
+    T: { power: "Power", bigcap: "Big capacitor", over: "Overvoltage", esp: "ESP32-CAM", bus: "I²C bus", oled: "OLED screen", yellow: "Yellow LEDs", green: "Green LEDs",
+      neo: "NeoPixels", motA: "Motor A (J1)", motB: "Motor B (J2)", buzzer: "Buzzer", bump: "Bumpers", boot: "BOOT button", charge: "Charging (USB-C)" } },
+  m: {
+    noBatt: () => `No battery socket: fit ${R("J4")} (JST) or ${R("J5")} (screw terminal).`,
+    noSwitch: () => `The power switch ${R("U6")} is missing: the battery never reaches the board.`,
+    noReg: () => `The 3.3 V regulator ${R("U8")} is missing.`,
+    regFlip: () => `${R("U8")} is turned around: no 3.3 V, and the regulator gets hot.`,
+    noEn: () => `The regulator stays off: its enable pin needs ${R("R15")} (10 kΩ).`,
+    c2Flip: () => `${R("C2")} is in backwards: it heats up and can pop. Turn the stripe (−) the other way.`,
+    wobbly: (list) => `3.3 V is there but wobbly: ${list} missing. The ESP32 may restart when Wi-Fi sends.`,
+    capIn: () => "regulator input", capOut: () => "3.3 V output", and: " and ",
+    powerOk: () => "Battery → switch → 3.3 V regulator: all good.",
+    jp2: () => `${R("JP2")} is closed: up to 4.2 V from the battery reaches the 3.3 V parts. The ESP32-CAM, OLED and expanders can be damaged. Remove that solder.`,
+    noEsp: () => `No ${R("U1")} module: nothing can run.`,
+    espFlip: () => `${R("U1")} is turned around: 3.3 V lands on the wrong pins. Camera at the top, antenna at the bottom.`,
+    noR4: () => `It starts, but sometimes it stays in “download mode” and does nothing: the BOOT line needs ${R("R4")} (10 kΩ).`,
+    espOk: (unst) => unst ? "Starts, joins Wi-Fi, but may restart now and then (see Power)." : "Starts, joins Wi-Fi, camera on.",
+    noPullup: (refs) => `The bus to the screen and expanders needs its pull-ups: ${RS(refs)} (10 kΩ) missing.`,
+    strongPullup: () => "Works, but the pull-ups are too strong (use 10 kΩ): they waste current.",
+    noOled: () => `No screen in ${R("BB1")}.`,
+    oledFlip: () => `${R("BB1")} is turned around: GND and VCC are swapped. Match GND·VCC·SCL·SDA to the board.`,
+    oledOk: () => "Shows the board name and its IP address.", noBus: () => "Stays dark: no I²C bus.", barNoBus: () => "All dark: no I²C bus.",
+    noChip: (c, a) => `The expander ${R(c)} (I²C ${a}) is missing: all 8 stay dark.`,
+    chipFlip: (c) => `${R(c)} is turned around: it gets hot and all 8 stay dark. Dot on the chip → dot on the board.`,
+    barOk: (a) => `All 8 light up (expander ${a}).`,
+    dark: (list) => `dark: ${list}`, dim: (list) => `dim: ${list}`, wrongCol: (list) => `wrong colour: ${list}`,
+    why: { missing: "missing", back: "backwards", check: (r) => `check ${r}`, dim: (r) => `${r} should be 330 Ω` },
+    neoOk: (chain) => `${chain}: red, green, blue, white, then the status colour.`,
+    neoStop: (r, missing, after, bottom) => `The chain stops at ${R(r)} (${missing ? "missing" : "turned the wrong way"}).` +
+      (after.length ? ` The data never reaches ${RS(after)}, so they stay dark too.` : "") + (bottom ? " It is on the bottom side." : ""),
+    noDrv: (c) => `The motor driver ${R(c)} is missing.`,
+    wrongDrv: (c, chip) => `${R(c)} holds a ${chip}, not an L9110 motor driver.`,
+    drvFlip: (c) => `${R(c)} is turned around: it gets hot, the motor does not turn.`,
+    noJack: (j) => `The driver works, but there is no screw terminal ${R(j)} for the motor wires.`,
+    motOk: () => "Turns forward and backward.",
+    motNoC2: () => `Turns, but the board may restart when the motor starts: the big capacitor ${R("C2")} is missing.`,
+    beep: () => "Beeps at start-up.", noBuzz: () => `Silent: ${R("BZ1")} is missing.`,
+    noBump: (refs) => `${RS(refs)} missing: the robot will not feel what it hits.`, bumpOk: () => "SW2 and SW3 react when pressed.",
+    noBoot: () => `${R("SW1")} missing: you can still flash with the ESP32-CAM-MB adapter.`,
+    noUsb: () => `No USB-C socket ${R("J3")}.`, noTp: () => `The charger chip ${R("U7")} is missing.`,
+    wrongTp: (chip) => `${R("U7")} holds an ${chip}, not the TP4056 charger.`,
+    tpFlip: () => `${R("U7")} is turned around: it burns as soon as USB is plugged in.`,
+    noProg: () => `No charging: the current-setting resistor ${R("R17")} (2.4 kΩ) is missing.`,
+    chargeMa: (ma) => `Charging at about ${ma} mA.`,
+    tooMuch: () => ` Too much: the chip gets very hot. ${R("R17")} should be 2.4 kΩ.`,
+    slow: () => ` Slow: ${R("R17")} should be 2.4 kΩ for 500 mA.`,
+    cc: (refs) => ` A USB-C charger gives no power: ${RS(refs)} should be 5.1 kΩ. Only a USB-A to USB-C cable works.`,
+    noRed: () => ` The red “charging” LED ${R("D13")} stays dark.`, noGreen: () => ` The green “full” LED ${R("D15")} will not light either.`,
+  },
+},
+fr: {
+  title: "Banc d'assemblage ESP32-CAM v5", subtitle: "entraîne-toi à monter la carte avant de la souder",
+  st1: "1 · Placer les composants", st2: "2 · Vérifier", st3: "3 · Mettre sous tension",
+  sideF: "Dessus", sideB: "Dessous", kit: "Kit atelier : petits composants CMS déjà soudés",
+  check: "Vérifier ma carte", power: "⚡ Mettre sous tension", yourBoard: "Ta carte", tray: "Bac à composants", teacher: "Enseignant",
+  fill: "Tout placer correctement", break: "Cacher une panne", reset: "Recommencer",
+  footer: "La carte, ses pastilles et ses positions viennent des vrais fichiers KiCad de la carte d'extension ESP32-CAM v5. Le test de mise sous tension suit son vrai circuit : quelle résistance alimente quelle LED, la chaîne NeoPixel D3 → D2 → D1 → D4, le bus I²C, l'alimentation et le chargeur.",
+  partsN: (d, t) => `${d} / ${t} composants`,
+  hintStart: "Choisis un composant dans le bac, puis touche sa place sur la carte.",
+  infoStart: "Touche un composant ci-dessous. Les places où il rentre s'allument sur la carte.",
+  hintPick: (l) => `Touche maintenant une place en surbrillance pour : ${l}.`,
+  noFit: (l, r) => `${l} ne rentre pas dans ${r}. Essaie une place en surbrillance.`,
+  placedTurn: (r) => `${r} placé. Vérifie son sens : touche « Tourner » si les repères ne correspondent pas.`,
+  placed: (r) => `${r} placé.`, emptyPick: (r) => `${r} est vide. Choisis d'abord un composant dans le bac.`, empty: (r) => `${r} : place vide.`,
+  pre: "(déjà soudé)", turn: "↻ Tourner", remove: "✕ Retirer",
+  free: (n, o, side) => `${n} place${n > 1 ? "s" : ""} libre${n > 1 ? "s" : ""} pour ce type de composant sur cette face${o ? `, ${o} sur le ${side}` : ""}.`,
+  sideName: { F: "dessus", B: "dessous" },
+  jp: (r, closed) => `<b class="mono">${r}</b> · pont de soudure, actuellement <b>${closed ? "fermé" : "ouvert"}</b>.`,
+  jp2: "JP2 relie la ligne de la batterie directement au 3,3 V. Laisse-le ouvert !", jp1: "JP1 relie la broche GND supplémentaire de l'ESP32-CAM à la masse. Ouvert ou fermé, les deux marchent.",
+  jpAdd: "Mettre une goutte de soudure", jpDel: "Enlever la soudure",
+  teachTip: "« Cacher une panne » glisse une erreur réaliste dans une carte terminée. Mets-la sous tension et trouve-la.",
+  teachHidden: (r) => `Une erreur est cachée dans cette carte. Mets-la sous tension et utilise le rapport pour la trouver. (Enseignant : c'est ${r}.)`,
+  hintBroken: "Une erreur est cachée quelque part. Appuie sur ⚡ et mène l'enquête.",
+  hintFilled: "Tous les composants sont bien placés. Essaie ⚡, ou « Cacher une panne ».",
+  noData: "Les données de la carte manquent : lance tools/make_bench_data.py, ou ouvre la page depuis un serveur web.",
+  groups: ["Lumières", "Modules", "Puces", "Son et interrupteurs", "Alimentation et connecteurs", "Petits composants CMS"],
+  label: {
+    res: (p) => `Résistance ${ohms(p.ohm, ",")}`, cap: (p) => `Condensateur ${capVal(p, ",")}`, led0805: (p) => `LED 0805 ${p.color === "red" ? "rouge" : "verte"}`,
+    led3: (p) => `LED 3 mm ${p.color === "yellow" ? "jaune" : "verte"}`, rgb: () => "LED RGB TX1812 (NeoPixel)", ecap: () => "Condensateur chimique 470 µF 10 V",
+    ic: (p) => ({ L9110: "L9110 pilote moteur", TP4056: "TP4056 chargeur", PCF8574A: "PCF8574A extenseur", AP2112: "AP2112K régulateur 3,3 V" }[p.chip]),
+    term: () => "Bornier à vis, 2 broches", usbc: () => "Prise USB-C (alimentation)", jst: () => "Prise batterie JST-PH", buzzer: () => "Buzzer 12 mm",
+    tact: () => "Bouton poussoir (BOOT)", micro: () => "Micro-interrupteur (pare-chocs)", slide: () => "Interrupteur marche/arrêt", oled: () => "Module OLED 0,96\"", esp32: () => "Module ESP32-CAM",
+  },
+  tips: {
+    res: (p) => `Les résistances CMS portent un code à 3 chiffres : ${p.mark} = ${p.mark.slice(0, 2)} suivi de ${p.mark[2]} zéro(s) ohms. Pas de sens.`,
+    cap: () => "Les condensateurs céramiques n'ont ni marquage ni sens. Garde-les dans leur bande étiquetée pour connaître la valeur.",
+    led0805: () => "Le trait vert sur la LED marque la cathode (−). Il va du côté marqué sur la carte.",
+    led3: () => "Le côté plat de la LED et sa patte courte sont la cathode (−). Ils vont sur la pastille carrée.",
+    rgb: () => "Tourne-la jusqu'à ce que le coin coupé tombe sur le coin marqué sur la carte (broche 1). Quatre sens rentrent, un seul est bon.",
+    ecap: () => "La bande grise avec « − » est le côté négatif. Le « + » sur la carte marque l'autre pastille. À l'envers, il peut éclater.",
+    ic: () => "Trouve le point sur la puce (broche 1). Il va vers le point ou l'encoche imprimé à côté de la broche 1 sur la carte.",
+    term: () => "Bornier à vis : les ouvertures face au bord de la carte, là où arrivent les fils.",
+    usbc: () => "Prise USB-C : l'ouverture face au bord de la carte.", jst: () => "Prise batterie : l'ouverture face au bord de la carte.",
+    buzzer: () => "Le buzzer se pose sur ses deux trous. Celui-ci n'a ni + ni −.", tact: () => "Bouton poussoir : il rentre d'une seule façon, toutes ses positions carrées marchent.",
+    micro: () => "Micro-interrupteur : le levier dépasse de la carte pour toucher les obstacles.", slide: () => "Interrupteur : le bouton face au bord pour pouvoir l'atteindre.",
+    oled: () => "Lis les noms des broches : GND, VCC, SCL, SDA sur l'écran doivent correspondre aux mêmes noms sur la carte.",
+    esp32: () => "Caméra en haut, antenne (blanche) en bas. À l'envers, l'alimentation arrive sur les mauvaises broches.",
+  },
+  ck: {
+    allGood: "<b>Tous les composants sont en place et dans le bon sens.</b><div class='tip'>Appuie maintenant sur ⚡.</div>",
+    sum: (m, w, t) => `<b>${m} manquant${m > 1 ? "s" : ""} · ${w} mauvais composant${w > 1 ? "s" : ""} · ${t} dans le mauvais sens</b>`,
+    turned: (r, tip) => `${R(r)} est le bon composant mais il est dans le mauvais sens. ${tip}`,
+    wrong: (r) => `${R(r)} ne contient pas le composant demandé par la carte. Lis la valeur à côté de ${r} sur la carte, ou touche-le pour voir ce qu'il y a.`,
+    jp2: () => `Il y a de la soudure sur ${R("JP2")}. Est-ce normal ?`,
+    todo: (list, more) => `Encore à placer : ${list}${more ? "…" : ""}.`, red: "Les contours rouges sur la carte montrent où regarder.",
+  },
+  rep: { title: "Test de mise sous tension", titleUsb: "Test de mise sous tension (USB-C branché)", usbIn: "🔌 Brancher l'USB-C", usbOut: "🔌 Débrancher l'USB-C",
+    v: { ok: "ÇA MARCHE", warn: "ÇA MARCHE, AVEC DES ALERTES", fail: "QUELQUE CHOSE NE VA PAS", fire: "DANGER : ÉTEINS TOUT" },
+    T: { power: "Alimentation", bigcap: "Gros condensateur", over: "Surtension", esp: "ESP32-CAM", bus: "Bus I²C", oled: "Écran OLED", yellow: "LED jaunes", green: "LED vertes",
+      neo: "NeoPixels", motA: "Moteur A (J1)", motB: "Moteur B (J2)", buzzer: "Buzzer", bump: "Pare-chocs", boot: "Bouton BOOT", charge: "Charge (USB-C)" } },
+  m: {
+    noBatt: () => `Pas de prise batterie : monte ${R("J4")} (JST) ou ${R("J5")} (bornier à vis).`,
+    noSwitch: () => `L'interrupteur ${R("U6")} manque : la batterie n'arrive jamais jusqu'à la carte.`,
+    noReg: () => `Le régulateur 3,3 V ${R("U8")} manque.`,
+    regFlip: () => `${R("U8")} est à l'envers : pas de 3,3 V, et le régulateur chauffe.`,
+    noEn: () => `Le régulateur reste éteint : sa broche d'activation a besoin de ${R("R15")} (10 kΩ).`,
+    c2Flip: () => `${R("C2")} est à l'envers : il chauffe et peut éclater. Tourne la bande (−) de l'autre côté.`,
+    wobbly: (list) => `Le 3,3 V est là mais instable : ${list} manque. L'ESP32 peut redémarrer quand le Wi-Fi émet.`,
+    capIn: () => "entrée du régulateur", capOut: () => "sortie 3,3 V", and: " et ",
+    powerOk: () => "Batterie → interrupteur → régulateur 3,3 V : tout va bien.",
+    jp2: () => `${R("JP2")} est fermé : jusqu'à 4,2 V de la batterie arrivent sur les composants 3,3 V. L'ESP32-CAM, l'OLED et les extenseurs peuvent être abîmés. Enlève cette soudure.`,
+    noEsp: () => `Pas de module ${R("U1")} : rien ne peut fonctionner.`,
+    espFlip: () => `${R("U1")} est à l'envers : le 3,3 V arrive sur les mauvaises broches. Caméra en haut, antenne en bas.`,
+    noR4: () => `Il démarre, mais reste parfois en « mode téléchargement » sans rien faire : la ligne BOOT a besoin de ${R("R4")} (10 kΩ).`,
+    espOk: (unst) => unst ? "Démarre, rejoint le Wi-Fi, mais peut redémarrer de temps en temps (voir Alimentation)." : "Démarre, rejoint le Wi-Fi, caméra en marche.",
+    noPullup: (refs) => `Le bus vers l'écran et les extenseurs a besoin de ses résistances de rappel : ${RS(refs)} (10 kΩ) manquent.`,
+    strongPullup: () => "Ça marche, mais les résistances de rappel sont trop fortes (mets 10 kΩ) : elles gaspillent du courant.",
+    noOled: () => `Pas d'écran dans ${R("BB1")}.`,
+    oledFlip: () => `${R("BB1")} est à l'envers : GND et VCC sont inversés. Aligne GND·VCC·SCL·SDA avec la carte.`,
+    oledOk: () => "Affiche le nom de la carte et son adresse IP.", noBus: () => "Reste noir : pas de bus I²C.", barNoBus: () => "Toutes éteintes : pas de bus I²C.",
+    noChip: (c, a) => `L'extenseur ${R(c)} (I²C ${a}) manque : les 8 restent éteintes.`,
+    chipFlip: (c) => `${R(c)} est à l'envers : il chauffe et les 8 restent éteintes. Point de la puce → point de la carte.`,
+    barOk: (a) => `Les 8 s'allument (extenseur ${a}).`,
+    dark: (list) => `éteintes : ${list}`, dim: (list) => `faibles : ${list}`, wrongCol: (list) => `mauvaise couleur : ${list}`,
+    why: { missing: "manque", back: "à l'envers", check: (r) => `vérifie ${r}`, dim: (r) => `${r} doit faire 330 Ω` },
+    neoOk: (chain) => `${chain} : rouge, vert, bleu, blanc, puis la couleur d'état.`,
+    neoStop: (r, missing, after, bottom) => `La chaîne s'arrête à ${R(r)} (${missing ? "manque" : "mal tournée"}).` +
+      (after.length ? ` Les données n'arrivent jamais à ${RS(after)}, qui restent éteintes aussi.` : "") + (bottom ? " Elle est sur le dessous." : ""),
+    noDrv: (c) => `Le pilote moteur ${R(c)} manque.`,
+    wrongDrv: (c, chip) => `${R(c)} contient un ${chip}, pas un pilote moteur L9110.`,
+    drvFlip: (c) => `${R(c)} est à l'envers : il chauffe, le moteur ne tourne pas.`,
+    noJack: (j) => `Le pilote marche, mais il n'y a pas de bornier ${R(j)} pour les fils du moteur.`,
+    motOk: () => "Tourne en avant et en arrière.",
+    motNoC2: () => `Tourne, mais la carte peut redémarrer au démarrage du moteur : le gros condensateur ${R("C2")} manque.`,
+    beep: () => "Bipe au démarrage.", noBuzz: () => `Muet : ${R("BZ1")} manque.`,
+    noBump: (refs) => `${RS(refs)} manque : le robot ne sentira pas ce qu'il touche.`, bumpOk: () => "SW2 et SW3 réagissent quand on appuie.",
+    noBoot: () => `${R("SW1")} manque : tu peux quand même flasher avec l'adaptateur ESP32-CAM-MB.`,
+    noUsb: () => `Pas de prise USB-C ${R("J3")}.`, noTp: () => `La puce de charge ${R("U7")} manque.`,
+    wrongTp: (chip) => `${R("U7")} contient un ${chip}, pas le chargeur TP4056.`,
+    tpFlip: () => `${R("U7")} est à l'envers : il brûle dès que l'USB est branché.`,
+    noProg: () => `Pas de charge : la résistance qui règle le courant, ${R("R17")} (2,4 kΩ), manque.`,
+    chargeMa: (ma) => `Charge à environ ${ma} mA.`,
+    tooMuch: () => ` Trop fort : la puce devient très chaude. ${R("R17")} doit faire 2,4 kΩ.`,
+    slow: () => ` Lent : ${R("R17")} doit faire 2,4 kΩ pour 500 mA.`,
+    cc: (refs) => ` Un chargeur USB-C ne donne aucun courant : ${RS(refs)} doivent faire 5,1 kΩ. Seul un câble USB-A vers USB-C marche.`,
+    noRed: () => ` La LED rouge « en charge » ${R("D13")} reste éteinte.`, noGreen: () => ` La LED verte « plein » ${R("D15")} ne s'allumera pas non plus.`,
+  },
+},
+ar: {
+  title: "منصة تجميع ESP32-CAM v5", arrow: " ← ", subtitle: "تدرّب على تركيب لوحة التوسعة قبل لحامها",
+  st1: "1 · ضع المكوّنات", st2: "2 · افحص", st3: "3 · شغّل",
+  sideF: "الوجه العلوي", sideB: "الوجه السفلي", kit: "عدّة الورشة: المكوّنات السطحية الصغيرة ملحومة مسبقًا",
+  check: "افحص لوحتي", power: "⚡ شغّل", yourBoard: "لوحتك", tray: "صندوق المكوّنات", teacher: "المعلّم",
+  fill: "املأ بشكل صحيح", break: "أخفِ عطلًا", reset: "ابدأ من جديد",
+  footer: "اللوحة ووساداتها ومواضع مكوّناتها مأخوذة من ملفات KiCad الحقيقية للوحة توسعة ESP32-CAM v5. ويتبع اختبار التشغيل دارتها الحقيقية: أي مقاومة تغذي أي LED، وسلسلة NeoPixel D3 ← D2 ← D1 ← D4، وناقل I²C، ومسار التغذية، والشاحن.",
+  partsN: (d, t) => `${d} / ${t} مكوّن`,
+  hintStart: "اختر مكوّنًا من الصندوق، ثم المس مكانه على اللوحة.",
+  infoStart: "المس مكوّنًا أدناه. تضيء الأماكن التي يناسبها على اللوحة.",
+  hintPick: (l) => `المس الآن مكانًا مضاءً لـ: ${l}.`,
+  noFit: (l, r) => `${l} لا يناسب ${r}. جرّب مكانًا مضاءً.`,
+  placedTurn: (r) => `وُضع ${r}. تحقّق من اتجاهه: المس «أدِر» إذا لم تتطابق العلامات.`,
+  placed: (r) => `وُضع ${r}.`, emptyPick: (r) => `${r} فارغ. اختر مكوّنًا من الصندوق أولًا.`, empty: (r) => `${r}: مكان فارغ.`,
+  pre: "(ملحوم مسبقًا)", turn: "↻ أدِر", remove: "✕ انزع",
+  free: (n, o, side) => `${n} مكان فارغ لهذا النوع على هذا الوجه${o ? `، و${o} على الوجه ${side}` : ""}.`,
+  sideName: { F: "العلوي", B: "السفلي" },
+  jp: (r, closed) => `<b class="mono">${r}</b> · جسر لحام، الآن <b>${closed ? "مغلق" : "مفتوح"}</b>.`,
+  jp2: "يصل JP2 خط البطارية مباشرة بخط 3.3 V. اتركه مفتوحًا!", jp1: "يصل JP1 طرف GND الإضافي في ESP32-CAM بالأرضي. يعمل مفتوحًا أو مغلقًا.",
+  jpAdd: "ضع نقطة لحام", jpDel: "أزل اللحام",
+  teachTip: "«أخفِ عطلًا» يضع خطأً واقعيًا في لوحة مكتملة. شغّلها واعثر عليه.",
+  teachHidden: (r) => `هناك خطأ مخفي في هذه اللوحة. شغّلها واستعمل التقرير للعثور عليه. (للمعلّم: إنه في ${r}.)`,
+  hintBroken: "هناك خطأ مخفي في مكان ما. اضغط ⚡ وابحث عنه.",
+  hintFilled: "كل المكوّنات في مكانها الصحيح. جرّب ⚡، أو «أخفِ عطلًا».",
+  noData: "بيانات اللوحة مفقودة: شغّل tools/make_bench_data.py، أو افتح الصفحة من خادم ويب.",
+  groups: ["الأضواء", "الوحدات", "الشرائح", "الصوت والمفاتيح", "التغذية والموصلات", "مكوّنات سطحية صغيرة"],
+  label: {
+    res: (p) => `مقاومة ${ohms(p.ohm)}`, cap: (p) => `مكثّف ${capVal(p)}`, led0805: (p) => `LED 0805 ${p.color === "red" ? "حمراء" : "خضراء"}`,
+    led3: (p) => `LED 3 مم ${p.color === "yellow" ? "صفراء" : "خضراء"}`, rgb: () => "LED RGB TX1812 (NeoPixel)", ecap: () => "مكثّف كيميائي 470 µF 10 V",
+    ic: (p) => ({ L9110: "L9110 مشغّل محرّك", TP4056: "TP4056 شاحن", PCF8574A: "PCF8574A موسّع", AP2112: "AP2112K منظّم 3.3 V" }[p.chip]),
+    term: () => "موصل ببرغي، طرفان", usbc: () => "مقبس USB-C (تغذية)", jst: () => "مقبس بطارية JST-PH", buzzer: () => "طنّان 12 مم",
+    tact: () => "زر ضغط (BOOT)", micro: () => "مفتاح صغير (مصدّ)", slide: () => "مفتاح التشغيل", oled: () => "وحدة OLED 0.96\"", esp32: () => "وحدة ESP32-CAM",
+  },
+  tips: {
+    res: (p) => `تحمل المقاومات السطحية رمزًا من 3 أرقام: ${p.mark} = ${p.mark.slice(0, 2)} يليه ${p.mark[2]} صفر أوم. بلا اتجاه.`,
+    cap: () => "المكثّفات الخزفية بلا علامة وبلا اتجاه. أبقِها في شريطها المكتوب عليه لتعرف قيمتها.",
+    led0805: () => "الخط الأخضر على LED يدلّ على المهبط (−). يذهب إلى الجهة المعلَّمة على اللوحة.",
+    led3: () => "الجهة المسطّحة من LED والساق القصيرة هما المهبط (−). يذهبان إلى الوسادة المربعة.",
+    rgb: () => "أدِرها حتى تقع الزاوية المقطوعة على الزاوية المعلَّمة على اللوحة (الطرف 1). أربعة اتجاهات تناسب، واحد فقط صحيح.",
+    ecap: () => "الشريط الرمادي مع «−» هو الجهة السالبة. و«+» على اللوحة يدلّ على الوسادة الأخرى. بالعكس قد ينفجر.",
+    ic: () => "ابحث عن النقطة على الشريحة (الطرف 1). تذهب إلى النقطة أو الشق المطبوع بجانب الطرف 1 على اللوحة.",
+    term: () => "موصل ببرغي: الفتحات نحو حافة اللوحة، حيث تدخل الأسلاك.",
+    usbc: () => "مقبس USB-C: الفتحة نحو حافة اللوحة.", jst: () => "مقبس البطارية: الفتحة نحو حافة اللوحة.",
+    buzzer: () => "يوضع الطنّان فوق ثقبيه. هذا الطنّان بلا + أو −.", tact: () => "زر الضغط: يناسب بطريقة واحدة، وكل أوضاعه المربعة تعمل.",
+    micro: () => "المفتاح الصغير: الذراع تخرج من اللوحة لتلمس العوائق.", slide: () => "مفتاح التشغيل: المقبض نحو الحافة لتصل إليه.",
+    oled: () => "اقرأ أسماء الأطراف: GND وVCC وSCL وSDA على الشاشة يجب أن تطابق الأسماء نفسها على اللوحة.",
+    esp32: () => "الكاميرا في الأعلى والهوائي (الأبيض) في الأسفل. بالعكس تصل التغذية إلى الأطراف الخطأ.",
+  },
+  ck: {
+    allGood: "<b>كل المكوّنات في مكانها وبالاتجاه الصحيح.</b><div class='tip'>اضغط الآن ⚡.</div>",
+    sum: (m, w, t) => `<b>${m} ناقص · ${w} مكوّن خاطئ · ${t} بالاتجاه الخطأ</b>`,
+    turned: (r, tip) => `${R(r)} هو المكوّن الصحيح لكن اتجاهه خطأ. ${tip}`,
+    wrong: (r) => `${R(r)} لا يحمل المكوّن الذي تطلبه اللوحة. اقرأ القيمة بجانب ${r} على اللوحة، أو المسه لترى ما فيه.`,
+    jp2: () => `على ${R("JP2")} لحام. هل هذا صحيح؟`,
+    todo: (list, more) => `بقي وضع: ${list}${more ? "…" : ""}.`, red: "الحدود الحمراء على اللوحة تُظهر الأماكن التي يجب فحصها.",
+  },
+  rep: { title: "اختبار التشغيل", titleUsb: "اختبار التشغيل (USB-C موصول)", usbIn: "🔌 صِل USB-C", usbOut: "🔌 افصل USB-C",
+    v: { ok: "تعمل", warn: "تعمل، مع تنبيهات", fail: "هناك خطأ", fire: "خطر: أطفئها" },
+    T: { power: "التغذية", bigcap: "المكثّف الكبير", over: "جهد زائد", esp: "ESP32-CAM", bus: "ناقل I²C", oled: "شاشة OLED", yellow: "LED الصفراء", green: "LED الخضراء",
+      neo: "NeoPixels", motA: "المحرّك A (J1)", motB: "المحرّك B (J2)", buzzer: "الطنّان", bump: "المصدّات", boot: "زر BOOT", charge: "الشحن (USB-C)" } },
+  m: {
+    noBatt: () => `لا يوجد مقبس بطارية: ركّب ${R("J4")} (JST) أو ${R("J5")} (موصل ببرغي).`,
+    noSwitch: () => `مفتاح التشغيل ${R("U6")} ناقص: البطارية لا تصل إلى اللوحة أبدًا.`,
+    noReg: () => `منظّم 3.3 V ${R("U8")} ناقص.`,
+    regFlip: () => `${R("U8")} مقلوب: لا يوجد 3.3 V، والمنظّم يسخن.`,
+    noEn: () => `المنظّم يبقى مطفأ: طرف التفعيل يحتاج ${R("R15")} (10 kΩ).`,
+    c2Flip: () => `${R("C2")} مركّب بالعكس: يسخن وقد ينفجر. اقلب الشريط (−) إلى الجهة الأخرى.`,
+    wobbly: (list) => `3.3 V موجود لكنه غير مستقر: ${list} ناقص. قد يعيد ESP32 التشغيل حين يرسل Wi-Fi.`,
+    capIn: () => "دخل المنظّم", capOut: () => "مخرج 3.3 V", and: " و",
+    powerOk: () => "البطارية ← المفتاح ← منظّم 3.3 V: كل شيء سليم.",
+    jp2: () => `${R("JP2")} مغلق: يصل حتى 4.2 V من البطارية إلى أجزاء 3.3 V. قد تتلف ESP32-CAM والشاشة والموسّعات. أزل هذا اللحام.`,
+    noEsp: () => `لا توجد وحدة ${R("U1")}: لا شيء يمكنه العمل.`,
+    espFlip: () => `${R("U1")} مقلوبة: يصل 3.3 V إلى الأطراف الخطأ. الكاميرا في الأعلى والهوائي في الأسفل.`,
+    noR4: () => `تبدأ، لكنها أحيانًا تبقى في «وضع التحميل» ولا تفعل شيئًا: خط BOOT يحتاج ${R("R4")} (10 kΩ).`,
+    espOk: (unst) => unst ? "تبدأ وتتصل بـWi-Fi، لكنها قد تعيد التشغيل أحيانًا (انظر التغذية)." : "تبدأ وتتصل بـWi-Fi، والكاميرا تعمل.",
+    noPullup: (refs) => `الناقل إلى الشاشة والموسّعات يحتاج مقاومات السحب: ${RS(refs)} (10 kΩ) ناقصة.`,
+    strongPullup: () => "يعمل، لكن مقاومات السحب قوية جدًا (استعمل 10 kΩ): تهدر التيار.",
+    noOled: () => `لا توجد شاشة في ${R("BB1")}.`,
+    oledFlip: () => `${R("BB1")} مقلوبة: GND وVCC متبادلان. طابق GND·VCC·SCL·SDA مع اللوحة.`,
+    oledOk: () => "تعرض اسم اللوحة وعنوان IP.", noBus: () => "تبقى سوداء: لا يوجد ناقل I²C.", barNoBus: () => "كلها مطفأة: لا يوجد ناقل I²C.",
+    noChip: (c, a) => `الموسّع ${R(c)} (I²C ${a}) ناقص: تبقى الثماني مطفأة.`,
+    chipFlip: (c) => `${R(c)} مقلوب: يسخن وتبقى الثماني مطفأة. نقطة الشريحة ← نقطة اللوحة.`,
+    barOk: (a) => `تضيء الثماني كلها (الموسّع ${a}).`,
+    dark: (list) => `مطفأة: ${list}`, dim: (list) => `خافتة: ${list}`, wrongCol: (list) => `لون خاطئ: ${list}`,
+    why: { missing: "ناقصة", back: "بالعكس", check: (r) => `افحص ${r}`, dim: (r) => `يجب أن تكون ${r} بقيمة 330 Ω` },
+    neoOk: (chain) => `${chain}: أحمر، أخضر، أزرق، أبيض، ثم لون الحالة.`,
+    neoStop: (r, missing, after, bottom) => `تتوقف السلسلة عند ${R(r)} (${missing ? "ناقصة" : "بالاتجاه الخطأ"}).` +
+      (after.length ? ` البيانات لا تصل أبدًا إلى ${RS(after)}، فتبقى مطفأة أيضًا.` : "") + (bottom ? " إنها على الوجه السفلي." : ""),
+    noDrv: (c) => `مشغّل المحرّك ${R(c)} ناقص.`,
+    wrongDrv: (c, chip) => `في ${R(c)} شريحة ${chip}، لا مشغّل محرّك L9110.`,
+    drvFlip: (c) => `${R(c)} مقلوب: يسخن والمحرّك لا يدور.`,
+    noJack: (j) => `المشغّل يعمل، لكن لا يوجد موصل ${R(j)} لأسلاك المحرّك.`,
+    motOk: () => "يدور إلى الأمام وإلى الخلف.",
+    motNoC2: () => `يدور، لكن اللوحة قد تعيد التشغيل حين يبدأ المحرّك: المكثّف الكبير ${R("C2")} ناقص.`,
+    beep: () => "يصفر عند التشغيل.", noBuzz: () => `صامت: ${R("BZ1")} ناقص.`,
+    noBump: (refs) => `${RS(refs)} ناقص: لن يشعر الروبوت بما يصطدم به.`, bumpOk: () => "يتفاعل SW2 وSW3 عند الضغط.",
+    noBoot: () => `${R("SW1")} ناقص: ما زال بإمكانك التحميل بمحوّل ESP32-CAM-MB.`,
+    noUsb: () => `لا يوجد مقبس USB-C ${R("J3")}.`, noTp: () => `شريحة الشحن ${R("U7")} ناقصة.`,
+    wrongTp: (chip) => `في ${R("U7")} شريحة ${chip}، لا شاحن TP4056.`,
+    tpFlip: () => `${R("U7")} مقلوب: يحترق فور وصل USB.`,
+    noProg: () => `لا شحن: مقاومة ضبط التيار ${R("R17")} (2.4 kΩ) ناقصة.`,
+    chargeMa: (ma) => `يشحن بنحو ${ma} mA.`,
+    tooMuch: () => ` أكثر من اللازم: تسخن الشريحة كثيرًا. يجب أن تكون ${R("R17")} بقيمة 2.4 kΩ.`,
+    slow: () => ` بطيء: يجب أن تكون ${R("R17")} بقيمة 2.4 kΩ للحصول على 500 mA.`,
+    cc: (refs) => ` شاحن USB-C لا يعطي تيارًا: يجب أن تكون ${RS(refs)} بقيمة 5.1 kΩ. يعمل فقط كابل USB-A إلى USB-C.`,
+    noRed: () => ` يبقى LED «الشحن» الأحمر ${R("D13")} مطفأ.`, noGreen: () => ` ولن يضيء LED «ممتلئ» الأخضر ${R("D15")} أيضًا.`,
+  },
+},
+};
+let L = TXT.en;
+function ohms(o, dec = ".") { return o >= 1000 ? `${String(o / 1000).replace(".", dec)} kΩ` : `${o} Ω`; }
+function capVal(p, dec = ".") {
+  return p.key.slice(1).replace(" 10V", "").replace("uF", " µF").replace("nF", " nF").replace(".", dec);
+}
+const label = (p) => L.label[p.kind](p);
+const tip = (p) => L.tips[p.kind](p);
+
+// ================================================================== helpers
 const el = (tag, attrs = {}, html) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function mid(s) { const b = s.box; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; }
 const tf = (s, q = 0) => `translate(${s.x} ${s.y}) rotate(${-(s.rot + q * 90)})`;
 const partTf = (s, q = 0) => { const [mx, my] = mid(s); return `translate(${s.x} ${s.y}) rotate(${-s.rot}) translate(${mx} ${my}) rotate(${-q * 90}) translate(${-mx} ${-my})`; };
-function toWorld(s, lx, ly, q = 0) {   // footprint frame -> board mm
+function toWorld(s, lx, ly, q = 0) {
   const a = -(s.rot + q * 90) * Math.PI / 180, c = Math.cos(a), n = Math.sin(a);
   return [s.x + lx * c - ly * n, s.y + lx * n + ly * c];
 }
-function mid(s) { const b = s.box; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; }
 const save = () => { try { localStorage.setItem("bench-v5", JSON.stringify({ kit: st.kit, placed: st.placed, jp: st.jp })); } catch (e) {} };
 
-// ------------------------------------------------------------------ part drawings (footprint frame, mm)
-function arcCut(cx, cy, r, ux, uy, d, fill, extra = "") {   // circle with a flat cut at distance d towards (ux,uy)
+// ================================================================== part drawings (footprint frame, mm)
+function arcCut(cx, cy, r, ux, uy, d, fill, extra = "") {
   const ang = Math.atan2(uy, ux), al = Math.acos(Math.min(.999, d / r));
   const p = (t) => [cx + r * Math.cos(t), cy + r * Math.sin(t)];
   const [x1, y1] = p(ang + al), [x2, y2] = p(ang - al);
@@ -224,16 +568,16 @@ function drawPart(s, part) {
   const horiz = (b[2] - b[0]) >= (b[3] - b[1]);
   const k = part.kind;
   if (k === "res" || k === "cap" || k === "led0805") {
-    const L = 2.0, W = 1.25, rot = horiz ? 0 : 90;
+    const Ln = 2.0, W = 1.25, rot = horiz ? 0 : 90;
     const sgn = horiz ? Math.sign(p1[0] - mx) : Math.sign(p1[1] - my);
     let g = `<g transform="translate(${mx} ${my}) rotate(${rot})">`;
-    g += `<rect x="${-L / 2}" y="${-W / 2}" width="${L}" height="${W}" rx=".12" fill="${k === "res" ? "#1d1d1f" : k === "cap" ? "#b98a5e" : "#f1f0ea"}"/>`;
-    g += `<rect x="${-L / 2}" y="${-W / 2}" width=".42" height="${W}" fill="#cfd3d8"/><rect x="${L / 2 - .42}" y="${-W / 2}" width=".42" height="${W}" fill="#cfd3d8"/>`;
+    g += `<rect x="${-Ln / 2}" y="${-W / 2}" width="${Ln}" height="${W}" rx=".12" fill="${k === "res" ? "#1d1d1f" : k === "cap" ? "#b98a5e" : "#f1f0ea"}"/>`;
+    g += `<rect x="${-Ln / 2}" y="${-W / 2}" width=".42" height="${W}" fill="#cfd3d8"/><rect x="${Ln / 2 - .42}" y="${-W / 2}" width=".42" height="${W}" fill="#cfd3d8"/>`;
     if (k === "res") g += `<text x="0" y=".24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size=".66" fill="#f4f4f4">${part.mark}</text>`;
     if (k === "led0805") {
       const col = part.color === "red" ? "#e23b3b" : "#2fb84f";
       g += `<rect x="-.5" y="-.45" width="1" height=".9" rx=".25" fill="${col}" opacity=".85"/>`;
-      g += `<rect x="${sgn * (L / 2 - .62) - .1}" y="${-W / 2}" width=".2" height="${W}" fill="#13a052"/>`;   // cathode mark
+      g += `<rect x="${sgn * (Ln / 2 - .62) - .1}" y="${-W / 2}" width=".2" height="${W}" fill="#13a052"/>`;
     }
     return g + "</g>";
   }
@@ -253,14 +597,14 @@ function drawPart(s, part) {
       `<path d="M${cx} ${cy - sy * cut} L${cx} ${cy} L${cx - sx * cut} ${cy} Z" fill="#43484f"/>`;
   }
   if (k === "ecap") {
-    const ux = mx - p1[0], uy = my - p1[1], n = Math.hypot(ux, uy) || 1;   // stripe on the minus side
+    const ux = mx - p1[0], uy = my - p1[1], n = Math.hypot(ux, uy) || 1;
     return `<circle cx="${mx}" cy="${my}" r="3.15" fill="#c3c8cd" stroke="#8d949b" stroke-width=".15"/>` +
       arcCut(mx, my, 3.15, -ux / n, -uy / n, -1.1, "#2c3238") +
       `<text x="${mx + ux / n * 2.1}" y="${my + uy / n * 2.1 + .5}" text-anchor="middle" font-size="1.5" fill="#fff" font-family="IBM Plex Mono, monospace">−</text>` +
       `<path d="M${mx - 1.3} ${my} H${mx + 1.3} M${mx} ${my - 1.3} V${my + 1.3}" stroke="#9aa1a8" stroke-width=".18"/>`;
   }
   if (k === "ic") {
-    const big = s.pads.filter((p) => p.w * p.h < 3);   // ignore the exposed pad
+    const big = s.pads.filter((p) => p.w * p.h < 3);
     const xs = [...new Set(big.map((p) => p.x.toFixed(1)))];
     let x0, x1, y0, y1;
     const pw = big.length ? big[0].w : .6, ph = big.length ? big[0].h : .6;
@@ -300,7 +644,7 @@ function drawPart(s, part) {
   }
   return padsSvg(s);
 }
-function iconSvg(part) {   // small tray icon
+function iconSvg(part) {
   const k = part.kind;
   const box = (fill, w = 22, h = 12) => `<rect x="${17 - w / 2}" y="${12 - h / 2}" width="${w}" height="${h}" rx="2" fill="${fill}"/>`;
   if (k === "res") return box("#1d1d1f") + `<text x="17" y="15.5" text-anchor="middle" font-size="8" fill="#fff" font-family="IBM Plex Mono, monospace">${part.mark}</text>`;
@@ -321,42 +665,21 @@ function iconSvg(part) {   // small tray icon
   if (k === "esp32") return box("#17191c", 18, 22) + `<circle cx="17" cy="7" r="3" fill="#1b1f3a" stroke="#666"/>`;
   return box("#999");
 }
-
-// ------------------------------------------------------------------ tips per part kind
-const TIPS = {
-  res: (p) => `SMD resistors carry a 3-digit code: ${p.mark} = ${p.mark.slice(0, 2)} followed by ${p.mark[2]} zero(s) ohms. No direction.`,
-  cap: () => "Ceramic capacitors have no marking and no direction. Keep them in their labelled strip so you know the value.",
-  led0805: () => "The green line on the LED marks the cathode (−). It goes to the side marked on the board.",
-  led3: () => "The flat side of the LED and its short leg are the cathode (−). They go to the square pad.",
-  rgb: () => "Turn it until the cut corner sits on the corner marked on the board (pin 1). Four ways fit, only one is right.",
-  ecap: () => "The grey stripe with “−” is the negative side. The “+” on the board marks the other pad. Backwards, it can pop.",
-  ic: () => "Find the dot on the chip (pin 1). It goes to the dot or notch printed next to pin 1 on the board.",
-  term: () => "Screw terminal: the openings face the edge of the board, where the wires come in.",
-  usbc: () => "USB-C socket: the opening faces the edge of the board.",
-  jst: () => "Battery socket: the opening faces the edge of the board.",
-  buzzer: () => "The buzzer sits over its two holes. This one has no + or −.",
-  tact: () => "Push button: fits one way, any of its square positions works.",
-  micro: () => "Micro switch: the lever points out of the board, so it can bump into things.",
-  slide: () => "Power switch: the knob faces the edge so you can reach it.",
-  oled: () => "Read the pin names: GND, VCC, SCL, SDA on the screen must match the same names printed on the board.",
-  esp32: () => "Camera at the top, antenna (white) at the bottom. Turned around, the power lands on the wrong pins.",
-};
 const ORIENT_STEPS = { 0: [0], 2: [0, 2], 4: [0, 1, 2, 3] };
 
-// ------------------------------------------------------------------ board view
+// ================================================================== board view
 const svg = $("board");
 let VB = [0, 0, 0, 0];
 const gImg = el("g"), gMirror = el("g"), gZones = el("g"), gParts = el("g"), gFx = el("g"), gLabels = el("g");
 function setVB(v) { VB = v; svg.setAttribute("viewBox", v.join(" ")); }
 function fit() { setVB([BX0 - 3, BY0 - 3, BW + 6, BH + 6]); }
 function drawBoard() {
-  const side = st.side;
   gImg.innerHTML = "";
-  gImg.appendChild(el("image", { href: side === "F" ? "bench_top.webp" : "bench_bottom.webp", x: BX0, y: BY0, width: BW, height: BH, preserveAspectRatio: "none" }));
-  gMirror.setAttribute("transform", side === "B" ? `matrix(-1 0 0 1 ${BX0 + BX1} 0)` : "");
+  gImg.appendChild(el("image", { href: st.side === "F" ? "bench_top.webp" : "bench_bottom.webp", x: BX0, y: BY0, width: BW, height: BH, preserveAspectRatio: "none" }));
+  gMirror.setAttribute("transform", st.side === "B" ? `matrix(-1 0 0 1 ${BX0 + BX1} 0)` : "");
   drawZones(); drawParts(); drawFx();
 }
-function visibleSlots() { return D.slots.filter((s) => s.side === st.side); }
+const visibleSlots = () => D.slots.filter((s) => s.side === st.side);
 function drawZones() {
   gZones.innerHTML = "";
   const selCls = st.selPart ? PT[st.selPart].cls : null;
@@ -371,8 +694,11 @@ function drawZones() {
 }
 function drawParts() {
   gParts.innerHTML = ""; gLabels.innerHTML = "";
-  for (const s of visibleSlots()) {
-    if (s.cls === "jp") {   // solder jumper: two half pads, a blob when closed
+  // modules sit on headers above other parts (the OLED covers the buzzer): draw them last
+  const TALL = { oled: 2, esp32: 1 };
+  const order = visibleSlots().sort((a, b) => (TALL[a.cls] || 0) - (TALL[b.cls] || 0));
+  for (const s of order) {
+    if (s.cls === "jp") {
       const g = el("g", { transform: tf(s), class: "part" });
       g.innerHTML = st.jp[s.ref] ? `<rect x="${s.box[0]}" y="${s.box[1]}" width="${s.box[2] - s.box[0]}" height="${s.box[3] - s.box[1]}" rx=".5" fill="#d9dde1" stroke="#8e959c" stroke-width=".15"/>` : "";
       gParts.appendChild(g);
@@ -384,7 +710,6 @@ function drawParts() {
     g.innerHTML = drawPart(s, PT[pl.part]);
     gParts.appendChild(g);
   }
-  // designator labels for empty places of the selected kind (never mirrored)
   const selCls = st.selPart ? PT[st.selPart].cls : null;
   for (const s of visibleSlots()) {
     if (!(st.selRef === s.ref || (selCls && s.cls === selCls && !st.placed[s.ref]))) continue;
@@ -394,61 +719,52 @@ function drawParts() {
   }
 }
 
-// ------------------------------------------------------------------ tray + info
-const GROUPS = [
-  ["Lights", ["led3", "rgb", "led0805"]], ["Modules", ["esp32", "oled"]], ["Chips", ["ic"]],
-  ["Sound & switches", ["buzzer", "tact", "micro", "slide"]], ["Power & connectors", ["ecap", "term", "jst", "usbc"]],
-  ["Small SMD parts", ["res", "cap"]],
-];
+// ================================================================== tray + info
+const GROUPS = [["led3", "rgb", "led0805"], ["esp32", "oled"], ["ic"], ["buzzer", "tact", "micro", "slide"], ["ecap", "term", "jst", "usbc"], ["res", "cap"]];
 function remaining(key) {
-  const need = D.slots.filter((s) => s.ok === key).length;
-  const used = Object.values(st.placed).filter((p) => p.part === key).length;
-  return need - used;
+  return D.slots.filter((s) => s.ok === key).length - Object.values(st.placed).filter((p) => p.part === key).length;
 }
 function drawTray() {
   const t = $("tray"); t.innerHTML = "";
-  for (const [name, kinds] of GROUPS) {
+  GROUPS.forEach((kinds, gi) => {
     const ps = D.parts.filter((p) => kinds.includes(p.kind) && !(st.kit && KIT_CLASSES.has(p.cls)));
-    if (!ps.length) continue;
-    const h = document.createElement("div"); h.className = "group-title"; h.textContent = name; t.appendChild(h);
+    if (!ps.length) return;
+    const h = document.createElement("div"); h.className = "group-title"; h.textContent = L.groups[gi]; t.appendChild(h);
     const box = document.createElement("div"); box.className = "chips"; t.appendChild(box);
     for (const p of ps) {
       const left = remaining(p.key);
       const b = document.createElement("button");
       b.className = "chip" + (left <= 0 ? " done" : ""); b.id = "chip-" + p.key;
       b.setAttribute("aria-pressed", st.selPart === p.key ? "true" : "false");
-      b.innerHTML = `<svg viewBox="0 0 34 24" aria-hidden="true">${iconSvg(p)}</svg><span class="name">${esc(p.label)}</span><span class="left">×${Math.max(0, left)}</span>`;
+      b.innerHTML = `<svg viewBox="0 0 34 24" aria-hidden="true">${iconSvg(p)}</svg><span class="name">${esc(label(p))}</span><span class="left">×${Math.max(0, left)}</span>`;
       b.addEventListener("click", () => selectPart(st.selPart === p.key ? null : p.key));
       box.appendChild(b);
     }
-  }
+  });
 }
 function progress() {
-  const slots = D.slots.filter((s) => s.cls !== "jp");
-  const todo = slots.filter((s) => !(st.kit && KIT_CLASSES.has(s.cls)));
+  const todo = D.slots.filter((s) => s.cls !== "jp" && !(st.kit && KIT_CLASSES.has(s.cls)));
   const done = todo.filter((s) => st.placed[s.ref]).length;
-  $("progTxt").textContent = `${done} / ${todo.length} parts`;
+  $("progTxt").textContent = L.partsN(done, todo.length);
   $("progBar").style.width = (todo.length ? 100 * done / todo.length : 0) + "%";
   $("st1").classList.toggle("on", !st.report);
-  return { done, total: todo.length };
 }
 function showInfo() {
   const info = $("info");
   if (st.selRef) {
     const s = SL[st.selRef], pl = st.placed[s.ref], p = pl ? PT[pl.part] : null;
     if (s.cls === "jp") {
-      info.innerHTML = `<b class="mono">${s.ref}</b> · solder jumper, now <b>${st.jp[s.ref] ? "closed" : "open"}</b>.
-        <div class="tip">${s.ref === "JP2" ? "JP2 joins the battery line straight to 3.3 V. Leave it open!" : "JP1 joins the ESP32-CAM's extra GND pin to ground. Open or closed both work."}</div>
-        <div class="acts"><button class="btn" id="actJp">${st.jp[s.ref] ? "Remove the solder" : "Add a solder blob"}</button></div>`;
+      info.innerHTML = `${L.jp(s.ref, st.jp[s.ref])}<div class="tip">${s.ref === "JP2" ? L.jp2 : L.jp1}</div>
+        <div class="acts"><button class="btn" id="actJp">${st.jp[s.ref] ? L.jpDel : L.jpAdd}</button></div>`;
       $("actJp").onclick = () => { st.jp[s.ref] = !st.jp[s.ref]; changed(); showInfo(); };
       return;
     }
-    if (!p) { info.textContent = `${s.ref}: empty place.`; return; }
+    if (!p) { info.textContent = L.empty(s.ref); return; }
     const steps = ORIENT_STEPS[p.polar];
-    info.innerHTML = `<b class="mono">${s.ref}</b> · ${esc(p.label)}${pl.lock ? " <span class='note'>(pre-soldered)</span>" : ""}
-      <div class="tip">${TIPS[p.kind](p)}</div>
-      <div class="acts">${steps.length > 1 && !pl.lock ? `<button class="btn" id="actRot">↻ Turn it</button>` : ""}
-      ${!pl.lock ? `<button class="btn" id="actDel">✕ Take it off</button>` : ""}</div>`;
+    info.innerHTML = `<b class="mono">${s.ref}</b> · ${esc(label(p))}${pl.lock ? ` <span class='note'>${L.pre}</span>` : ""}
+      <div class="tip">${tip(p)}</div>
+      <div class="acts">${steps.length > 1 && !pl.lock ? `<button class="btn" id="actRot">${L.turn}</button>` : ""}
+      ${!pl.lock ? `<button class="btn" id="actDel">${L.remove}</button>` : ""}</div>`;
     if ($("actRot")) $("actRot").onclick = () => rotateSel();
     if ($("actDel")) $("actDel").onclick = () => { delete st.placed[s.ref]; st.selRef = null; changed(); showInfo(); };
     return;
@@ -456,24 +772,23 @@ function showInfo() {
   if (st.selPart) {
     const p = PT[st.selPart];
     const n = D.slots.filter((s) => s.cls === p.cls && !st.placed[s.ref] && s.side === st.side).length;
-    const other = D.slots.filter((s) => s.cls === p.cls && !st.placed[s.ref] && s.side !== st.side).length;
-    info.innerHTML = `<b>${esc(p.label)}</b><div class="tip">${TIPS[p.kind](p)}</div>
-      <div class="tip">${n} free place${n === 1 ? "" : "s"} for this kind of part on this side${other ? `, ${other} on the ${st.side === "F" ? "bottom" : "top"} side` : ""}.</div>`;
+    const o = D.slots.filter((s) => s.cls === p.cls && !st.placed[s.ref] && s.side !== st.side).length;
+    info.innerHTML = `<b>${esc(label(p))}</b><div class="tip">${tip(p)}</div><div class="tip">${L.free(n, o, L.sideName[st.side === "F" ? "B" : "F"])}</div>`;
     return;
   }
-  info.textContent = "Tap a part below. The places where it fits light up on the board.";
+  info.textContent = L.infoStart;
 }
-function hint(t) { $("hint").textContent = t; }
+let hintFn = () => L.hintStart;
+function hint(fn) { hintFn = fn; $("hint").textContent = fn(); }
 
-// ------------------------------------------------------------------ actions
+// ================================================================== actions
 function selectPart(key) {
   st.selPart = key; st.selRef = null;
   if (key) {
     const p = PT[key];
-    const here = D.slots.some((s) => s.cls === p.cls && s.side === st.side);
-    if (!here) setSide(st.side === "F" ? "B" : "F");
-    hint(`Now tap a highlighted place for: ${p.label}.`);
-  } else hint("Pick a part in the tray, then tap its place on the board.");
+    if (!D.slots.some((s) => s.cls === p.cls && s.side === st.side)) setSide(st.side === "F" ? "B" : "F");
+    hint(() => L.hintPick(label(p)));
+  } else hint(() => L.hintStart);
   drawTray(); drawZones(); drawParts(); showInfo();
 }
 function rotateSel() {
@@ -487,17 +802,17 @@ function tapSlot(ref) {
   if (s.cls === "jp") { st.selRef = ref; st.selPart = null; drawTray(); redraw(); showInfo(); return; }
   if (st.selPart && !st.placed[ref]) {
     const p = PT[st.selPart];
-    if (p.cls !== s.cls) { hint(`A ${p.label.toLowerCase()} does not fit in ${ref}. Try a highlighted place.`); return; }
+    if (p.cls !== s.cls) { hint(() => L.noFit(label(p), ref)); return; }
     const steps = ORIENT_STEPS[p.polar];
-    st.placed[ref] = { part: p.key, q: steps[Math.floor(Math.random() * steps.length)] };   // the child has to check the direction
+    st.placed[ref] = { part: p.key, q: steps[Math.floor(Math.random() * steps.length)] };
     st.selRef = ref;
     if (remaining(p.key) <= 0) st.selPart = null;
-    hint(steps.length > 1 ? `${ref} placed. Check its direction: tap “Turn it” if the marks do not match.` : `${ref} placed.`);
+    hint(steps.length > 1 ? () => L.placedTurn(ref) : () => L.placed(ref));
     changed(); showInfo();
     return;
   }
   if (st.placed[ref]) { st.selRef = st.selRef === ref ? null : ref; st.selPart = null; drawTray(); redraw(); showInfo(); return; }
-  hint(`${ref} is empty. Pick a part in the tray first.`);
+  hint(() => L.emptyPick(ref));
 }
 function setSide(side) {
   st.side = side;
@@ -514,150 +829,137 @@ function applyKit() {
   }
 }
 
-// ------------------------------------------------------------------ the electronics: what this board would do
+// ================================================================== the electronics: what this board would do
 function okAt(ref) { const pl = st.placed[ref]; return !!pl && pl.part === SL[ref].ok && pl.q === 0; }
 function partAt(ref) { const pl = st.placed[ref]; return pl ? PT[pl.part] : null; }
 function flipped(ref) { const pl = st.placed[ref]; return !!pl && pl.q !== 0 && PT[pl.part].polar > 0; }
 function resOhm(ref) { const p = partAt(ref); return p && p.kind === "res" ? p.ohm : null; }
-const R = (ref) => `<button class="ref" data-ref="${ref}">${ref}</button>`;
 
 function simulate() {
+  const M = L.m, T = L.rep.T;
   const rows = [], fx = { glow: [], rgb: {}, smoke: [], hot: [], wheels: {}, oled: null, beep: false };
   const add = (lvl, title, d) => rows.push({ lvl, title, d });
   const bad = [];
 
-  // ---- power: battery -> J4/J5 -> U6 -> VCC -> U8 (EN = R15) -> 3V3
+  // power: battery -> J4/J5 -> U6 -> VCC -> U8 (EN = R15) -> 3V3
   const battery = !!st.placed.J4 || !!st.placed.J5;
   let power = true, unstable = false;
-  if (!battery) { power = false; add("fail", "Power", `No battery socket: fit ${R("J4")} (JST) or ${R("J5")} (screw terminal).`); bad.push("J4"); }
-  else if (!st.placed.U6) { power = false; add("fail", "Power", `The power switch ${R("U6")} is missing: the battery never reaches the board.`); bad.push("U6"); }
-  else if (!st.placed.U8) { power = false; add("fail", "Power", `The 3.3 V regulator ${R("U8")} is missing.`); bad.push("U8"); }
-  else if (flipped("U8")) { power = false; fx.hot.push("U8"); add("fire", "Power", `${R("U8")} is turned around: no 3.3 V, and the regulator gets hot.`); bad.push("U8"); }
-  else if (resOhm("R15") === null) { power = false; add("fail", "Power", `The regulator stays off: its enable pin needs ${R("R15")} (10 kΩ).`); bad.push("R15"); }
+  if (!battery) { power = false; add("fail", T.power, M.noBatt()); bad.push("J4"); }
+  else if (!st.placed.U6) { power = false; add("fail", T.power, M.noSwitch()); bad.push("U6"); }
+  else if (!st.placed.U8) { power = false; add("fail", T.power, M.noReg()); bad.push("U8"); }
+  else if (flipped("U8")) { power = false; fx.hot.push("U8"); add("fire", T.power, M.regFlip()); bad.push("U8"); }
+  else if (resOhm("R15") === null) { power = false; add("fail", T.power, M.noEn()); bad.push("R15"); }
   if (power) {
     const w = [];
-    if (!(partAt("C5") && partAt("C5").kind === "cap")) { unstable = true; w.push(`${R("C5")} (regulator input)`); }
-    if (!(partAt("C7") && partAt("C7").kind === "cap")) { unstable = true; w.push(`${R("C7")} (3.3 V output)`); }
-    if (st.placed.C2 && flipped("C2")) { fx.smoke.push("C2"); add("fire", "Big capacitor", `${R("C2")} is in backwards: it heats up and can pop. Turn the stripe (−) the other way.`); bad.push("C2"); }
-    if (w.length) add("warn", "Power", `3.3 V is there but wobbly: ${w.join(" and ")} missing. The ESP32 may restart when Wi-Fi sends.`);
-    else add("ok", "Power", "Battery → switch → 3.3 V regulator: all good.");
+    if (!(partAt("C5") && partAt("C5").kind === "cap")) { unstable = true; w.push(`${R("C5")} (${M.capIn()})`); }
+    if (!(partAt("C7") && partAt("C7").kind === "cap")) { unstable = true; w.push(`${R("C7")} (${M.capOut()})`); }
+    if (st.placed.C2 && flipped("C2")) { fx.smoke.push("C2"); add("fire", T.bigcap, M.c2Flip()); bad.push("C2"); }
+    if (w.length) add("warn", T.power, M.wobbly(w.join(M.and)));
+    else add("ok", T.power, M.powerOk());
   }
-  if (st.jp.JP2) {
-    if (power || battery) { fx.smoke.push("U1"); add("fire", "Overvoltage", `${R("JP2")} is closed: up to 4.2 V from the battery reaches the 3.3 V parts. The ESP32-CAM, OLED and expanders can be damaged. Remove that solder.`); bad.push("JP2"); }
-  }
+  if (st.jp.JP2 && battery) { fx.smoke.push("U1"); add("fire", T.over, M.jp2()); bad.push("JP2"); }
   const p3 = power && !st.jp.JP2;
 
-  // ---- the ESP32-CAM
+  // ESP32-CAM
   let brain = false;
-  if (!st.placed.U1) add(p3 ? "fail" : "warn", "ESP32-CAM", `No ${R("U1")} module: nothing can run.`), bad.push("U1");
-  else if (flipped("U1")) { fx.smoke.push("U1"); add("fire", "ESP32-CAM", `${R("U1")} is turned around: 3.3 V lands on the wrong pins. Camera at the top, antenna at the bottom.`); bad.push("U1"); }
+  if (!st.placed.U1) { add(p3 ? "fail" : "warn", T.esp, M.noEsp()); bad.push("U1"); }
+  else if (flipped("U1")) { fx.smoke.push("U1"); add("fire", T.esp, M.espFlip()); bad.push("U1"); }
   else if (p3) {
     brain = true;
-    if (resOhm("R4") === null) add("warn", "ESP32-CAM", `It starts, but sometimes it stays in “download mode” and does nothing: the BOOT line needs ${R("R4")} (10 kΩ).`), bad.push("R4");
-    else add("ok", "ESP32-CAM", unstable ? "Starts, joins Wi-Fi, but may restart now and then (see Power)." : "Starts, joins Wi-Fi, camera on.");
+    if (resOhm("R4") === null) { add("warn", T.esp, M.noR4()); bad.push("R4"); }
+    else add("ok", T.esp, M.espOk(unstable));
   }
 
-  // ---- I2C bus: R12, R13, OLED, U3, U5
+  // I2C bus: R12, R13, OLED, U3, U5
   let bus = brain;
   if (brain) {
     const pu = ["R12", "R13"].filter((r) => resOhm(r) === null);
-    if (pu.length) { bus = false; add("fail", "I²C bus", `The bus to the screen and expanders needs its pull-ups: ${pu.map(R).join(", ")} (10 kΩ) missing.`); bad.push(...pu); }
-    else if (["R12", "R13"].some((r) => resOhm(r) < 1000)) add("warn", "I²C bus", "Works, but the pull-ups are too strong (use 10 kΩ): they waste current.");
+    if (pu.length) { bus = false; add("fail", T.bus, M.noPullup(pu)); bad.push(...pu); }
+    else if (["R12", "R13"].some((r) => resOhm(r) < 1000)) add("warn", T.bus, M.strongPullup());
   }
-  // OLED
-  if (!st.placed.BB1) add(brain ? "fail" : "warn", "OLED screen", `No screen in ${R("BB1")}.`), bad.push("BB1");
-  else if (flipped("BB1")) { fx.smoke.push("BB1"); add("fire", "OLED screen", `${R("BB1")} is turned around: GND and VCC are swapped. Match GND·VCC·SCL·SDA to the board.`); bad.push("BB1"); }
-  else if (bus) { fx.oled = unstable ? "flicker" : "on"; add("ok", "OLED screen", "Shows the board name and its IP address."); }
-  else if (brain) add("fail", "OLED screen", "Stays dark: no I²C bus.");
-  // expanders + LED bars
+  if (!st.placed.BB1) { add(brain ? "fail" : "warn", T.oled, M.noOled()); bad.push("BB1"); }
+  else if (flipped("BB1")) { fx.smoke.push("BB1"); add("fire", T.oled, M.oledFlip()); bad.push("BB1"); }
+  else if (bus) { fx.oled = unstable ? "flicker" : "on"; add("ok", T.oled, M.oledOk()); }
+  else if (brain) add("fail", T.oled, M.noBus());
   const bar = (chip, leds, color, addr) => {
-    const name = color === "yellow" ? "Yellow LEDs" : "Green LEDs";
-    if (!st.placed[chip]) { add(brain ? "fail" : "warn", name, `The expander ${R(chip)} (I²C ${addr}) is missing: all 8 stay dark.`); bad.push(chip); return; }
-    if (flipped(chip)) { fx.hot.push(chip); add("fire", name, `${R(chip)} is turned around: it gets hot and all 8 stay dark. Dot on the chip → dot on the board.`); bad.push(chip); return; }
-    if (!bus) { if (brain) add("fail", name, "All dark: no I²C bus."); return; }
+    const name = color === "yellow" ? T.yellow : T.green;
+    if (!st.placed[chip]) { add(brain ? "fail" : "warn", name, M.noChip(chip, addr)); bad.push(chip); return; }
+    if (flipped(chip)) { fx.hot.push(chip); add("fire", name, M.chipFlip(chip)); bad.push(chip); return; }
+    if (!bus) { if (brain) add("fail", name, M.barNoBus()); return; }
     const dark = [], dim = [], wrongCol = [];
     for (const d of leds) {
       const r = D.circuit.leds[d], lp = partAt(d), ohm = resOhm(r);
-      if (!lp || flipped(d) || ohm === null) { dark.push(d); if (!lp || flipped(d)) bad.push(d); else bad.push(r); continue; }
-      const i = (3.3 - 2.0) / ohm, br = Math.max(.08, Math.min(1, i / .0039));
+      if (!lp || flipped(d) || ohm === null) { dark.push(d); bad.push(!lp || flipped(d) ? d : r); continue; }
+      const br = Math.max(.08, Math.min(1, ((3.3 - 2.0) / ohm) / .0039));
       if (br < .6) { dim.push(d); bad.push(r); }
       if (lp.color !== color) wrongCol.push(d);
       fx.glow.push({ ref: d, color: lp.color, br });
     }
-    if (!dark.length && !dim.length && !wrongCol.length) { add("ok", name, `All 8 light up (expander ${addr}).`); return; }
+    if (!dark.length && !dim.length && !wrongCol.length) { add("ok", name, M.barOk(addr)); return; }
     const parts = [];
-    if (dark.length) parts.push(`dark: ${dark.map((d) => `${R(d)} <span class="note">(${!partAt(d) ? "missing" : flipped(d) ? "backwards" : "check " + D.circuit.leds[d]})</span>`).join(", ")}`);
-    if (dim.length) parts.push(`dim: ${dim.map((d) => `${R(d)} <span class="note">(${D.circuit.leds[d]} should be 330 Ω)</span>`).join(", ")}`);
-    if (wrongCol.length) parts.push(`wrong colour: ${wrongCol.map(R).join(", ")}`);
-    add(dark.length ? "fail" : "warn", name, parts.join("; ") + ".");
+    if (dark.length) parts.push(M.dark(dark.map((d) => `${R(d)} <span class="note">(${!partAt(d) ? M.why.missing : flipped(d) ? M.why.back : M.why.check(D.circuit.leds[d])})</span>`).join(", ")));
+    if (dim.length) parts.push(M.dim(dim.map((d) => `${R(d)} <span class="note">(${M.why.dim(D.circuit.leds[d])})</span>`).join(", ")));
+    if (wrongCol.length) parts.push(M.wrongCol(RS(wrongCol)));
+    add(dark.length ? "fail" : "warn", name, parts.join(" ; ") + ".");
   };
   bar("U3", D.circuit.yellow, "yellow", "0x38");
   bar("U5", D.circuit.green, "green", "0x39");
 
-  // ---- NeoPixels: data goes D3 -> D2 -> D1 -> D4, one bad pixel stops the rest
+  // NeoPixels: data goes D3 -> D2 -> D1 -> D4, one bad pixel stops the rest
   if (brain) {
-    let chainOk = true, stop = null;
+    let stop = null;
     for (const d of D.circuit.chain) {
-      if (chainOk && okAt(d)) { fx.rgb[d] = true; continue; }
-      if (chainOk) { stop = d; chainOk = false; if (flipped(d)) fx.hot.push(d); bad.push(d); }
+      if (!stop && okAt(d)) { fx.rgb[d] = true; continue; }
+      if (!stop) { stop = d; if (flipped(d)) fx.hot.push(d); bad.push(d); }
     }
-    if (!stop) add("ok", "NeoPixels", `${D.circuit.chain.map(R).join(" → ")}: red, green, blue, white, then the status colour.`);
-    else {
-      const after = D.circuit.chain.slice(D.circuit.chain.indexOf(stop) + 1);
-      add("fail", "NeoPixels", `The chain stops at ${R(stop)} (${!st.placed[stop] ? "missing" : "turned the wrong way"}).` +
-        (after.length ? ` The data never reaches ${after.map(R).join(", ")}, so they stay dark too.` : "") +
-        (SL[stop].side === "B" ? " It is on the bottom side." : ""));
-    }
+    if (!stop) add("ok", T.neo, M.neoOk(D.circuit.chain.map(R).join(L.arrow || " → ")));
+    else add("fail", T.neo, M.neoStop(stop, !st.placed[stop], D.circuit.chain.slice(D.circuit.chain.indexOf(stop) + 1), SL[stop].side === "B"));
   }
 
-  // ---- motors: L9110 U2 -> J1, U4 -> J2
+  // motors: L9110 U2 -> J1, U4 -> J2
   const motor = (chip, jack, name) => {
     const p = partAt(chip);
-    if (!p) { add(brain ? "fail" : "warn", name, `The motor driver ${R(chip)} is missing.`); bad.push(chip); return; }
-    if (p.chip !== "L9110") { fx.hot.push(chip); add("fire", name, `${R(chip)} holds a ${p.chip}, not an L9110 motor driver.`); bad.push(chip); return; }
-    if (flipped(chip)) { fx.hot.push(chip); add("fire", name, `${R(chip)} is turned around: it gets hot, the motor does not turn.`); bad.push(chip); return; }
-    if (!st.placed[jack]) { add("fail", name, `The driver works, but there is no screw terminal ${R(jack)} for the motor wires.`); bad.push(jack); return; }
+    if (!p) { add(brain ? "fail" : "warn", name, M.noDrv(chip)); bad.push(chip); return; }
+    if (p.chip !== "L9110") { fx.hot.push(chip); add("fire", name, M.wrongDrv(chip, p.chip)); bad.push(chip); return; }
+    if (flipped(chip)) { fx.hot.push(chip); add("fire", name, M.drvFlip(chip)); bad.push(chip); return; }
+    if (!st.placed[jack]) { add("fail", name, M.noJack(jack)); bad.push(jack); return; }
     if (!brain) return;
     fx.wheels[jack] = true;
-    add(st.placed.C2 ? "ok" : "warn", name, st.placed.C2 ? "Turns forward and backward." : `Turns, but the board may restart when the motor starts: the big capacitor ${R("C2")} is missing.`);
-    if (!st.placed.C2) bad.push("C2");
+    if (st.placed.C2) add("ok", name, M.motOk()); else { add("warn", name, M.motNoC2()); bad.push("C2"); }
   };
-  motor("U2", "J1", "Motor A (J1)");
-  motor("U4", "J2", "Motor B (J2)");
+  motor("U2", "J1", T.motA);
+  motor("U4", "J2", T.motB);
 
-  // ---- buzzer + switches
+  // buzzer + switches
   if (brain) {
-    if (st.placed.BZ1) { fx.beep = true; add("ok", "Buzzer", "Beeps at start-up."); } else { add("fail", "Buzzer", `Silent: ${R("BZ1")} is missing.`); bad.push("BZ1"); }
+    if (st.placed.BZ1) { fx.beep = true; add("ok", T.buzzer, M.beep()); } else { add("fail", T.buzzer, M.noBuzz()); bad.push("BZ1"); }
     const sw = ["SW2", "SW3"].filter((r) => !st.placed[r]);
-    add(sw.length ? "warn" : "ok", "Bumpers", sw.length ? `${sw.map(R).join(", ")} missing: the robot will not feel what it hits.` : "SW2 and SW3 react when pressed.");
-    bad.push(...sw);
-    if (!st.placed.SW1) { add("warn", "BOOT button", `${R("SW1")} missing: you can still flash with the ESP32-CAM-MB adapter.`); bad.push("SW1"); }
+    if (sw.length) { add("warn", T.bump, M.noBump(sw)); bad.push(...sw); } else add("ok", T.bump, M.bumpOk());
+    if (!st.placed.SW1) { add("warn", T.boot, M.noBoot()); bad.push("SW1"); }
   }
 
-  // ---- charging (only with USB-C plugged in)
+  // charging (only with USB-C plugged in)
   if (st.usb) {
     const tp = partAt("U7");
     const cc = ["R10", "R11"].filter((r) => resOhm(r) !== 5100);
-    if (!st.placed.J3) { add("fail", "Charging", `No USB-C socket ${R("J3")}.`); bad.push("J3"); }
-    else if (!tp) { add("fail", "Charging", `The charger chip ${R("U7")} is missing.`); bad.push("U7"); }
-    else if (tp.chip !== "TP4056") { fx.hot.push("U7"); add("fire", "Charging", `${R("U7")} holds an ${tp.chip}, not the TP4056 charger.`); bad.push("U7"); }
-    else if (flipped("U7")) { fx.smoke.push("U7"); add("fire", "Charging", `${R("U7")} is turned around: it burns as soon as USB is plugged in.`); bad.push("U7"); }
+    if (!st.placed.J3) { add("fail", T.charge, M.noUsb()); bad.push("J3"); }
+    else if (!tp) { add("fail", T.charge, M.noTp()); bad.push("U7"); }
+    else if (tp.chip !== "TP4056") { fx.hot.push("U7"); add("fire", T.charge, M.wrongTp(tp.chip)); bad.push("U7"); }
+    else if (flipped("U7")) { fx.smoke.push("U7"); add("fire", T.charge, M.tpFlip()); bad.push("U7"); }
     else {
       const rp = resOhm("R17");
       let d = "", lvl = "ok";
-      if (rp === null) { lvl = "fail"; d = `No charging: the current-setting resistor ${R("R17")} (2.4 kΩ) is missing.`; bad.push("R17"); }
+      if (rp === null) { lvl = "fail"; d = M.noProg(); bad.push("R17"); }
       else {
         const ma = Math.min(1000, Math.round(1200000 / rp));
-        d = `Charging at about ${ma} mA.`;
-        if (rp !== 2400) { lvl = ma > 800 ? "fire" : "warn"; d += ma > 800 ? ` Too much: the chip gets very hot. ${R("R17")} should be 2.4 kΩ.` : ` Slow: ${R("R17")} should be 2.4 kΩ for 500 mA.`; bad.push("R17"); }
-        if (cc.length) { lvl = lvl === "ok" ? "warn" : lvl; d += ` A USB-C charger gives no power: ${cc.map(R).join(", ")} should be 5.1 kΩ. Only a USB-A to USB-C cable works.`; bad.push(...cc); }
-        const led = (dref) => { const r = D.circuit.leds[dref], p = partAt(dref), o = resOhm(r); return p && !flipped(dref) && o !== null; };
-        if (rp !== null) {
-          if (led("D13")) fx.glow.push({ ref: "D13", color: "red", br: 1 }); else { d += ` The red “charging” LED ${R("D13")} stays dark.`; lvl = lvl === "ok" ? "warn" : lvl; bad.push("D13"); }
-          if (!led("D15")) { d += ` The green “full” LED ${R("D15")} will not light either.`; lvl = lvl === "ok" ? "warn" : lvl; bad.push("D15"); }
-        }
+        d = M.chargeMa(ma);
+        if (rp !== 2400) { lvl = ma > 800 ? "fire" : "warn"; d += ma > 800 ? M.tooMuch() : M.slow(); bad.push("R17"); }
+        if (cc.length) { if (lvl === "ok") lvl = "warn"; d += M.cc(cc); bad.push(...cc); }
+        const led = (dref) => { const p = partAt(dref); return p && !flipped(dref) && resOhm(D.circuit.leds[dref]) !== null; };
+        if (led("D13")) fx.glow.push({ ref: "D13", color: "red", br: 1 }); else { d += M.noRed(); if (lvl === "ok") lvl = "warn"; bad.push("D13"); }
+        if (!led("D15")) { d += M.noGreen(); if (lvl === "ok") lvl = "warn"; bad.push("D15"); }
       }
-      add(lvl, "Charging (USB-C)", d);
+      add(lvl, T.charge, d);
     }
   }
 
@@ -666,7 +968,7 @@ function simulate() {
   return { rows, fx, worst: ["ok", "warn", "fail", "fire"][worst], bad: new Set(bad.filter((r) => SL[r])) };
 }
 
-// ------------------------------------------------------------------ power-on display
+// ================================================================== power-on display
 let fxState = null, rgbTimer = null, audio = null;
 function beep() {
   try {
@@ -685,17 +987,17 @@ function drawFx() {
   const f = fxState, defs = el("defs");
   const glowGrad = (id, col) => { const g = el("radialGradient", { id }); g.innerHTML = `<stop offset="0" stop-color="${col}" stop-opacity=".95"/><stop offset=".45" stop-color="${col}" stop-opacity=".55"/><stop offset="1" stop-color="${col}" stop-opacity="0"/>`; defs.appendChild(g); };
   glowGrad("gy", "#ffd83a"); glowGrad("gg", "#4dff6a"); glowGrad("gr", "#ff4a3a");
-  const rgbCols = ["#ff3030", "#30ff50", "#3070ff", "#ffffff"], rgbNow = rgbCols[f.rgbStep % 4] || "#30ff50";
-  glowGrad("gx", f.rgbStep >= 4 ? "#30ff50" : rgbNow);
+  const rgbCols = ["#ff3030", "#30ff50", "#3070ff", "#ffffff"];
+  glowGrad("gx", f.rgbStep >= 4 ? "#30ff50" : rgbCols[f.rgbStep % 4]);
   gFx.appendChild(defs);
   const at = (ref) => { const s = SL[ref]; const [lx, ly] = s.cls === "led3" ? [(s.pads[0].x + s.pads[1].x) / 2, (s.pads[0].y + s.pads[1].y) / 2] : mid(s); return toWorld(s, lx, ly); };
   for (const g of f.glow) {
-    const s = SL[g.ref]; if (s.side !== st.side) continue;
+    if (SL[g.ref].side !== st.side) continue;
     const [x, y] = at(g.ref), id = g.color === "yellow" ? "gy" : g.color === "green" ? "gg" : "gr";
     gFx.appendChild(el("circle", { cx: x, cy: y, r: 2.4 + 2.2 * g.br, fill: `url(#${id})`, opacity: .35 + .65 * g.br }));
   }
   for (const ref in f.rgb) {
-    const s = SL[ref]; if (s.side !== st.side) continue;
+    if (SL[ref].side !== st.side) continue;
     const [x, y] = at(ref);
     gFx.appendChild(el("circle", { cx: x, cy: y, r: 6, fill: "url(#gx)" }));
   }
@@ -729,19 +1031,17 @@ function runPower(withSound) {
   st.report = true;
   fxState = Object.assign({ rgbStep: 0 }, res.fx);
   clearInterval(rgbTimer);
-  if (Object.keys(fxState.rgb).length) {
-    rgbTimer = setInterval(() => { fxState.rgbStep++; drawFx(); if (fxState.rgbStep >= 4) clearInterval(rgbTimer); }, 650);
-  }
+  if (Object.keys(fxState.rgb).length) rgbTimer = setInterval(() => { fxState.rgbStep++; drawFx(); if (fxState.rgbStep >= 4) clearInterval(rgbTimer); }, 650);
   if (withSound && res.fx.beep) beep();
   $("report").hidden = false;
   const v = $("verdict");
   v.className = "verdict " + res.worst;
-  v.textContent = { ok: "WORKS", warn: "WORKS, WITH WARNINGS", fail: "SOMETHING IS WRONG", fire: "DANGER: SWITCH OFF" }[res.worst];
-  $("repTitle").textContent = st.usb ? "Power-on test (USB-C plugged in)" : "Power-on test";
+  v.textContent = L.rep.v[res.worst];
+  $("repTitle").textContent = st.usb ? L.rep.titleUsb : L.rep.title;
   $("rows").innerHTML = res.rows.map((r) => `<div class="row ${r.lvl}"><span class="ic">${{ ok: "✔", warn: "!", fail: "✖", fire: "🔥" }[r.lvl]}</span><div><b>${r.title}</b> <div class="d">${r.d}</div></div></div>`).join("");
   $("rows").querySelectorAll(".ref").forEach((b) => b.addEventListener("click", () => focusRef(b.dataset.ref)));
   $("st3").classList.add("on"); $("st1").classList.remove("on");
-  $("usbBtn").textContent = st.usb ? "🔌 Unplug USB-C" : "🔌 Plug in USB-C";
+  $("usbBtn").textContent = st.usb ? L.rep.usbOut : L.rep.usbIn;
   drawFx();
 }
 function focusRef(ref) {
@@ -753,36 +1053,40 @@ function focusRef(ref) {
   drawTray(); redraw(); showInfo();
 }
 
-// ------------------------------------------------------------------ check my board
+// ================================================================== check my board
+let lastCheck = false;
 function check() {
+  lastCheck = true;
+  const C = L.ck;
   const todo = D.slots.filter((s) => s.cls !== "jp");
   const missing = todo.filter((s) => !st.placed[s.ref]);
   const wrong = todo.filter((s) => st.placed[s.ref] && st.placed[s.ref].part !== s.ok);
   const turned = todo.filter((s) => st.placed[s.ref] && st.placed[s.ref].part === s.ok && st.placed[s.ref].q !== 0);
   const tips = [];
-  for (const s of turned.slice(0, 3)) tips.push(`${R(s.ref)} is the right part but points the wrong way. ${TIPS[PT[s.ok].kind](PT[s.ok])}`);
-  for (const s of wrong.slice(0, 3)) tips.push(`${R(s.ref)} does not hold the part the board asks for. Read the value next to ${s.ref} on the board, or tap it to see what is there.`);
-  if (st.jp.JP2) tips.push(`${R("JP2")} has solder on it. Should it?`);
+  for (const s of turned.slice(0, 3)) tips.push(C.turned(s.ref, tip(PT[s.ok])));
+  for (const s of wrong.slice(0, 3)) tips.push(C.wrong(s.ref));
+  if (st.jp.JP2) tips.push(C.jp2());
   st.flags = new Set([...turned, ...wrong].map((s) => s.ref));
   $("st2").classList.add("on");
   const info = $("info");
-  if (!missing.length && !wrong.length && !turned.length && !st.jp.JP2) {
-    info.innerHTML = `<b>Every part is in place and turned the right way.</b><div class="tip">Now press ⚡ Power on.</div>`;
-  } else {
-    info.innerHTML = `<b>${missing.length} missing · ${wrong.length} wrong part${wrong.length === 1 ? "" : "s"} · ${turned.length} turned the wrong way</b>
+  if (!missing.length && !wrong.length && !turned.length && !st.jp.JP2) info.innerHTML = C.allGood;
+  else {
+    const names = [...new Set(missing.map((s) => label(PT[s.ok])))];
+    info.innerHTML = `${C.sum(missing.length, wrong.length, turned.length)}
       <ul class="issues">${tips.map((t) => `<li>${t}</li>`).join("")}</ul>
-      ${missing.length ? `<div class="tip">Still to place: ${[...new Set(missing.map((s) => PT[s.ok] ? PT[s.ok].label : s.ref))].slice(0, 6).join(", ")}${missing.length > 6 ? "…" : ""}.</div>` : ""}
-      <div class="tip">Red outlines on the board show the places to look at.</div>`;
+      ${missing.length ? `<div class="tip">${C.todo(names.slice(0, 6).join(", "), names.length > 6)}</div>` : ""}
+      <div class="tip">${C.red}</div>`;
     info.querySelectorAll(".ref").forEach((b) => b.addEventListener("click", () => focusRef(b.dataset.ref)));
   }
   redraw();
 }
 
-// ------------------------------------------------------------------ teacher tools
+// ================================================================== teacher tools
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
 function fillAll() {
   for (const s of D.slots) if (s.cls !== "jp") st.placed[s.ref] = Object.assign({ part: s.ok, q: 0 }, st.kit && KIT_CLASSES.has(s.cls) ? { lock: true } : {});
   st.jp = { JP1: false, JP2: false };
-  changed(); hint("Every part is placed correctly. Try ⚡ Power on, or “Break something”.");
+  changed(); hint(() => L.hintFilled);
 }
 function breakSomething() {
   fillAll();
@@ -803,15 +1107,40 @@ function breakSomething() {
   st.broken = pick(options)();
   st.report = false; $("report").hidden = true; fxState = null;
   changed();
-  $("teachTip").textContent = "One mistake is hidden in this board. Power it on and use the report to find it. (Teacher: it is at " + st.broken + ".)";
-  hint("A mistake is hidden somewhere. Press ⚡ Power on and investigate.");
+  $("teachTip").textContent = L.teachHidden(st.broken);
+  hint(() => L.hintBroken);
 }
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
-// ------------------------------------------------------------------ zoom + pan + tap
+// ================================================================== language
+function setLang(lang, remember = true) {
+  st.lang = TXT[lang] ? lang : "en"; L = TXT[st.lang];
+  const root = document.documentElement;
+  root.lang = st.lang; root.dir = st.lang === "ar" ? "rtl" : "ltr";
+  document.title = L.title;
+  document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = L[e.dataset.t]; });
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === st.lang));
+  $("teachTip").textContent = st.broken ? L.teachHidden(st.broken) : L.teachTip;
+  $("hint").textContent = hintFn();
+  if (remember) try { localStorage.setItem("bench-v5-lang", st.lang); } catch (e) {}
+  if (!D) return;
+  drawTray(); progress();
+  if (lastCheck && !st.selRef && !st.selPart) check(); else showInfo();
+  if (st.report) runPower(false);
+}
+function startLang() {
+  const h = (location.hash || "").replace("#", "");
+  if (TXT[h]) return h;
+  try { const s = localStorage.getItem("bench-v5-lang"); if (TXT[s]) return s; } catch (e) {}
+  const n = (navigator.language || "en").slice(0, 2);
+  return TXT[n] ? n : "en";
+}
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+window.addEventListener("hashchange", () => { const h = location.hash.replace("#", ""); if (TXT[h]) setLang(h); });
+
+// ================================================================== zoom + pan + tap
 let drag = null;
 const pts = new Map();
-function svgPoint(cx, cy) { const r = svg.getBoundingClientRect(); const sc = Math.max(VB[2] / r.width, VB[3] / r.height); const ox = (r.width * sc - VB[2]) / 2, oy = (r.height * sc - VB[3]) / 2; return [VB[0] - ox + (cx - r.left) * sc, VB[1] - oy + (cy - r.top) * sc, sc]; }
+function svgPoint(cx, cy) { const r = svg.getBoundingClientRect(); const sc = Math.max(VB[2] / r.width, VB[3] / r.height); const ox = (r.width * sc - VB[2]) / 2, oy = (r.height * sc - VB[3]) / 2; return [VB[0] - ox + (cx - r.left) * sc, VB[1] - oy + (cy - r.top) * sc]; }
 function zoomAt(f, cx, cy) {
   const [x, y] = svgPoint(cx, cy);
   const w = Math.min(BW + 6, Math.max(8, VB[2] * f)), h = w * VB[3] / VB[2];
@@ -826,10 +1155,7 @@ svg.addEventListener("pointerdown", (e) => {
 svg.addEventListener("pointermove", (e) => {
   if (!pts.has(e.pointerId) || !drag) return;
   pts.set(e.pointerId, [e.clientX, e.clientY]);
-  if (drag.pinch && pts.size === 2) {
-    const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-    setVB(drag.vb); zoomAt(drag.pinch / d, drag.cx, drag.cy); return;
-  }
+  if (drag.pinch && pts.size === 2) { const [a, b] = [...pts.values()]; setVB(drag.vb); zoomAt(drag.pinch / Math.hypot(a[0] - b[0], a[1] - b[1]), drag.cx, drag.cy); return; }
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (!drag.moved && Math.hypot(dx, dy) < 6) return;
   drag.moved = true; svg.classList.add("panning");
@@ -857,7 +1183,7 @@ $("zin").onclick = () => { const r = svg.getBoundingClientRect(); zoomAt(1 / 1.4
 $("zout").onclick = () => { const r = svg.getBoundingClientRect(); zoomAt(1.4, r.left + r.width / 2, r.top + r.height / 2); };
 $("zfit").onclick = fit;
 
-// ------------------------------------------------------------------ wiring
+// ================================================================== wiring
 $("sideF").onclick = () => setSide("F");
 $("sideB").onclick = () => setSide("B");
 $("kit").onchange = (e) => { st.kit = e.target.checked; applyKit(); changed(); };
@@ -866,9 +1192,13 @@ $("powerBtn").onclick = () => { runPower(true); $("report").scrollIntoView({ beh
 $("usbBtn").onclick = () => { st.usb = !st.usb; runPower(false); };
 $("fillBtn").onclick = fillAll;
 $("breakBtn").onclick = breakSomething;
-$("resetBtn").onclick = () => { st.placed = {}; st.jp = { JP1: false, JP2: false }; st.usb = false; st.report = false; st.broken = null; fxState = null; $("report").hidden = true; applyKit(); changed(); $("teachTip").textContent = "“Break something” hides one realistic mistake in a finished board. Power it on and find it."; ["st2", "st3"].forEach((i) => $(i).classList.remove("on")); };
+$("resetBtn").onclick = () => {
+  st.placed = {}; st.jp = { JP1: false, JP2: false }; st.usb = false; st.report = false; st.broken = null; fxState = null; lastCheck = false;
+  $("report").hidden = true; applyKit(); changed(); $("teachTip").textContent = L.teachTip; hint(() => L.hintStart);
+  ["st2", "st3"].forEach((i) => $(i).classList.remove("on"));
+};
 
-// ------------------------------------------------------------------ start
+// ================================================================== start
 function loadData() {
   try {   // embedded copy first: fetch() is blocked for pages opened from disk
     const t = document.getElementById("benchData").textContent.replace(/\/\*(END_)?BENCH_DATA\*\//g, "").trim();
@@ -877,16 +1207,18 @@ function loadData() {
   } catch (e) {}
   return fetch("bench_data.json").then((r) => r.json());
 }
+setLang(startLang(), false);
+globalThis.__L = (p) => label(p) + " | " + tip(p);
+globalThis.__T = { st, simulate, check, fillAll, breakSomething, setLang, get SL() { return SL; }, get D() { return D; } };
+// start
 loadData().then((data) => {
   D = data; [BX0, BY0, BX1, BY1] = D.bbox; BW = BX1 - BX0; BH = BY1 - BY0;
   D.slots.forEach((s) => (SL[s.ref] = s)); D.parts.forEach((p) => (PT[p.key] = p));
   svg.append(gImg, gMirror, gLabels); gMirror.append(gZones, gParts, gFx);
   try { const sv = JSON.parse(localStorage.getItem("bench-v5") || "null"); if (sv) { st.kit = sv.kit; st.placed = sv.placed || {}; st.jp = sv.jp || st.jp; $("kit").checked = st.kit; } } catch (e) {}
-  if (!Object.keys(st.placed).length) {   // a realistic first view: the kit, plus a few parts already placed as an example
-    applyKit();
-    for (const r of ["U1", "BB1", "D5", "D6"]) st.placed[r] = { part: SL[r].ok, q: 0 };
-  } else applyKit();
+  if (!Object.keys(st.placed).length) { applyKit(); for (const r of ["U1", "BB1", "D5", "D6"]) st.placed[r] = { part: SL[r].ok, q: 0 }; }
+  else applyKit();
   fit(); drawBoard(); drawTray(); progress(); showInfo();
-}).catch(() => { $("hint").textContent = "The board data is missing: run tools/make_bench_data.py, or open the page from a web server."; });
+}).catch(() => { $("hint").textContent = L.noData; });
 })();
 </script>

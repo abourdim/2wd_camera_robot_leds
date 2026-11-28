@@ -19,19 +19,31 @@ const stub = () => new Proxy(function () {}, {
   set: () => true,
   apply: () => stub(),
 });
-globalThis.document = { getElementById: () => stub(), createElementNS: () => stub(), createElement: () => stub(), addEventListener() {} };
-globalThis.window = {};
+globalThis.document = { getElementById: () => stub(), createElementNS: () => stub(), createElement: () => stub(), addEventListener() {}, querySelectorAll: () => [], documentElement: {}, title: "" };
+globalThis.location = { hash: "" }; globalThis.navigator = { language: "en" }; globalThis.window = { addEventListener() {} };
+
 globalThis.localStorage = { getItem: () => null, setItem() {} };
 globalThis.fetch = () => Promise.resolve({ json: () => Promise.resolve(JSON.parse(fs.readFileSync(json, "utf8"))) });
 eval(js);
 
 setTimeout(() => {
   const T = globalThis.__T, st = T.st;
+  for (const lang of (process.argv[4] || "en").split(",")) {
+  T.setLang(lang, false);
+  console.log("==== " + lang);
+  // every part label and tip must exist in this language
+  const html = (x) => String(x);
+  const missing = [];
+  for (const p of T.D.parts) {
+    try { const a = globalThis.__L(p); if (!a || /undefined/.test(a)) missing.push(p.key); } catch (e) { missing.push(p.key + " " + e.message); }
+  }
+  if (missing.length) console.log("MISSING labels/tips:", missing.join(", "));
   const run = (name, mutate) => {
     T.fillAll(); st.usb = false;
     if (mutate) mutate(st);
     const r = T.simulate();
     const bad = r.rows.filter((x) => x.lvl !== "ok").map((x) => `${x.lvl}:${x.title}`);
+    for (const x of r.rows) if (/undefined|NaN|\[object/.test(x.title + x.d)) console.log("  BAD TEXT in", name, ":", x.title, x.d.slice(0, 120));
     console.log(`${name.padEnd(34)} -> ${r.worst.padEnd(5)} ${bad.join(" | ")}`);
     return r;
   };
@@ -51,4 +63,5 @@ setTimeout(() => {
   run("R17 1k, USB", (s) => { s.placed.R17 = { part: "R1K", q: 0 }; s.usb = true; });
   const r = run("green LED in yellow place D5", (s) => (s.placed.D5 = { part: "LED3green", q: 0 }));
   console.log("glows:", r.fx.glow.length, "rgb:", Object.keys(r.fx.rgb).join(","), "wheels:", Object.keys(r.fx.wheels).join(","));
+  }
 }, 50);

@@ -7,4 +7,4 @@ The bench (`../assembly_bench.html`) is generated from the KiCad project, so it 
 2. `python extract_board.py ../../esp32_cam_plugin.kicad_pcb <work>`: outline, footprints, pads, courtyards -> `board.json`
 3. `python calibrate.py <work>`: fits the mm -> pixel mapping of the renders on the pad positions -> `calib.json`
 4. `python make_bench_data.py <work> .. ../../production`: `bench_data.json`, `bench_top.webp`, `bench_bottom.webp`
-5. `node bench_test.js ../assembly_bench.html ../bench_data.json`: power-on logic check on 15 sample boards
+5. `node bench_test.js ../assembly_bench.html ../bench_data.json en,fr,ar`: power-on logic check on 15 sample boards, in each language
