@@ -1,0 +1,892 @@
+<title>ESP32-CAM v5 Assembly Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a work bench. Left: the bare v5 board on a blue ESD mat. Right: the parts tray.
+   Under the board: the power-on report, written like the board's own production test. */
+:root {
+  --bg: #eef1f3; --panel: #ffffff; --ink: #1b2430; --muted: #5d6a77; --line: #d5dbe0;
+  --mat: #1e3d4b; --mat-grid: #284c5c; --accent: #b4602a; --accent-ink: #ffffff;
+  --ok: #1f8a4c; --warn: #b7791f; --fail: #c0392b; --fire: #e0531c; --sel: #ffb703;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10161b; --panel: #182129; --ink: #e3e9ee; --muted: #9aa8b5; --line: #2a3540;
+  --mat: #16303b; --mat-grid: #1f3d4a; --accent: #e08a4a; --accent-ink: #1a1208;
+  --ok: #3fbf74; --warn: #e0a83a; --fail: #ef6b5b; --fire: #ff7a3d; --sel: #ffc94d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10161b; --panel: #182129; --ink: #e3e9ee; --muted: #9aa8b5; --line: #2a3540;
+  --mat: #16303b; --mat-grid: #1f3d4a; --accent: #e08a4a; --accent-ink: #1a1208;
+  --ok: #3fbf74; --warn: #e0a83a; --fail: #ef6b5b; --fire: #ff7a3d; --sel: #ffc94d; color-scheme: dark }
+
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+button { font: inherit; }
+.mono { font-family: var(--mono); }
+
+header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-block: 14px 10px; }
+header.top h1 { font-size: 1.45rem; letter-spacing: -.01em; }
+header.top h1 small { font-family: var(--body); font-weight: 500; font-size: .85rem; color: var(--muted); margin-left: 8px; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.step { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 99px;
+  border: 1px solid var(--line); color: var(--muted); }
+.step.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; padding-block: 0 24px; }
+@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+
+.boardpane { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: transparent; color: var(--ink); padding: 6px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 13px; border-radius: 8px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn:focus-visible, .seg button:focus-visible, .chip:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+.toolbar .spacer { flex: 1; }
+.kit { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--muted); cursor: pointer; }
+.kit input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.mat { position: relative; border-radius: 14px; overflow: hidden; background-color: var(--mat);
+  background-image: linear-gradient(var(--mat-grid) 1px, transparent 1px), linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px);
+  background-size: 24px 24px; touch-action: none; height: min(78vh, 780px); min-height: 380px; }
+.mat svg { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+.mat svg.panning { cursor: grabbing; }
+.hintbar { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; justify-content: center; pointer-events: none; }
+.hintbar span { background: rgba(10, 20, 26, .82); color: #eef4f7; padding: 7px 12px; border-radius: 8px; font-size: .9rem; max-width: 100%; }
+.zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.zoom button { width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(10,20,26,.7); color: #fff; font-size: 1.1rem; cursor: pointer; }
+
+/* board layers */
+.zone { fill: transparent; stroke: transparent; stroke-width: .22; cursor: pointer; }
+.zone:hover { stroke: rgba(255,255,255,.65); stroke-dasharray: .6 .4; }
+.zone.fits { stroke: var(--sel); stroke-dasharray: .7 .45; fill: rgba(255, 183, 3, .10); }
+.zone.selected { stroke: var(--sel); stroke-width: .4; stroke-dasharray: none; }
+.zone.flag { stroke: var(--fail); stroke-width: .45; stroke-dasharray: none; fill: rgba(192,57,43,.15); }
+.part { pointer-events: none; }
+.part.locked { opacity: .92; }
+.label { font-family: var(--mono); font-size: 1.5px; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.65); stroke-width: .35px; pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes smoke { 0% { opacity: .0; transform: translate(0,0) scale(.6); } 20% { opacity: .8; } 100% { opacity: 0; transform: translate(1.5px,-9px) scale(2.2); } }
+@keyframes hot { 50% { opacity: .35; } }
+.wheel { animation: spin 1.1s linear infinite; transform-box: fill-box; transform-origin: center; }
+.puff { animation: smoke 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.hotglow { animation: hot 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .wheel, .puff, .hotglow { animation: none; } }
+
+/* tray */
+.tray { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.card h2 { font-size: 1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.card h2 .count { font-family: var(--mono); font-size: .85rem; color: var(--muted); font-weight: 500; }
+.meter { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.group-title { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 10px 0 6px; }
+.chips { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.chip { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: 10px; text-align: left; width: 100%;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 9px; padding: 6px 9px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { border-color: var(--sel); box-shadow: 0 0 0 2px var(--sel) inset; }
+.chip.done { opacity: .5; }
+.chip svg { width: 34px; height: 24px; }
+.chip .name { font-size: .88rem; min-width: 0; }
+.chip .left { font-family: var(--mono); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.info { font-size: .9rem; color: var(--ink); }
+.info .tip { color: var(--muted); margin-top: 4px; }
+.info .acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.tray .scroll { max-height: min(54vh, 560px); overflow: auto; padding-right: 2px; }
+@media (max-width: 860px) { .tray .scroll { max-height: none; } }
+
+/* report */
+.report { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.report h2 { font-size: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.verdict { font-family: var(--mono); font-size: .9rem; padding: 3px 10px; border-radius: 99px; color: #fff; }
+.verdict.ok { background: var(--ok); } .verdict.warn { background: var(--warn); } .verdict.fail { background: var(--fail); } .verdict.fire { background: var(--fire); }
+.rows { display: grid; gap: 6px; margin-top: 12px; }
+.row { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+.row .ic { font-family: var(--mono); font-weight: 600; text-align: center; }
+.row.ok .ic { color: var(--ok); } .row.warn .ic { color: var(--warn); } .row.fail .ic { color: var(--fail); } .row.fire .ic { color: var(--fire); }
+.row b { font-weight: 600; }
+.row .d { color: var(--muted); font-size: .9rem; }
+.ref { font-family: var(--mono); color: var(--accent); cursor: pointer; text-decoration: underline dotted; border: 0; background: none; padding: 0; }
+.usb { margin-left: auto; }
+.issues { margin: 8px 0 0; padding-left: 18px; }
+.issues li { margin: 4px 0; }
+.note { color: var(--muted); font-size: .85rem; }
+footer { color: var(--muted); font-size: .82rem; padding-block: 0 24px; }
+</style>
+
+<header class="top">
+  <h1>ESP32-CAM v5 Assembly Bench <small>practise building the plugin board before you solder it</small></h1>
+  <div class="steps" aria-label="Steps">
+    <span class="step on" id="st1">1 · Place the parts</span>
+    <span class="step" id="st2">2 · Check</span>
+    <span class="step" id="st3">3 · Power on</span>
+  </div>
+</header>
+
+<main class="bench">
+  <section class="boardpane">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Board side">
+        <button id="sideF" aria-pressed="true">Top side</button>
+        <button id="sideB" aria-pressed="false">Bottom side</button>
+      </div>
+      <label class="kit"><input type="checkbox" id="kit" checked> Workshop kit: small SMD parts already soldered</label>
+      <span class="spacer"></span>
+      <button class="btn" id="checkBtn">Check my board</button>
+      <button class="btn primary" id="powerBtn">⚡ Power on</button>
+    </div>
+    <div class="mat" id="mat">
+      <svg id="board" aria-label="The bare ESP32-CAM plugin board v5"></svg>
+      <div class="zoom">
+        <button id="zin" aria-label="Zoom in">+</button>
+        <button id="zout" aria-label="Zoom out">−</button>
+        <button id="zfit" aria-label="Show the whole board">⤢</button>
+      </div>
+      <div class="hintbar"><span id="hint">Pick a part in the tray, then tap its place on the board.</span></div>
+    </div>
+    <section class="report" id="report" hidden>
+      <h2><span id="repTitle">Power-on test</span> <span class="verdict" id="verdict"></span>
+        <button class="btn usb" id="usbBtn">🔌 Plug in USB-C</button></h2>
+      <div class="rows" id="rows"></div>
+    </section>
+  </section>
+
+  <aside class="tray">
+    <div class="card">
+      <h2>Your board <span class="count" id="progTxt">0 / 0</span></h2>
+      <div class="meter"><i id="progBar"></i></div>
+      <div class="info" id="info" style="margin-top:10px">Tap a part below. The places where it fits light up on the board.</div>
+    </div>
+    <div class="card">
+      <h2>Parts tray</h2>
+      <div class="scroll" id="tray"></div>
+    </div>
+    <div class="card">
+      <h2>Teacher</h2>
+      <div class="info">
+        <div class="acts" style="margin-top:0">
+          <button class="btn" id="fillBtn">Fill correctly</button>
+          <button class="btn" id="breakBtn">Break something</button>
+          <button class="btn" id="resetBtn">Start again</button>
+        </div>
+        <div class="tip" id="teachTip">“Break something” hides one realistic mistake in a finished board. Power it on and find it.</div>
+      </div>
+    </div>
+  </aside>
+</main>
+<footer>Board, pads and positions come from the real KiCad files of the ESP32-CAM plugin board v5. The power-on test follows its real circuit: which resistor feeds which LED, the NeoPixel chain D3 → D2 → D1 → D4, the I²C bus, the power path and the charger.</footer>
+
+<!-- Board data, embedded so the page also works when opened straight from disk (file://).
+     Written by tools/make_bench_data.py between the two markers. -->
+<script type="application/json" id="benchData">
+/*BENCH_DATA*/{"bbox":[70.46711202812502,51.9583,164.62382584862502,151.957293],"parts":[{"key":"OLED","kind":"oled","cls":"oled","label":"OLED 0.96\" module","polar":2},{"key":"BUZZER","kind":"buzzer","cls":"buzzer","label":"Buzzer 12 mm","polar":0},{"key":"C100nF","kind":"cap","cls":"p0805","label":"Capacitor 100 nF","polar":0},{"key":"C470u","kind":"ecap","cls":"ecap","label":"Electrolytic 470 \u00b5F 10 V","polar":2},{"key":"C10uF 10V","kind":"cap","cls":"p0805","label":"Capacitor 10 \u00b5F","polar":0},{"key":"C1uF","kind":"cap","cls":"p0805","label":"Capacitor 1 \u00b5F","polar":0},{"key":"C2.2uF","kind":"cap","cls":"p0805","label":"Capacitor 2.2 \u00b5F","polar":0},{"key":"TX1812","kind":"rgb","cls":"rgb","label":"RGB LED TX1812 (NeoPixel)","polar":4},{"key":"LED3yellow","kind":"led3","cls":"led3","label":"LED 3 mm yellow","color":"yellow","polar":2},{"key":"LEDRED","kind":"led0805","cls":"p0805","label":"LED 0805 red","color":"red","polar":2},{"key":"LED3green","kind":"led3","cls":"led3","label":"LED 3 mm green","color":"green","polar":2},{"key":"LEDGREEN","kind":"led0805","cls":"p0805","label":"LED 0805 green","color":"green","polar":2},{"key":"TERM","kind":"term","cls":"term","label":"Screw terminal, 2 pins","polar":0},{"key":"USBC","kind":"usbc","cls":"usbc","label":"USB-C socket (power)","polar":0},{"key":"JST","kind":"jst","cls":"jst","label":"JST-PH battery socket","polar":0},{"key":"R330","kind":"res","cls":"p0805","label":"Resistor 330 \u03a9","mark":"331","ohm":330,"polar":0},{"key":"R5.1K","kind":"res","cls":"p0805","label":"Resistor 5.1 k\u03a9","mark":"512","ohm":5100,"polar":0},{"key":"R10K","kind":"res","cls":"p0805","label":"Resistor 10 k\u03a9","mark":"103","ohm":10000,"polar":0},{"key":"R1K","kind":"res","cls":"p0805","label":"Resistor 1 k\u03a9","mark":"102","ohm":1000,"polar":0},{"key":"R2.4K","kind":"res","cls":"p0805","label":"Resistor 2.4 k\u03a9","mark":"242","ohm":2400,"polar":0},{"key":"TACT","kind":"tact","cls":"tact","label":"Push button (BOOT)","polar":0},{"key":"MICRO","kind":"micro","cls":"micro","label":"Micro switch (bumper)","polar":0},{"key":"ESP32CAM","kind":"esp32","cls":"esp32","label":"ESP32-CAM module","polar":2},{"key":"L9110","kind":"ic","cls":"so8","label":"L9110 motor driver (SO-8)","chip":"L9110","polar":2},{"key":"PCF8574A","kind":"ic","cls":"soic16","label":"PCF8574A expander (SOIC-16)","chip":"PCF8574A","polar":2},{"key":"SLIDE","kind":"slide","cls":"slide","label":"Power switch","polar":0},{"key":"TP4056","kind":"ic","cls":"so8","label":"TP4056 charger (ESOP-8)","chip":"TP4056","polar":2},{"key":"AP2112K","kind":"ic","cls":"sot23","label":"AP2112K-3.3 regulator (SOT-23-5)","chip":"AP2112","polar":2}],"slots":[{"ref":"R24","cls":"p0805","side":"F","x":95.5375,"y":120.06,"rot":0.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"U6","cls":"slide","side":"F","x":99.875,"y":56.275,"rot":180.0,"box":[-5.2,-1.05,5.2,1.05],"cy":[-5.6,-1.45,5.6,1.45],"p1":[-2.0,0.0],"pads":[{"n":"1","x":-2.0,"y":0.0,"w":1.308,"h":1.308},{"n":"2","x":2.0,"y":-0.0,"w":1.308,"h":1.308},{"n":"COM","x":-0.0,"y":0.0,"w":1.308,"h":1.308},{"n":"M1","x":-4.15,"y":0.0,"w":2.1,"h":2.1},{"n":"M2","x":4.15,"y":-0.0,"w":2.1,"h":2.1}],"ok":"SLIDE"},{"ref":"R5","cls":"p0805","side":"F","x":139.6875,"y":115.84,"rot":180.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"J4","cls":"jst","side":"F","x":127.66,"y":58.45,"rot":180.0,"box":[-0.6,-0.875,2.6,0.875],"cy":[-2.45,-1.85,4.45,6.75],"p1":[-0.0,0.0],"pads":[{"n":"1","x":-0.0,"y":0.0,"w":1.2,"h":1.75},{"n":"2","x":2.0,"y":-0.0,"w":1.2,"h":1.75}],"ok":"JST"},{"ref":"BB1","cls":"oled","side":"F","x":117.33,"y":91.2878,"rot":0.0,"box":[-4.81,-13.065,4.81,-11.065],"cy":[-13.0,-14.0,13.0,14.0],"p1":[-3.81,-12.065],"pads":[{"n":"1","x":-3.81,"y":-12.065,"w":2.0,"h":2.0},{"n":"2","x":-1.27,"y":-12.065,"w":2.0,"h":2.0},{"n":"3","x":1.27,"y":-12.065,"w":2.0,"h":2.0},{"n":"4","x":3.81,"y":-12.065,"w":2.0,"h":2.0}],"ok":"OLED"},{"ref":"D14","cls":"led3","side":"F","x":80.505,"y":106.425,"rot":0.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[0.0,0.0],"pads":[{"n":"1","x":0.0,"y":0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":0.0,"w":1.8,"h":1.8}],"ok":"LED3green"},{"ref":"D11","cls":"led3","side":"F","x":144.7738,"y":116.0343,"rot":90.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[0.0,0.0],"pads":[{"n":"1","x":0.0,"y":0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":0.0,"w":1.8,"h":1.8}],"ok":"LED3yellow"},{"ref":"D7","cls":"led3","side":"F","x":161.5738,"y":113.4943,"rot":-90.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[-0.0,-0.0],"pads":[{"n":"1","x":-0.0,"y":-0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3yellow"},{"ref":"R1","cls":"p0805","side":"F","x":139.6875,"y":121.87,"rot":180.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"C7","cls":"p0805","side":"F","x":128.3625,"y":66.25,"rot":-90.0,"box":[-1.45,-0.725,1.45,0.725],"cy":[-1.85,-1.125,1.85,1.125],"p1":[-0.95,-0.0],"pads":[{"n":"1","x":-0.95,"y":-0.0,"w":1.0,"h":1.45},{"n":"2","x":0.95,"y":-0.0,"w":1.0,"h":1.45}],"ok":"C2.2uF"},{"ref":"C1","cls":"p0805","side":"F","x":132.78,"y":108.26,"rot":0.0,"box":[-1.45,-0.725,1.45,0.725],"cy":[-1.85,-1.125,1.85,1.125],"p1":[-0.95,0.0],"pads":[{"n":"1","x":-0.95,"y":0.0,"w":1.0,"h":1.45},{"n":"2","x":0.95,"y":0.0,"w":1.0,"h":1.45}],"ok":"C100nF"},{"ref":"C3","cls":"p0805","side":"F","x":100.98,"y":109.42,"rot":0.0,"box":[-1.45,-0.725,1.45,0.725],"cy":[-1.85,-1.125,1.85,1.125],"p1":[-0.95,0.0],"pads":[{"n":"1","x":-0.95,"y":0.0,"w":1.0,"h":1.45},{"n":"2","x":0.95,"y":0.0,"w":1.0,"h":1.45}],"ok":"C100nF"},{"ref":"R22","cls":"p0805","side":"F","x":95.5375,"y":115.93,"rot":0.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"R8","cls":"p0805","side":"F","x":139.6875,"y":109.72,"rot":180.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"R23","cls":"p0805","side":"F","x":95.5375,"y":118.02,"rot":0.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"C5","cls":"p0805","side":"F","x":119.1375,"y":66.25,"rot":-90.0,"box":[-1.45,-0.726,1.45,0.724],"cy":[-1.85,-1.126,1.85,1.124],"p1":[-0.95,-0.001],"pads":[{"n":"1","x":-0.95,"y":-0.001,"w":1.0,"h":1.45},{"n":"2","x":0.95,"y":-0.001,"w":1.0,"h":1.45}],"ok":"C1uF"},{"ref":"R19","cls":"p0805","side":"F","x":95.5375,"y":109.78,"rot":0.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"U7","cls":"so8","side":"F","x":107.175,"y":66.36,"rot":180.0,"box":[-3.45,-2.205,3.45,2.205],"cy":[-3.85,-2.8,3.85,2.7],"p1":[-2.475,-1.905],"pads":[{"n":"","x":-0.6,"y":-0.825,"w":1.01,"h":1.38},{"n":"","x":-0.6,"y":0.825,"w":1.01,"h":1.38},{"n":"","x":0.6,"y":-0.825,"w":1.01,"h":1.38},{"n":"","x":0.6,"y":0.825,"w":1.01,"h":1.38},{"n":"1","x":-2.475,"y":-1.905,"w":1.95,"h":0.6},{"n":"2","x":-2.475,"y":-0.635,"w":1.95,"h":0.6},{"n":"3","x":-2.475,"y":0.635,"w":1.95,"h":0.6},{"n":"4","x":-2.475,"y":1.905,"w":1.95,"h":0.6},{"n":"5","x":2.475,"y":1.905,"w":1.95,"h":0.6},{"n":"6","x":2.475,"y":0.635,"w":1.95,"h":0.6},{"n":"7","x":2.475,"y":-0.635,"w":1.95,"h":0.6},{"n":"8","x":2.475,"y":-1.905,"w":1.95,"h":0.6},{"n":"9","x":-0.7,"y":-1.2,"w":0.8,"h":0.8},{"n":"9","x":-0.7,"y":0.0,"w":0.8,"h":0.8},{"n":"9","x":-0.7,"y":1.2,"w":0.8,"h":0.8},{"n":"9","x":-0.0,"y":0.0,"w":1.9,"h":2.9},{"n":"9","x":-0.0,"y":0.0,"w":2.41,"h":3.3},{"n":"9","x":0.7,"y":-1.2,"w":0.8,"h":0.8},{"n":"9","x":0.7,"y":-0.0,"w":0.8,"h":0.8},{"n":"9","x":0.7,"y":1.2,"w":0.6,"h":0.6}],"ok":"TP4056"},{"ref":"U8","cls":"sot23","side":"F","x":124.8625,"y":66.425,"rot":0.0,"box":[-1.8,-1.25,1.8,1.25],"cy":[-2.2,-1.84,2.2,1.7],"p1":[-1.138,-0.95],"pads":[{"n":"1","x":-1.138,"y":-0.95,"w":1.325,"h":0.6},{"n":"2","x":-1.138,"y":0.0,"w":1.325,"h":0.6},{"n":"3","x":-1.138,"y":0.95,"w":1.325,"h":0.6},{"n":"4","x":1.138,"y":0.95,"w":1.325,"h":0.6},{"n":"5","x":1.138,"y":-0.95,"w":1.325,"h":0.6}],"ok":"AP2112K"},{"ref":"D4","cls":"rgb","side":"F","x":153.37,"y":114.66,"rot":0.0,"box":[-3.7,-2.55,3.6,2.55],"cy":[-4.1,-2.95,4.0,2.95],"p1":[-2.7,-1.8],"pads":[{"n":"1","x":-2.7,"y":-1.8,"w":2.0,"h":1.5},{"n":"2","x":-2.7,"y":1.8,"w":2.0,"h":1.5},{"n":"3","x":2.6,"y":1.8,"w":2.0,"h":1.5},{"n":"4","x":2.6,"y":-1.8,"w":2.0,"h":1.5}],"ok":"TX1812"},{"ref":"D20","cls":"led3","side":"F","x":76.7333,"y":121.6627,"rot":135.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[-0.0,-0.0],"pads":[{"n":"1","x":-0.0,"y":-0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3green"},{"ref":"U1","cls":"esp32","side":"F","x":106.07,"y":128.99,"rot":0.0,"box":[-0.833,-18.613,23.692,0.833],"cy":[-2.07,-22.36,24.93,17.64],"p1":[0.0,0.0],"pads":[{"n":"1","x":0.0,"y":0.0,"w":1.665,"h":1.665},{"n":"2","x":0.0,"y":-2.54,"w":1.665,"h":1.665},{"n":"3","x":0.0,"y":-5.08,"w":1.665,"h":1.665},{"n":"4","x":0.0,"y":-7.62,"w":1.665,"h":1.665},{"n":"5","x":0.0,"y":-10.16,"w":1.665,"h":1.665},{"n":"6","x":0.0,"y":-12.7,"w":1.665,"h":1.665},{"n":"7","x":0.0,"y":-15.24,"w":1.665,"h":1.665},{"n":"8","x":0.0,"y":-17.78,"w":1.665,"h":1.665},{"n":"9","x":22.86,"y":-17.78,"w":1.665,"h":1.665},{"n":"10","x":22.86,"y":-15.24,"w":1.665,"h":1.665},{"n":"11","x":22.86,"y":-12.7,"w":1.665,"h":1.665},{"n":"12","x":22.86,"y":-10.16,"w":1.665,"h":1.665},{"n":"13","x":22.86,"y":-7.62,"w":1.665,"h":1.665},{"n":"14","x":22.86,"y":-5.08,"w":1.665,"h":1.665},{"n":"15","x":22.86,"y":-2.54,"w":1.665,"h":1.665},{"n":"16","x":22.86,"y":0.0,"w":1.665,"h":1.665}],"ok":"ESP32CAM"},{"ref":"SW1","cls":"tact","side":"F","x":93.82,"y":75.38,"rot":-90.0,"box":[-4.8,-2.95,4.8,2.95],"cy":[-5.2,-3.4,5.2,3.4],"p1":[-4.0,-2.25],"pads":[{"n":"1","x":-4.0,"y":-2.25,"w":1.6,"h":1.4},{"n":"1","x":4.0,"y":-2.25,"w":1.6,"h":1.4},{"n":"2","x":-4.0,"y":2.25,"w":1.6,"h":1.4},{"n":"2","x":4.0,"y":2.25,"w":1.6,"h":1.4}],"ok":"TACT"},{"ref":"R14","cls":"p0805","side":"F","x":99.825,"y":68.2125,"rot":-90.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.913,-0.0],"pads":[{"n":"1","x":-0.913,"y":-0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":0.0,"w":1.025,"h":1.4}],"ok":"R1K"},{"ref":"R17","cls":"p0805","side":"F","x":112.4,"y":66.2375,"rot":-90.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,-0.0],"pads":[{"n":"1","x":-0.912,"y":-0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R2.4K"},{"ref":"D22","cls":"led3","side":"F","x":74.9373,"y":109.7833,"rot":45.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[0.0,-0.0],"pads":[{"n":"1","x":0.0,"y":-0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3green"},{"ref":"U3","cls":"soic16","side":"F","x":133.945,"y":114.885,"rot":0.0,"box":[-3.45,-4.745,3.45,4.745],"cy":[-3.85,-5.34,3.85,5.2],"p1":[-2.475,-4.445],"pads":[{"n":"1","x":-2.475,"y":-4.445,"w":1.95,"h":0.6},{"n":"2","x":-2.475,"y":-3.175,"w":1.95,"h":0.6},{"n":"3","x":-2.475,"y":-1.905,"w":1.95,"h":0.6},{"n":"4","x":-2.475,"y":-0.635,"w":1.95,"h":0.6},{"n":"5","x":-2.475,"y":0.635,"w":1.95,"h":0.6},{"n":"6","x":-2.475,"y":1.905,"w":1.95,"h":0.6},{"n":"7","x":-2.475,"y":3.175,"w":1.95,"h":0.6},{"n":"8","x":-2.475,"y":4.445,"w":1.95,"h":0.6},{"n":"9","x":2.475,"y":4.445,"w":1.95,"h":0.6},{"n":"10","x":2.475,"y":3.175,"w":1.95,"h":0.6},{"n":"11","x":2.475,"y":1.905,"w":1.95,"h":0.6},{"n":"12","x":2.475,"y":0.635,"w":1.95,"h":0.6},{"n":"13","x":2.475,"y":-0.635,"w":1.95,"h":0.6},{"n":"14","x":2.475,"y":-1.905,"w":1.95,"h":0.6},{"n":"15","x":2.475,"y":-3.175,"w":1.95,"h":0.6},{"n":"16","x":2.475,"y":-4.445,"w":1.95,"h":0.6}],"ok":"PCF8574A"},{"ref":"R13","cls":"p0805","side":"F","x":118.98,"y":84.9325,"rot":90.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R10K"},{"ref":"D10","cls":"led3","side":"F","x":148.1321,"y":121.602,"rot":135.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[0.0,-0.0],"pads":[{"n":"1","x":0.0,"y":-0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3yellow"},{"ref":"R3","cls":"p0805","side":"F","x":139.6875,"y":117.87,"rot":180.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"R15","cls":"p0805","side":"F","x":121.4125,"y":66.23,"rot":-90.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":0.0,"w":1.025,"h":1.4}],"ok":"R10K"},{"ref":"D19","cls":"led3","side":"F","x":83.045,"y":123.225,"rot":180.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[-0.0,0.0],"pads":[{"n":"1","x":-0.0,"y":0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3green"},{"ref":"R11","cls":"p0805","side":"F","x":137.3,"y":62.45,"rot":0.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R5.1K"},{"ref":"J5","cls":"term","side":"F","x":110.09,"y":55.6,"rot":180.0,"box":[-1.1,-1.1,3.64,3.09],"cy":[-2.0,-3.6,4.54,4.18],"p1":[-0.0,0.0],"pads":[{"n":"","x":0.0,"y":2.54,"w":1.1,"h":1.1},{"n":"","x":2.54,"y":2.54,"w":1.1,"h":1.1},{"n":"1","x":-0.0,"y":0.0,"w":2.2,"h":2.2},{"n":"2","x":2.54,"y":-0.0,"w":2.2,"h":2.2}],"ok":"TERM"},{"ref":"R16","cls":"p0805","side":"F","x":95.5375,"y":107.78,"rot":0.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"R20","cls":"p0805","side":"F","x":95.5375,"y":111.79,"rot":0.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"D3","cls":"rgb","side":"F","x":82.11,"y":114.84,"rot":0.0,"box":[-3.7,-2.55,3.6,2.55],"cy":[-4.1,-2.95,4.0,2.95],"p1":[-2.7,-1.8],"pads":[{"n":"1","x":-2.7,"y":-1.8,"w":2.0,"h":1.5},{"n":"2","x":-2.7,"y":1.8,"w":2.0,"h":1.5},{"n":"3","x":2.6,"y":1.8,"w":2.0,"h":1.5},{"n":"4","x":2.6,"y":-1.8,"w":2.0,"h":1.5}],"ok":"TX1812"},{"ref":"U5","cls":"soic16","side":"F","x":101.095,"y":115.835,"rot":0.0,"box":[-3.45,-4.745,3.45,4.745],"cy":[-3.85,-5.34,3.85,5.2],"p1":[-2.475,-4.445],"pads":[{"n":"1","x":-2.475,"y":-4.445,"w":1.95,"h":0.6},{"n":"2","x":-2.475,"y":-3.175,"w":1.95,"h":0.6},{"n":"3","x":-2.475,"y":-1.905,"w":1.95,"h":0.6},{"n":"4","x":-2.475,"y":-0.635,"w":1.95,"h":0.6},{"n":"5","x":-2.475,"y":0.635,"w":1.95,"h":0.6},{"n":"6","x":-2.475,"y":1.905,"w":1.95,"h":0.6},{"n":"7","x":-2.475,"y":3.175,"w":1.95,"h":0.6},{"n":"8","x":-2.475,"y":4.445,"w":1.95,"h":0.6},{"n":"9","x":2.475,"y":4.445,"w":1.95,"h":0.6},{"n":"10","x":2.475,"y":3.175,"w":1.95,"h":0.6},{"n":"11","x":2.475,"y":1.905,"w":1.95,"h":0.6},{"n":"12","x":2.475,"y":0.635,"w":1.95,"h":0.6},{"n":"13","x":2.475,"y":-0.635,"w":1.95,"h":0.6},{"n":"14","x":2.475,"y":-1.905,"w":1.95,"h":0.6},{"n":"15","x":2.475,"y":-3.175,"w":1.95,"h":0.6},{"n":"16","x":2.475,"y":-4.445,"w":1.95,"h":0.6}],"ok":"PCF8574A"},{"ref":"D17","cls":"led3","side":"F","x":90.175,"y":113.555,"rot":-90.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[0.0,0.0],"pads":[{"n":"1","x":0.0,"y":0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":0.0,"w":1.8,"h":1.8}],"ok":"LED3green"},{"ref":"D16","cls":"led3","side":"F","x":86.8167,"y":107.9873,"rot":-45.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[-0.0,-0.0],"pads":[{"n":"1","x":-0.0,"y":-0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3green"},{"ref":"SW3","cls":"micro","side":"F","x":83.825,"y":143.65,"rot":0.0,"box":[-3.5,-0.65,3.5,0.65],"cy":[-4.6,-1.2,4.6,12.8],"p1":[-2.5,0.0],"pads":[{"n":"1","x":-2.5,"y":0.0,"w":2.0,"h":1.3},{"n":"2","x":0.0,"y":0.0,"w":2.0,"h":1.3},{"n":"3","x":2.5,"y":0.0,"w":2.0,"h":1.3}],"ok":"MICRO"},{"ref":"SW2","cls":"micro","side":"F","x":151.55,"y":143.675,"rot":0.0,"box":[-3.5,-0.65,3.5,0.65],"cy":[-4.6,-1.2,4.6,12.8],"p1":[-2.5,0.0],"pads":[{"n":"1","x":-2.5,"y":0.0,"w":2.0,"h":1.3},{"n":"2","x":0.0,"y":0.0,"w":2.0,"h":1.3},{"n":"3","x":2.5,"y":0.0,"w":2.0,"h":1.3}],"ok":"MICRO"},{"ref":"U2","cls":"so8","side":"F","x":120.225,"y":72.8,"rot":0.0,"box":[-2.223,-3.429,2.223,3.429],"cy":[-2.623,-3.829,2.623,3.829],"p1":[-1.905,2.794],"pads":[{"n":"1","x":-1.905,"y":2.794,"w":0.635,"h":1.27},{"n":"2","x":-0.635,"y":2.794,"w":0.635,"h":1.27},{"n":"3","x":0.635,"y":2.794,"w":0.635,"h":1.27},{"n":"4","x":1.905,"y":2.794,"w":0.635,"h":1.27},{"n":"5","x":1.905,"y":-2.794,"w":0.635,"h":1.27},{"n":"6","x":0.635,"y":-2.794,"w":0.635,"h":1.27},{"n":"7","x":-0.635,"y":-2.794,"w":0.635,"h":1.27},{"n":"8","x":-1.905,"y":-2.794,"w":0.635,"h":1.27}],"ok":"L9110"},{"ref":"C4","cls":"p0805","side":"F","x":114.6,"y":66.25,"rot":-90.0,"box":[-1.45,-0.725,1.45,0.725],"cy":[-1.85,-1.125,1.85,1.125],"p1":[-0.95,-0.0],"pads":[{"n":"1","x":-0.95,"y":-0.0,"w":1.0,"h":1.45},{"n":"2","x":0.95,"y":0.0,"w":1.0,"h":1.45}],"ok":"C10uF 10V"},{"ref":"J1","cls":"term","side":"F","x":127.65,"y":74.325,"rot":90.0,"box":[-1.1,-1.1,3.64,3.09],"cy":[-2.0,-3.6,4.54,3.6],"p1":[0.0,0.0],"pads":[{"n":"","x":0.0,"y":2.54,"w":1.1,"h":1.1},{"n":"","x":2.54,"y":2.54,"w":1.1,"h":1.1},{"n":"1","x":0.0,"y":0.0,"w":2.2,"h":2.2},{"n":"2","x":2.54,"y":-0.0,"w":2.2,"h":2.2}],"ok":"TERM"},{"ref":"R12","cls":"p0805","side":"F","x":121.05,"y":84.9025,"rot":90.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R10K"},{"ref":"D5","cls":"led3","side":"F","x":151.9038,"y":106.3643,"rot":0.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[0.0,-0.0],"pads":[{"n":"1","x":0.0,"y":-0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3yellow"},{"ref":"R18","cls":"p0805","side":"F","x":99.875,"y":64.5875,"rot":90.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R1K"},{"ref":"R25","cls":"p0805","side":"F","x":95.5375,"y":122.09,"rot":0.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"D9","cls":"led3","side":"F","x":154.4438,"y":123.1643,"rot":180.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[-0.0,0.0],"pads":[{"n":"1","x":-0.0,"y":0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":0.0,"w":1.8,"h":1.8}],"ok":"LED3yellow"},{"ref":"C8","cls":"p0805","side":"F","x":126.725,"y":112.125,"rot":-90.0,"box":[-1.45,-0.725,1.45,0.725],"cy":[-1.85,-1.125,1.85,1.125],"p1":[-0.95,-0.0],"pads":[{"n":"1","x":-0.95,"y":-0.0,"w":1.0,"h":1.45},{"n":"2","x":0.95,"y":0.0,"w":1.0,"h":1.45}],"ok":"C100nF"},{"ref":"R6","cls":"p0805","side":"F","x":139.6875,"y":113.82,"rot":180.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"J2","cls":"term","side":"F","x":107.0,"y":71.9,"rot":-90.0,"box":[-1.1,-1.1,3.64,3.09],"cy":[-2.0,-3.6,4.54,3.6],"p1":[0.0,0.0],"pads":[{"n":"","x":-0.0,"y":2.54,"w":1.1,"h":1.1},{"n":"","x":2.54,"y":2.54,"w":1.1,"h":1.1},{"n":"1","x":0.0,"y":0.0,"w":2.2,"h":2.2},{"n":"2","x":2.54,"y":0.0,"w":2.2,"h":2.2}],"ok":"TERM"},{"ref":"J3","cls":"usbc","side":"F","x":135.52,"y":56.045,"rot":180.0,"box":[-4.82,-3.98,4.82,1.65],"cy":[-5.32,-4.48,5.32,3.9],"p1":[-0.5,-3.18],"pads":[{"n":"A5","x":-0.5,"y":-3.18,"w":0.7,"h":1.6},{"n":"A9","x":1.52,"y":-3.18,"w":0.8,"h":1.6},{"n":"A12","x":2.75,"y":-3.18,"w":0.9,"h":1.6},{"n":"B5","x":0.5,"y":-3.18,"w":0.7,"h":1.6},{"n":"B9","x":-1.52,"y":-3.18,"w":0.8,"h":1.6},{"n":"B12","x":-2.75,"y":-3.18,"w":0.9,"h":1.6},{"n":"S1","x":-4.32,"y":-3.0,"w":1.0,"h":1.7},{"n":"S1","x":-4.32,"y":0.8,"w":1.0,"h":1.7},{"n":"S1","x":4.32,"y":-3.0,"w":1.0,"h":1.7},{"n":"S1","x":4.32,"y":0.8,"w":1.0,"h":1.7}],"ok":"USBC"},{"ref":"D21","cls":"led3","side":"F","x":73.375,"y":116.095,"rot":90.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[0.0,0.0],"pads":[{"n":"1","x":0.0,"y":0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3green"},{"ref":"R10","cls":"p0805","side":"F","x":133.65,"y":62.45,"rot":180.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R5.1K"},{"ref":"D6","cls":"led3","side":"F","x":158.2155,"y":107.9266,"rot":-45.0,"box":[-0.9,-0.9,3.441,0.901],"cy":[-1.3,-2.21,3.841,2.21],"p1":[-0.0,0.001],"pads":[{"n":"1","x":-0.0,"y":0.001,"w":1.8,"h":1.8},{"n":"2","x":2.541,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3yellow"},{"ref":"C6","cls":"p0805","side":"F","x":107.225,"y":62.175,"rot":0.0,"box":[-1.45,-0.725,1.45,0.725],"cy":[-1.85,-1.125,1.85,1.125],"p1":[-0.95,0.0],"pads":[{"n":"1","x":-0.95,"y":0.0,"w":1.0,"h":1.45},{"n":"2","x":0.95,"y":0.0,"w":1.0,"h":1.45}],"ok":"C10uF 10V"},{"ref":"D8","cls":"led3","side":"F","x":160.0115,"y":119.806,"rot":-135.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[-0.0,-0.0],"pads":[{"n":"1","x":-0.0,"y":-0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":0.0,"w":1.8,"h":1.8}],"ok":"LED3yellow"},{"ref":"R7","cls":"p0805","side":"F","x":139.6875,"y":111.76,"rot":180.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"D12","cls":"led3","side":"F","x":146.3361,"y":109.7226,"rot":45.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[-0.0,0.0],"pads":[{"n":"1","x":-0.0,"y":0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":0.0,"w":1.8,"h":1.8}],"ok":"LED3yellow"},{"ref":"BZ1","cls":"buzzer","side":"F","x":114.48,"y":94.46,"rot":0.0,"box":[-1.0,-1.0,6.0,1.0],"cy":[-4.073,-6.1,8.85,6.1],"p1":[0.0,0.0],"pads":[{"n":"1","x":0.0,"y":0.0,"w":2.0,"h":2.0},{"n":"2","x":5.0,"y":0.0,"w":2.0,"h":2.0}],"ok":"BUZZER"},{"ref":"D15","cls":"p0805","side":"F","x":102.05,"y":64.4875,"rot":90.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.938,0.0],"pads":[{"n":"1","x":-0.938,"y":0.0,"w":0.975,"h":1.4},{"n":"2","x":0.938,"y":-0.0,"w":0.975,"h":1.4}],"ok":"LEDGREEN"},{"ref":"R4","cls":"p0805","side":"F","x":116.9625,"y":66.23,"rot":90.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":0.0,"w":1.025,"h":1.4}],"ok":"R10K"},{"ref":"C2","cls":"ecap","side":"F","x":141.18,"y":75.2,"rot":-90.0,"box":[-4.45,-0.8,4.45,0.8],"cy":[-4.85,-3.55,4.85,3.55],"p1":[-2.7,-0.0],"pads":[{"n":"1","x":-2.7,"y":-0.0,"w":3.5,"h":1.6},{"n":"2","x":2.7,"y":0.0,"w":3.5,"h":1.6}],"ok":"C470u"},{"ref":"R9","cls":"p0805","side":"F","x":139.6875,"y":107.66,"rot":180.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"U4","cls":"so8","side":"F","x":114.125,"y":72.9,"rot":0.0,"box":[-2.223,-3.429,2.223,3.429],"cy":[-2.623,-3.829,2.623,3.829],"p1":[-1.905,2.794],"pads":[{"n":"1","x":-1.905,"y":2.794,"w":0.635,"h":1.27},{"n":"2","x":-0.635,"y":2.794,"w":0.635,"h":1.27},{"n":"3","x":0.635,"y":2.794,"w":0.635,"h":1.27},{"n":"4","x":1.905,"y":2.794,"w":0.635,"h":1.27},{"n":"5","x":1.905,"y":-2.794,"w":0.635,"h":1.27},{"n":"6","x":0.635,"y":-2.794,"w":0.635,"h":1.27},{"n":"7","x":-0.635,"y":-2.794,"w":0.635,"h":1.27},{"n":"8","x":-1.905,"y":-2.794,"w":0.635,"h":1.27}],"ok":"L9110"},{"ref":"R21","cls":"p0805","side":"F","x":95.5375,"y":113.85,"rot":0.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.913,"y":0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"R2","cls":"p0805","side":"F","x":139.6875,"y":119.875,"rot":180.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.912,0.0],"pads":[{"n":"1","x":-0.912,"y":0.0,"w":1.025,"h":1.4},{"n":"2","x":0.912,"y":-0.0,"w":1.025,"h":1.4}],"ok":"R330"},{"ref":"D13","cls":"p0805","side":"F","x":102.025,"y":68.1625,"rot":-90.0,"box":[-1.425,-0.7,1.425,0.7],"cy":[-1.825,-1.1,1.825,1.1],"p1":[-0.938,-0.0],"pads":[{"n":"1","x":-0.938,"y":-0.0,"w":0.975,"h":1.4},{"n":"2","x":0.938,"y":0.0,"w":0.975,"h":1.4}],"ok":"LEDRED"},{"ref":"D18","cls":"led3","side":"F","x":88.6127,"y":119.8667,"rot":-135.0,"box":[-0.9,-0.9,3.44,0.9],"cy":[-1.3,-2.21,3.84,2.21],"p1":[0.0,-0.0],"pads":[{"n":"1","x":0.0,"y":-0.0,"w":1.8,"h":1.8},{"n":"2","x":2.54,"y":-0.0,"w":1.8,"h":1.8}],"ok":"LED3green"},{"ref":"JP1","cls":"jp","side":"B","x":128.925,"y":132.875,"rot":-90.0,"box":[-1.346,-0.8,1.346,0.8],"cy":[-1.746,-1.2,1.746,1.2],"p1":[-0.762,-0.0],"pads":[{"n":"1","x":-0.762,"y":-0.0,"w":1.1684,"h":1.6002},{"n":"2","x":0.762,"y":0.0,"w":1.1684,"h":1.6002}],"ok":null},{"ref":"JP2","cls":"jp","side":"B","x":117.825,"y":62.675,"rot":0.0,"box":[-0.875,-0.15,0.875,0.15],"cy":[-1.65,-1.25,1.65,1.25],"p1":[-0.725,0.0],"pads":[{"n":"1","x":-0.725,"y":0.0,"w":0.3,"h":0.3},{"n":"2","x":0.725,"y":0.0,"w":0.3,"h":0.3}],"ok":null},{"ref":"D1","cls":"rgb","side":"B","x":153.3,"y":114.675,"rot":180.0,"box":[-3.7,-2.55,3.6,2.55],"cy":[-4.1,-2.95,4.0,2.95],"p1":[-2.7,1.8],"pads":[{"n":"1","x":-2.7,"y":1.8,"w":2.0,"h":1.5},{"n":"2","x":-2.7,"y":-1.8,"w":2.0,"h":1.5},{"n":"3","x":2.6,"y":-1.8,"w":2.0,"h":1.5},{"n":"4","x":2.6,"y":1.8,"w":2.0,"h":1.5}],"ok":"TX1812"},{"ref":"D2","cls":"rgb","side":"B","x":81.98,"y":114.82,"rot":180.0,"box":[-3.7,-2.55,3.6,2.55],"cy":[-4.1,-2.95,4.0,2.95],"p1":[-2.7,1.8],"pads":[{"n":"1","x":-2.7,"y":1.8,"w":2.0,"h":1.5},{"n":"2","x":-2.7,"y":-1.8,"w":2.0,"h":1.5},{"n":"3","x":2.6,"y":-1.8,"w":2.0,"h":1.5},{"n":"4","x":2.6,"y":1.8,"w":2.0,"h":1.5}],"ok":"TX1812"}],"circuit":{"leds":{"D14":"R16","D11":"R8","D7":"R3","D20":"R23","D22":"R25","D10":"R7","D19":"R22","D17":"R20","D16":"R19","D5":"R1","D9":"R6","D21":"R24","D6":"R2","D8":"R5","D12":"R9","D15":"R18","D13":"R14","D18":"R21"},"chain":["D3","D2","D1","D4"],"yellow":["D5","D6","D7","D8","D9","D10","D11","D12"],"green":["D14","D16","D17","D18","D19","D20","D21","D22"]}}/*END_BENCH_DATA*/
+</script>
+<script>
+(() => {
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+let D, BX0, BY0, BX1, BY1, BW, BH, SL = {}, PT = {};
+const KIT_CLASSES = new Set(["p0805", "soic16", "so8", "sot23", "usbc"]);
+const st = { kit: true, side: "F", placed: {}, jp: { JP1: false, JP2: false }, selPart: null, selRef: null, report: false, usb: false, broken: null };
+
+// ------------------------------------------------------------------ helpers
+const el = (tag, attrs = {}, html) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tf = (s, q = 0) => `translate(${s.x} ${s.y}) rotate(${-(s.rot + q * 90)})`;
+const partTf = (s, q = 0) => { const [mx, my] = mid(s); return `translate(${s.x} ${s.y}) rotate(${-s.rot}) translate(${mx} ${my}) rotate(${-q * 90}) translate(${-mx} ${-my})`; };
+function toWorld(s, lx, ly, q = 0) {   // footprint frame -> board mm
+  const a = -(s.rot + q * 90) * Math.PI / 180, c = Math.cos(a), n = Math.sin(a);
+  return [s.x + lx * c - ly * n, s.y + lx * n + ly * c];
+}
+function mid(s) { const b = s.box; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; }
+const save = () => { try { localStorage.setItem("bench-v5", JSON.stringify({ kit: st.kit, placed: st.placed, jp: st.jp })); } catch (e) {} };
+
+// ------------------------------------------------------------------ part drawings (footprint frame, mm)
+function arcCut(cx, cy, r, ux, uy, d, fill, extra = "") {   // circle with a flat cut at distance d towards (ux,uy)
+  const ang = Math.atan2(uy, ux), al = Math.acos(Math.min(.999, d / r));
+  const p = (t) => [cx + r * Math.cos(t), cy + r * Math.sin(t)];
+  const [x1, y1] = p(ang + al), [x2, y2] = p(ang - al);
+  return `<path d="M${x1} ${y1} A${r} ${r} 0 1 1 ${x2} ${y2} Z" fill="${fill}" ${extra}/>`;
+}
+function padsSvg(s, fill = "#c9ccd1") {
+  return s.pads.map((p) => `<rect x="${p.x - p.w / 2}" y="${p.y - p.h / 2}" width="${p.w}" height="${p.h}" rx="${Math.min(p.w, p.h) * .2}" fill="${fill}"/>`).join("");
+}
+function drawPart(s, part) {
+  const b = s.box, c = s.cy, [mx, my] = mid(s), p1 = s.p1;
+  const horiz = (b[2] - b[0]) >= (b[3] - b[1]);
+  const k = part.kind;
+  if (k === "res" || k === "cap" || k === "led0805") {
+    const L = 2.0, W = 1.25, rot = horiz ? 0 : 90;
+    const sgn = horiz ? Math.sign(p1[0] - mx) : Math.sign(p1[1] - my);
+    let g = `<g transform="translate(${mx} ${my}) rotate(${rot})">`;
+    g += `<rect x="${-L / 2}" y="${-W / 2}" width="${L}" height="${W}" rx=".12" fill="${k === "res" ? "#1d1d1f" : k === "cap" ? "#b98a5e" : "#f1f0ea"}"/>`;
+    g += `<rect x="${-L / 2}" y="${-W / 2}" width=".42" height="${W}" fill="#cfd3d8"/><rect x="${L / 2 - .42}" y="${-W / 2}" width=".42" height="${W}" fill="#cfd3d8"/>`;
+    if (k === "res") g += `<text x="0" y=".24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size=".66" fill="#f4f4f4">${part.mark}</text>`;
+    if (k === "led0805") {
+      const col = part.color === "red" ? "#e23b3b" : "#2fb84f";
+      g += `<rect x="-.5" y="-.45" width="1" height=".9" rx=".25" fill="${col}" opacity=".85"/>`;
+      g += `<rect x="${sgn * (L / 2 - .62) - .1}" y="${-W / 2}" width=".2" height="${W}" fill="#13a052"/>`;   // cathode mark
+    }
+    return g + "</g>";
+  }
+  if (k === "led3") {
+    const pads = s.pads, cx = (pads[0].x + pads[1].x) / 2, cy = (pads[0].y + pads[1].y) / 2;
+    const ux = p1[0] - cx, uy = p1[1] - cy, n = Math.hypot(ux, uy) || 1;
+    const col = part.color === "yellow" ? "#f2c919" : "#3cc35a";
+    return arcCut(cx, cy, 1.85, ux / n, uy / n, 1.45, col, 'opacity=".55"') +
+      arcCut(cx, cy, 1.85, ux / n, uy / n, 1.45, "none", 'stroke="#fff" stroke-width=".16" opacity=".9"') +
+      `<circle cx="${cx}" cy="${cy}" r="1.3" fill="${col}" opacity=".9"/><circle cx="${cx - .45}" cy="${cy - .45}" r=".35" fill="#fff" opacity=".7"/>`;
+  }
+  if (k === "rgb") {
+    const h = 2.5, cut = 1.0, sx = Math.sign(p1[0] - mx) || -1, sy = Math.sign(p1[1] - my) || -1;
+    const cx = mx + sx * h, cy = my + sy * h;
+    return `<rect x="${mx - h}" y="${my - h}" width="${2 * h}" height="${2 * h}" rx=".25" fill="#f3f1ea" stroke="#bdb8aa" stroke-width=".12"/>` +
+      `<circle cx="${mx}" cy="${my}" r="1.9" fill="#ffffff" stroke="#d7d2c4" stroke-width=".12"/>` +
+      `<path d="M${cx} ${cy - sy * cut} L${cx} ${cy} L${cx - sx * cut} ${cy} Z" fill="#43484f"/>`;
+  }
+  if (k === "ecap") {
+    const ux = mx - p1[0], uy = my - p1[1], n = Math.hypot(ux, uy) || 1;   // stripe on the minus side
+    return `<circle cx="${mx}" cy="${my}" r="3.15" fill="#c3c8cd" stroke="#8d949b" stroke-width=".15"/>` +
+      arcCut(mx, my, 3.15, -ux / n, -uy / n, -1.1, "#2c3238") +
+      `<text x="${mx + ux / n * 2.1}" y="${my + uy / n * 2.1 + .5}" text-anchor="middle" font-size="1.5" fill="#fff" font-family="IBM Plex Mono, monospace">−</text>` +
+      `<path d="M${mx - 1.3} ${my} H${mx + 1.3} M${mx} ${my - 1.3} V${my + 1.3}" stroke="#9aa1a8" stroke-width=".18"/>`;
+  }
+  if (k === "ic") {
+    const big = s.pads.filter((p) => p.w * p.h < 3);   // ignore the exposed pad
+    const xs = [...new Set(big.map((p) => p.x.toFixed(1)))];
+    let x0, x1, y0, y1;
+    const pw = big.length ? big[0].w : .6, ph = big.length ? big[0].h : .6;
+    if (xs.length <= 2 && big.length > 3) { x0 = Math.min(...big.map((p) => p.x)) + pw * .4; x1 = Math.max(...big.map((p) => p.x)) - pw * .4; y0 = b[1] + .05; y1 = b[3] - .05; }
+    else { const ys = big.map((p) => p.y); y0 = Math.min(...ys) + ph * .4; y1 = Math.max(...ys) - ph * .4; x0 = b[0] + .05; x1 = b[2] - .05; }
+    const dx = Math.sign(p1[0] - (x0 + x1) / 2) || -1, dy = Math.sign(p1[1] - (y0 + y1) / 2) || -1;
+    const ddx = (x0 + x1) / 2 + dx * ((x1 - x0) / 2 - .55), ddy = (y0 + y1) / 2 + dy * ((y1 - y0) / 2 - .55);
+    const tall = (y1 - y0) > (x1 - x0), fs = Math.min(.75, Math.max(x1 - x0, y1 - y0) / (part.chip.length * .7));
+    return padsSvg(s, "#d3d6da") + `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx=".2" fill="#232629"/>` +
+      `<circle cx="${ddx}" cy="${ddy}" r=".32" fill="#e8e8e8"/>` +
+      `<text transform="translate(${(x0 + x1) / 2} ${(y0 + y1) / 2}) rotate(${tall ? 90 : 0})" y="${fs * .35}" text-anchor="middle" font-size="${fs}" fill="#bfc3c7" font-family="IBM Plex Mono, monospace">${part.chip}</text>`;
+  }
+  if (k === "term") return `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" rx=".4" fill="#1f9a5a" stroke="#14653b" stroke-width=".15"/>` +
+    s.pads.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="1.05" fill="#c9ced3"/><path d="M${p.x - .8} ${p.y} H${p.x + .8}" stroke="#6d757d" stroke-width=".25"/>`).join("");
+  if (k === "usbc") return `<rect x="${c[0] + .3}" y="${c[1] + .3}" width="${c[2] - c[0] - .6}" height="${c[3] - c[1] - .6}" rx="1.2" fill="#c7ccd1" stroke="#80878e" stroke-width=".2"/><rect x="${mx - 2.6}" y="${c[1] + .9}" width="5.2" height="1.2" rx=".6" fill="#3c4248"/>`;
+  if (k === "jst") return `<rect x="${c[0] + .2}" y="${c[1] + .2}" width="${c[2] - c[0] - .4}" height="${c[3] - c[1] - .4}" rx=".3" fill="#efe9d6" stroke="#b9ae8c" stroke-width=".15"/>` + padsSvg(s, "#d0b25a");
+  if (k === "buzzer") return `<circle cx="${mx}" cy="${my}" r="6.1" fill="#16181b" stroke="#3b4046" stroke-width=".2"/><circle cx="${mx}" cy="${my}" r=".9" fill="#55595e"/>`;
+  if (k === "tact") return `<rect x="${mx - 3}" y="${my - 3}" width="6" height="6" rx=".4" fill="#202326"/><circle cx="${mx}" cy="${my}" r="1.7" fill="#4b5056"/>`;
+  if (k === "micro") return `<rect x="${b[0] - .9}" y="${b[1] - 1.4}" width="${b[2] - b[0] + 1.8}" height="5.6" rx=".4" fill="#1c1e21"/><path d="M${b[0]} ${b[1] + 4} L${c[2] - .5} ${c[3] - .5}" stroke="#c7ccd1" stroke-width=".45" stroke-linecap="round"/><circle cx="${c[2] - .5}" cy="${c[3] - .5}" r=".8" fill="#9ba2a9"/>`;
+  if (k === "slide") return `<rect x="${b[0] - .3}" y="${b[1] - 1.6}" width="${b[2] - b[0] + .6}" height="3.4" rx=".3" fill="#b9bfc5" stroke="#7d848b" stroke-width=".15"/><rect x="${mx - 1.6}" y="${b[1] - 3.2}" width="1.6" height="1.8" fill="#26292d"/>`;
+  if (k === "oled") {
+    const labels = ["GND", "VCC", "SCL", "SDA"];
+    const order = [...s.pads].sort((a, z) => a.n.localeCompare(z.n, undefined, { numeric: true }));
+    return `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" rx=".8" fill="#1f4f8f" stroke="#163a69" stroke-width=".2"/>` +
+      `<rect x="${c[0] + 1.2}" y="${c[1] + 5.2}" width="${c[2] - c[0] - 2.4}" height="${c[3] - c[1] - 11}" rx=".3" fill="#0b0d10"/>` +
+      `<rect x="${mx - 3}" y="${c[3] - 5.2}" width="6" height="2.2" fill="#d9822b"/>` + padsSvg(s, "#d6b54e") +
+      order.map((p, i) => `<text x="${p.x}" y="${p.y + 2.2}" text-anchor="middle" font-size="1.0" fill="#e9eef5" font-family="IBM Plex Mono, monospace">${labels[i] || ""}</text>`).join("");
+  }
+  if (k === "esp32") {
+    const lx = (b[0] + b[2]) / 2;
+    return `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}" rx=".8" fill="#17191c" stroke="#33373c" stroke-width=".2"/>` +
+      `<rect x="${c[0] + 3.2}" y="${c[1] + 12}" width="${c[2] - c[0] - 6.4}" height="12" rx=".5" fill="#c4c9ce"/>` +
+      `<rect x="${c[0] + 4}" y="${c[3] - 8.4}" width="${c[2] - c[0] - 8}" height="5.2" fill="#f5f5f0"/>` +
+      `<rect x="${c[0] + 4}" y="${c[3] - 3}" width="${c[2] - c[0] - 8}" height="1.6" fill="#e1c541"/>` +
+      `<rect x="${lx - 4}" y="${c[1] + 1}" width="8" height="8" rx=".4" fill="#24272b"/><circle cx="${lx}" cy="${c[1] + 5}" r="2.6" fill="#1b1f3a" stroke="#565b62" stroke-width=".3"/><circle cx="${lx - .7}" cy="${c[1] + 4.3}" r=".6" fill="#6f78c8"/>` +
+      padsSvg(s, "#d6b54e");
+  }
+  return padsSvg(s);
+}
+function iconSvg(part) {   // small tray icon
+  const k = part.kind;
+  const box = (fill, w = 22, h = 12) => `<rect x="${17 - w / 2}" y="${12 - h / 2}" width="${w}" height="${h}" rx="2" fill="${fill}"/>`;
+  if (k === "res") return box("#1d1d1f") + `<text x="17" y="15.5" text-anchor="middle" font-size="8" fill="#fff" font-family="IBM Plex Mono, monospace">${part.mark}</text>`;
+  if (k === "cap") return box("#b98a5e");
+  if (k === "led0805") return box("#f1f0ea") + `<rect x="12" y="8" width="10" height="8" rx="3" fill="${part.color === "red" ? "#e23b3b" : "#2fb84f"}"/>`;
+  if (k === "led3") return `<circle cx="17" cy="12" r="9" fill="${part.color === "yellow" ? "#f2c919" : "#3cc35a"}"/><rect x="6" y="2" width="3" height="20" style="fill:var(--bg)"/>`;
+  if (k === "rgb") return box("#f3f1ea", 16, 16) + `<circle cx="17" cy="12" r="5.5" fill="#fff" stroke="#ccc"/><path d="M9 4 h4 L9 8 Z" fill="#43484f"/>`;
+  if (k === "ecap") return `<circle cx="17" cy="12" r="10" fill="#c3c8cd"/><path d="M17 2 A10 10 0 0 1 17 22 Z" fill="#2c3238"/>`;
+  if (k === "ic") return box("#232629", 24, 14) + `<circle cx="9" cy="9" r="1.6" fill="#ddd"/>`;
+  if (k === "term") return box("#1f9a5a") + `<circle cx="12" cy="12" r="3" fill="#ccd"/><circle cx="22" cy="12" r="3" fill="#ccd"/>`;
+  if (k === "usbc") return box("#c7ccd1", 22, 10);
+  if (k === "jst") return box("#efe9d6");
+  if (k === "buzzer") return `<circle cx="17" cy="12" r="10" fill="#16181b"/><circle cx="17" cy="12" r="2" fill="#666"/>`;
+  if (k === "tact") return box("#202326", 14, 14) + `<circle cx="17" cy="12" r="4" fill="#555"/>`;
+  if (k === "micro") return box("#1c1e21", 18, 10) + `<path d="M9 9 L30 3" stroke="#ccc" stroke-width="2"/>`;
+  if (k === "slide") return box("#b9bfc5", 22, 9) + `<rect x="13" y="4" width="5" height="6" fill="#26292d"/>`;
+  if (k === "oled") return box("#1f4f8f", 24, 18) + `<rect x="8" y="7" width="18" height="9" fill="#0b0d10"/>`;
+  if (k === "esp32") return box("#17191c", 18, 22) + `<circle cx="17" cy="7" r="3" fill="#1b1f3a" stroke="#666"/>`;
+  return box("#999");
+}
+
+// ------------------------------------------------------------------ tips per part kind
+const TIPS = {
+  res: (p) => `SMD resistors carry a 3-digit code: ${p.mark} = ${p.mark.slice(0, 2)} followed by ${p.mark[2]} zero(s) ohms. No direction.`,
+  cap: () => "Ceramic capacitors have no marking and no direction. Keep them in their labelled strip so you know the value.",
+  led0805: () => "The green line on the LED marks the cathode (−). It goes to the side marked on the board.",
+  led3: () => "The flat side of the LED and its short leg are the cathode (−). They go to the square pad.",
+  rgb: () => "Turn it until the cut corner sits on the corner marked on the board (pin 1). Four ways fit, only one is right.",
+  ecap: () => "The grey stripe with “−” is the negative side. The “+” on the board marks the other pad. Backwards, it can pop.",
+  ic: () => "Find the dot on the chip (pin 1). It goes to the dot or notch printed next to pin 1 on the board.",
+  term: () => "Screw terminal: the openings face the edge of the board, where the wires come in.",
+  usbc: () => "USB-C socket: the opening faces the edge of the board.",
+  jst: () => "Battery socket: the opening faces the edge of the board.",
+  buzzer: () => "The buzzer sits over its two holes. This one has no + or −.",
+  tact: () => "Push button: fits one way, any of its square positions works.",
+  micro: () => "Micro switch: the lever points out of the board, so it can bump into things.",
+  slide: () => "Power switch: the knob faces the edge so you can reach it.",
+  oled: () => "Read the pin names: GND, VCC, SCL, SDA on the screen must match the same names printed on the board.",
+  esp32: () => "Camera at the top, antenna (white) at the bottom. Turned around, the power lands on the wrong pins.",
+};
+const ORIENT_STEPS = { 0: [0], 2: [0, 2], 4: [0, 1, 2, 3] };
+
+// ------------------------------------------------------------------ board view
+const svg = $("board");
+let VB = [0, 0, 0, 0];
+const gImg = el("g"), gMirror = el("g"), gZones = el("g"), gParts = el("g"), gFx = el("g"), gLabels = el("g");
+function setVB(v) { VB = v; svg.setAttribute("viewBox", v.join(" ")); }
+function fit() { setVB([BX0 - 3, BY0 - 3, BW + 6, BH + 6]); }
+function drawBoard() {
+  const side = st.side;
+  gImg.innerHTML = "";
+  gImg.appendChild(el("image", { href: side === "F" ? "bench_top.webp" : "bench_bottom.webp", x: BX0, y: BY0, width: BW, height: BH, preserveAspectRatio: "none" }));
+  gMirror.setAttribute("transform", side === "B" ? `matrix(-1 0 0 1 ${BX0 + BX1} 0)` : "");
+  drawZones(); drawParts(); drawFx();
+}
+function visibleSlots() { return D.slots.filter((s) => s.side === st.side); }
+function drawZones() {
+  gZones.innerHTML = "";
+  const selCls = st.selPart ? PT[st.selPart].cls : null;
+  for (const s of visibleSlots()) {
+    const c = s.cy;
+    const r = el("rect", { x: c[0], y: c[1], width: c[2] - c[0], height: c[3] - c[1], rx: .4, transform: tf(s), class: "zone", "data-ref": s.ref, tabindex: 0, role: "button", "aria-label": s.ref });
+    if (selCls && s.cls === selCls && !st.placed[s.ref]) r.classList.add("fits");
+    if (st.selRef === s.ref) r.classList.add("selected");
+    if (st.flags && st.flags.has(s.ref)) r.classList.add("flag");
+    gZones.appendChild(r);
+  }
+}
+function drawParts() {
+  gParts.innerHTML = ""; gLabels.innerHTML = "";
+  for (const s of visibleSlots()) {
+    if (s.cls === "jp") {   // solder jumper: two half pads, a blob when closed
+      const g = el("g", { transform: tf(s), class: "part" });
+      g.innerHTML = st.jp[s.ref] ? `<rect x="${s.box[0]}" y="${s.box[1]}" width="${s.box[2] - s.box[0]}" height="${s.box[3] - s.box[1]}" rx=".5" fill="#d9dde1" stroke="#8e959c" stroke-width=".15"/>` : "";
+      gParts.appendChild(g);
+      continue;
+    }
+    const pl = st.placed[s.ref];
+    if (!pl) continue;
+    const g = el("g", { transform: partTf(s, pl.q), class: "part" + (pl.lock ? " locked" : "") });
+    g.innerHTML = drawPart(s, PT[pl.part]);
+    gParts.appendChild(g);
+  }
+  // designator labels for empty places of the selected kind (never mirrored)
+  const selCls = st.selPart ? PT[st.selPart].cls : null;
+  for (const s of visibleSlots()) {
+    if (!(st.selRef === s.ref || (selCls && s.cls === selCls && !st.placed[s.ref]))) continue;
+    let [x, y] = toWorld(s, (s.cy[0] + s.cy[2]) / 2, s.cy[1]);
+    if (st.side === "B") x = BX0 + BX1 - x;
+    gLabels.appendChild(el("text", { x, y: y - .5, "text-anchor": "middle", class: "label" }, esc(s.ref)));
+  }
+}
+
+// ------------------------------------------------------------------ tray + info
+const GROUPS = [
+  ["Lights", ["led3", "rgb", "led0805"]], ["Modules", ["esp32", "oled"]], ["Chips", ["ic"]],
+  ["Sound & switches", ["buzzer", "tact", "micro", "slide"]], ["Power & connectors", ["ecap", "term", "jst", "usbc"]],
+  ["Small SMD parts", ["res", "cap"]],
+];
+function remaining(key) {
+  const need = D.slots.filter((s) => s.ok === key).length;
+  const used = Object.values(st.placed).filter((p) => p.part === key).length;
+  return need - used;
+}
+function drawTray() {
+  const t = $("tray"); t.innerHTML = "";
+  for (const [name, kinds] of GROUPS) {
+    const ps = D.parts.filter((p) => kinds.includes(p.kind) && !(st.kit && KIT_CLASSES.has(p.cls)));
+    if (!ps.length) continue;
+    const h = document.createElement("div"); h.className = "group-title"; h.textContent = name; t.appendChild(h);
+    const box = document.createElement("div"); box.className = "chips"; t.appendChild(box);
+    for (const p of ps) {
+      const left = remaining(p.key);
+      const b = document.createElement("button");
+      b.className = "chip" + (left <= 0 ? " done" : ""); b.id = "chip-" + p.key;
+      b.setAttribute("aria-pressed", st.selPart === p.key ? "true" : "false");
+      b.innerHTML = `<svg viewBox="0 0 34 24" aria-hidden="true">${iconSvg(p)}</svg><span class="name">${esc(p.label)}</span><span class="left">×${Math.max(0, left)}</span>`;
+      b.addEventListener("click", () => selectPart(st.selPart === p.key ? null : p.key));
+      box.appendChild(b);
+    }
+  }
+}
+function progress() {
+  const slots = D.slots.filter((s) => s.cls !== "jp");
+  const todo = slots.filter((s) => !(st.kit && KIT_CLASSES.has(s.cls)));
+  const done = todo.filter((s) => st.placed[s.ref]).length;
+  $("progTxt").textContent = `${done} / ${todo.length} parts`;
+  $("progBar").style.width = (todo.length ? 100 * done / todo.length : 0) + "%";
+  $("st1").classList.toggle("on", !st.report);
+  return { done, total: todo.length };
+}
+function showInfo() {
+  const info = $("info");
+  if (st.selRef) {
+    const s = SL[st.selRef], pl = st.placed[s.ref], p = pl ? PT[pl.part] : null;
+    if (s.cls === "jp") {
+      info.innerHTML = `<b class="mono">${s.ref}</b> · solder jumper, now <b>${st.jp[s.ref] ? "closed" : "open"}</b>.
+        <div class="tip">${s.ref === "JP2" ? "JP2 joins the battery line straight to 3.3 V. Leave it open!" : "JP1 joins the ESP32-CAM's extra GND pin to ground. Open or closed both work."}</div>
+        <div class="acts"><button class="btn" id="actJp">${st.jp[s.ref] ? "Remove the solder" : "Add a solder blob"}</button></div>`;
+      $("actJp").onclick = () => { st.jp[s.ref] = !st.jp[s.ref]; changed(); showInfo(); };
+      return;
+    }
+    if (!p) { info.textContent = `${s.ref}: empty place.`; return; }
+    const steps = ORIENT_STEPS[p.polar];
+    info.innerHTML = `<b class="mono">${s.ref}</b> · ${esc(p.label)}${pl.lock ? " <span class='note'>(pre-soldered)</span>" : ""}
+      <div class="tip">${TIPS[p.kind](p)}</div>
+      <div class="acts">${steps.length > 1 && !pl.lock ? `<button class="btn" id="actRot">↻ Turn it</button>` : ""}
+      ${!pl.lock ? `<button class="btn" id="actDel">✕ Take it off</button>` : ""}</div>`;
+    if ($("actRot")) $("actRot").onclick = () => rotateSel();
+    if ($("actDel")) $("actDel").onclick = () => { delete st.placed[s.ref]; st.selRef = null; changed(); showInfo(); };
+    return;
+  }
+  if (st.selPart) {
+    const p = PT[st.selPart];
+    const n = D.slots.filter((s) => s.cls === p.cls && !st.placed[s.ref] && s.side === st.side).length;
+    const other = D.slots.filter((s) => s.cls === p.cls && !st.placed[s.ref] && s.side !== st.side).length;
+    info.innerHTML = `<b>${esc(p.label)}</b><div class="tip">${TIPS[p.kind](p)}</div>
+      <div class="tip">${n} free place${n === 1 ? "" : "s"} for this kind of part on this side${other ? `, ${other} on the ${st.side === "F" ? "bottom" : "top"} side` : ""}.</div>`;
+    return;
+  }
+  info.textContent = "Tap a part below. The places where it fits light up on the board.";
+}
+function hint(t) { $("hint").textContent = t; }
+
+// ------------------------------------------------------------------ actions
+function selectPart(key) {
+  st.selPart = key; st.selRef = null;
+  if (key) {
+    const p = PT[key];
+    const here = D.slots.some((s) => s.cls === p.cls && s.side === st.side);
+    if (!here) setSide(st.side === "F" ? "B" : "F");
+    hint(`Now tap a highlighted place for: ${p.label}.`);
+  } else hint("Pick a part in the tray, then tap its place on the board.");
+  drawTray(); drawZones(); drawParts(); showInfo();
+}
+function rotateSel() {
+  const pl = st.placed[st.selRef]; if (!pl || pl.lock) return;
+  const steps = ORIENT_STEPS[PT[pl.part].polar];
+  pl.q = steps[(steps.indexOf(pl.q) + 1) % steps.length];
+  changed();
+}
+function tapSlot(ref) {
+  const s = SL[ref];
+  if (s.cls === "jp") { st.selRef = ref; st.selPart = null; drawTray(); redraw(); showInfo(); return; }
+  if (st.selPart && !st.placed[ref]) {
+    const p = PT[st.selPart];
+    if (p.cls !== s.cls) { hint(`A ${p.label.toLowerCase()} does not fit in ${ref}. Try a highlighted place.`); return; }
+    const steps = ORIENT_STEPS[p.polar];
+    st.placed[ref] = { part: p.key, q: steps[Math.floor(Math.random() * steps.length)] };   // the child has to check the direction
+    st.selRef = ref;
+    if (remaining(p.key) <= 0) st.selPart = null;
+    hint(steps.length > 1 ? `${ref} placed. Check its direction: tap “Turn it” if the marks do not match.` : `${ref} placed.`);
+    changed(); showInfo();
+    return;
+  }
+  if (st.placed[ref]) { st.selRef = st.selRef === ref ? null : ref; st.selPart = null; drawTray(); redraw(); showInfo(); return; }
+  hint(`${ref} is empty. Pick a part in the tray first.`);
+}
+function setSide(side) {
+  st.side = side;
+  $("sideF").setAttribute("aria-pressed", side === "F"); $("sideB").setAttribute("aria-pressed", side === "B");
+  drawBoard();
+}
+function redraw() { drawZones(); drawParts(); drawFx(); }
+function changed() { st.flags = null; drawTray(); redraw(); progress(); save(); if (st.report) runPower(false); }
+function applyKit() {
+  for (const s of D.slots) {
+    if (!KIT_CLASSES.has(s.cls)) continue;
+    if (st.kit) st.placed[s.ref] = { part: s.ok, q: 0, lock: true };
+    else if (st.placed[s.ref]) delete st.placed[s.ref].lock;
+  }
+}
+
+// ------------------------------------------------------------------ the electronics: what this board would do
+function okAt(ref) { const pl = st.placed[ref]; return !!pl && pl.part === SL[ref].ok && pl.q === 0; }
+function partAt(ref) { const pl = st.placed[ref]; return pl ? PT[pl.part] : null; }
+function flipped(ref) { const pl = st.placed[ref]; return !!pl && pl.q !== 0 && PT[pl.part].polar > 0; }
+function resOhm(ref) { const p = partAt(ref); return p && p.kind === "res" ? p.ohm : null; }
+const R = (ref) => `<button class="ref" data-ref="${ref}">${ref}</button>`;
+
+function simulate() {
+  const rows = [], fx = { glow: [], rgb: {}, smoke: [], hot: [], wheels: {}, oled: null, beep: false };
+  const add = (lvl, title, d) => rows.push({ lvl, title, d });
+  const bad = [];
+
+  // ---- power: battery -> J4/J5 -> U6 -> VCC -> U8 (EN = R15) -> 3V3
+  const battery = !!st.placed.J4 || !!st.placed.J5;
+  let power = true, unstable = false;
+  if (!battery) { power = false; add("fail", "Power", `No battery socket: fit ${R("J4")} (JST) or ${R("J5")} (screw terminal).`); bad.push("J4"); }
+  else if (!st.placed.U6) { power = false; add("fail", "Power", `The power switch ${R("U6")} is missing: the battery never reaches the board.`); bad.push("U6"); }
+  else if (!st.placed.U8) { power = false; add("fail", "Power", `The 3.3 V regulator ${R("U8")} is missing.`); bad.push("U8"); }
+  else if (flipped("U8")) { power = false; fx.hot.push("U8"); add("fire", "Power", `${R("U8")} is turned around: no 3.3 V, and the regulator gets hot.`); bad.push("U8"); }
+  else if (resOhm("R15") === null) { power = false; add("fail", "Power", `The regulator stays off: its enable pin needs ${R("R15")} (10 kΩ).`); bad.push("R15"); }
+  if (power) {
+    const w = [];
+    if (!(partAt("C5") && partAt("C5").kind === "cap")) { unstable = true; w.push(`${R("C5")} (regulator input)`); }
+    if (!(partAt("C7") && partAt("C7").kind === "cap")) { unstable = true; w.push(`${R("C7")} (3.3 V output)`); }
+    if (st.placed.C2 && flipped("C2")) { fx.smoke.push("C2"); add("fire", "Big capacitor", `${R("C2")} is in backwards: it heats up and can pop. Turn the stripe (−) the other way.`); bad.push("C2"); }
+    if (w.length) add("warn", "Power", `3.3 V is there but wobbly: ${w.join(" and ")} missing. The ESP32 may restart when Wi-Fi sends.`);
+    else add("ok", "Power", "Battery → switch → 3.3 V regulator: all good.");
+  }
+  if (st.jp.JP2) {
+    if (power || battery) { fx.smoke.push("U1"); add("fire", "Overvoltage", `${R("JP2")} is closed: up to 4.2 V from the battery reaches the 3.3 V parts. The ESP32-CAM, OLED and expanders can be damaged. Remove that solder.`); bad.push("JP2"); }
+  }
+  const p3 = power && !st.jp.JP2;
+
+  // ---- the ESP32-CAM
+  let brain = false;
+  if (!st.placed.U1) add(p3 ? "fail" : "warn", "ESP32-CAM", `No ${R("U1")} module: nothing can run.`), bad.push("U1");
+  else if (flipped("U1")) { fx.smoke.push("U1"); add("fire", "ESP32-CAM", `${R("U1")} is turned around: 3.3 V lands on the wrong pins. Camera at the top, antenna at the bottom.`); bad.push("U1"); }
+  else if (p3) {
+    brain = true;
+    if (resOhm("R4") === null) add("warn", "ESP32-CAM", `It starts, but sometimes it stays in “download mode” and does nothing: the BOOT line needs ${R("R4")} (10 kΩ).`), bad.push("R4");
+    else add("ok", "ESP32-CAM", unstable ? "Starts, joins Wi-Fi, but may restart now and then (see Power)." : "Starts, joins Wi-Fi, camera on.");
+  }
+
+  // ---- I2C bus: R12, R13, OLED, U3, U5
+  let bus = brain;
+  if (brain) {
+    const pu = ["R12", "R13"].filter((r) => resOhm(r) === null);
+    if (pu.length) { bus = false; add("fail", "I²C bus", `The bus to the screen and expanders needs its pull-ups: ${pu.map(R).join(", ")} (10 kΩ) missing.`); bad.push(...pu); }
+    else if (["R12", "R13"].some((r) => resOhm(r) < 1000)) add("warn", "I²C bus", "Works, but the pull-ups are too strong (use 10 kΩ): they waste current.");
+  }
+  // OLED
+  if (!st.placed.BB1) add(brain ? "fail" : "warn", "OLED screen", `No screen in ${R("BB1")}.`), bad.push("BB1");
+  else if (flipped("BB1")) { fx.smoke.push("BB1"); add("fire", "OLED screen", `${R("BB1")} is turned around: GND and VCC are swapped. Match GND·VCC·SCL·SDA to the board.`); bad.push("BB1"); }
+  else if (bus) { fx.oled = unstable ? "flicker" : "on"; add("ok", "OLED screen", "Shows the board name and its IP address."); }
+  else if (brain) add("fail", "OLED screen", "Stays dark: no I²C bus.");
+  // expanders + LED bars
+  const bar = (chip, leds, color, addr) => {
+    const name = color === "yellow" ? "Yellow LEDs" : "Green LEDs";
+    if (!st.placed[chip]) { add(brain ? "fail" : "warn", name, `The expander ${R(chip)} (I²C ${addr}) is missing: all 8 stay dark.`); bad.push(chip); return; }
+    if (flipped(chip)) { fx.hot.push(chip); add("fire", name, `${R(chip)} is turned around: it gets hot and all 8 stay dark. Dot on the chip → dot on the board.`); bad.push(chip); return; }
+    if (!bus) { if (brain) add("fail", name, "All dark: no I²C bus."); return; }
+    const dark = [], dim = [], wrongCol = [];
+    for (const d of leds) {
+      const r = D.circuit.leds[d], lp = partAt(d), ohm = resOhm(r);
+      if (!lp || flipped(d) || ohm === null) { dark.push(d); if (!lp || flipped(d)) bad.push(d); else bad.push(r); continue; }
+      const i = (3.3 - 2.0) / ohm, br = Math.max(.08, Math.min(1, i / .0039));
+      if (br < .6) { dim.push(d); bad.push(r); }
+      if (lp.color !== color) wrongCol.push(d);
+      fx.glow.push({ ref: d, color: lp.color, br });
+    }
+    if (!dark.length && !dim.length && !wrongCol.length) { add("ok", name, `All 8 light up (expander ${addr}).`); return; }
+    const parts = [];
+    if (dark.length) parts.push(`dark: ${dark.map((d) => `${R(d)} <span class="note">(${!partAt(d) ? "missing" : flipped(d) ? "backwards" : "check " + D.circuit.leds[d]})</span>`).join(", ")}`);
+    if (dim.length) parts.push(`dim: ${dim.map((d) => `${R(d)} <span class="note">(${D.circuit.leds[d]} should be 330 Ω)</span>`).join(", ")}`);
+    if (wrongCol.length) parts.push(`wrong colour: ${wrongCol.map(R).join(", ")}`);
+    add(dark.length ? "fail" : "warn", name, parts.join("; ") + ".");
+  };
+  bar("U3", D.circuit.yellow, "yellow", "0x38");
+  bar("U5", D.circuit.green, "green", "0x39");
+
+  // ---- NeoPixels: data goes D3 -> D2 -> D1 -> D4, one bad pixel stops the rest
+  if (brain) {
+    let chainOk = true, stop = null;
+    for (const d of D.circuit.chain) {
+      if (chainOk && okAt(d)) { fx.rgb[d] = true; continue; }
+      if (chainOk) { stop = d; chainOk = false; if (flipped(d)) fx.hot.push(d); bad.push(d); }
+    }
+    if (!stop) add("ok", "NeoPixels", `${D.circuit.chain.map(R).join(" → ")}: red, green, blue, white, then the status colour.`);
+    else {
+      const after = D.circuit.chain.slice(D.circuit.chain.indexOf(stop) + 1);
+      add("fail", "NeoPixels", `The chain stops at ${R(stop)} (${!st.placed[stop] ? "missing" : "turned the wrong way"}).` +
+        (after.length ? ` The data never reaches ${after.map(R).join(", ")}, so they stay dark too.` : "") +
+        (SL[stop].side === "B" ? " It is on the bottom side." : ""));
+    }
+  }
+
+  // ---- motors: L9110 U2 -> J1, U4 -> J2
+  const motor = (chip, jack, name) => {
+    const p = partAt(chip);
+    if (!p) { add(brain ? "fail" : "warn", name, `The motor driver ${R(chip)} is missing.`); bad.push(chip); return; }
+    if (p.chip !== "L9110") { fx.hot.push(chip); add("fire", name, `${R(chip)} holds a ${p.chip}, not an L9110 motor driver.`); bad.push(chip); return; }
+    if (flipped(chip)) { fx.hot.push(chip); add("fire", name, `${R(chip)} is turned around: it gets hot, the motor does not turn.`); bad.push(chip); return; }
+    if (!st.placed[jack]) { add("fail", name, `The driver works, but there is no screw terminal ${R(jack)} for the motor wires.`); bad.push(jack); return; }
+    if (!brain) return;
+    fx.wheels[jack] = true;
+    add(st.placed.C2 ? "ok" : "warn", name, st.placed.C2 ? "Turns forward and backward." : `Turns, but the board may restart when the motor starts: the big capacitor ${R("C2")} is missing.`);
+    if (!st.placed.C2) bad.push("C2");
+  };
+  motor("U2", "J1", "Motor A (J1)");
+  motor("U4", "J2", "Motor B (J2)");
+
+  // ---- buzzer + switches
+  if (brain) {
+    if (st.placed.BZ1) { fx.beep = true; add("ok", "Buzzer", "Beeps at start-up."); } else { add("fail", "Buzzer", `Silent: ${R("BZ1")} is missing.`); bad.push("BZ1"); }
+    const sw = ["SW2", "SW3"].filter((r) => !st.placed[r]);
+    add(sw.length ? "warn" : "ok", "Bumpers", sw.length ? `${sw.map(R).join(", ")} missing: the robot will not feel what it hits.` : "SW2 and SW3 react when pressed.");
+    bad.push(...sw);
+    if (!st.placed.SW1) { add("warn", "BOOT button", `${R("SW1")} missing: you can still flash with the ESP32-CAM-MB adapter.`); bad.push("SW1"); }
+  }
+
+  // ---- charging (only with USB-C plugged in)
+  if (st.usb) {
+    const tp = partAt("U7");
+    const cc = ["R10", "R11"].filter((r) => resOhm(r) !== 5100);
+    if (!st.placed.J3) { add("fail", "Charging", `No USB-C socket ${R("J3")}.`); bad.push("J3"); }
+    else if (!tp) { add("fail", "Charging", `The charger chip ${R("U7")} is missing.`); bad.push("U7"); }
+    else if (tp.chip !== "TP4056") { fx.hot.push("U7"); add("fire", "Charging", `${R("U7")} holds an ${tp.chip}, not the TP4056 charger.`); bad.push("U7"); }
+    else if (flipped("U7")) { fx.smoke.push("U7"); add("fire", "Charging", `${R("U7")} is turned around: it burns as soon as USB is plugged in.`); bad.push("U7"); }
+    else {
+      const rp = resOhm("R17");
+      let d = "", lvl = "ok";
+      if (rp === null) { lvl = "fail"; d = `No charging: the current-setting resistor ${R("R17")} (2.4 kΩ) is missing.`; bad.push("R17"); }
+      else {
+        const ma = Math.min(1000, Math.round(1200000 / rp));
+        d = `Charging at about ${ma} mA.`;
+        if (rp !== 2400) { lvl = ma > 800 ? "fire" : "warn"; d += ma > 800 ? ` Too much: the chip gets very hot. ${R("R17")} should be 2.4 kΩ.` : ` Slow: ${R("R17")} should be 2.4 kΩ for 500 mA.`; bad.push("R17"); }
+        if (cc.length) { lvl = lvl === "ok" ? "warn" : lvl; d += ` A USB-C charger gives no power: ${cc.map(R).join(", ")} should be 5.1 kΩ. Only a USB-A to USB-C cable works.`; bad.push(...cc); }
+        const led = (dref) => { const r = D.circuit.leds[dref], p = partAt(dref), o = resOhm(r); return p && !flipped(dref) && o !== null; };
+        if (rp !== null) {
+          if (led("D13")) fx.glow.push({ ref: "D13", color: "red", br: 1 }); else { d += ` The red “charging” LED ${R("D13")} stays dark.`; lvl = lvl === "ok" ? "warn" : lvl; bad.push("D13"); }
+          if (!led("D15")) { d += ` The green “full” LED ${R("D15")} will not light either.`; lvl = lvl === "ok" ? "warn" : lvl; bad.push("D15"); }
+        }
+      }
+      add(lvl, "Charging (USB-C)", d);
+    }
+  }
+
+  const order = { ok: 0, warn: 1, fail: 2, fire: 3 };
+  const worst = rows.reduce((m, r) => Math.max(m, order[r.lvl]), 0);
+  return { rows, fx, worst: ["ok", "warn", "fail", "fire"][worst], bad: new Set(bad.filter((r) => SL[r])) };
+}
+
+// ------------------------------------------------------------------ power-on display
+let fxState = null, rgbTimer = null, audio = null;
+function beep() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    [[1047, 0], [1568, .1]].forEach(([f, t]) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = "square"; o.frequency.value = f; g.gain.value = .05;
+      o.connect(g); g.connect(audio.destination);
+      o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .08);
+    });
+  } catch (e) {}
+}
+function drawFx() {
+  gFx.innerHTML = "";
+  if (!fxState) return;
+  const f = fxState, defs = el("defs");
+  const glowGrad = (id, col) => { const g = el("radialGradient", { id }); g.innerHTML = `<stop offset="0" stop-color="${col}" stop-opacity=".95"/><stop offset=".45" stop-color="${col}" stop-opacity=".55"/><stop offset="1" stop-color="${col}" stop-opacity="0"/>`; defs.appendChild(g); };
+  glowGrad("gy", "#ffd83a"); glowGrad("gg", "#4dff6a"); glowGrad("gr", "#ff4a3a");
+  const rgbCols = ["#ff3030", "#30ff50", "#3070ff", "#ffffff"], rgbNow = rgbCols[f.rgbStep % 4] || "#30ff50";
+  glowGrad("gx", f.rgbStep >= 4 ? "#30ff50" : rgbNow);
+  gFx.appendChild(defs);
+  const at = (ref) => { const s = SL[ref]; const [lx, ly] = s.cls === "led3" ? [(s.pads[0].x + s.pads[1].x) / 2, (s.pads[0].y + s.pads[1].y) / 2] : mid(s); return toWorld(s, lx, ly); };
+  for (const g of f.glow) {
+    const s = SL[g.ref]; if (s.side !== st.side) continue;
+    const [x, y] = at(g.ref), id = g.color === "yellow" ? "gy" : g.color === "green" ? "gg" : "gr";
+    gFx.appendChild(el("circle", { cx: x, cy: y, r: 2.4 + 2.2 * g.br, fill: `url(#${id})`, opacity: .35 + .65 * g.br }));
+  }
+  for (const ref in f.rgb) {
+    const s = SL[ref]; if (s.side !== st.side) continue;
+    const [x, y] = at(ref);
+    gFx.appendChild(el("circle", { cx: x, cy: y, r: 6, fill: "url(#gx)" }));
+  }
+  for (const ref in f.wheels) {
+    const s = SL[ref]; if (s.side !== st.side) continue;
+    const [x, y] = toWorld(s, ...mid(s));
+    const g = el("g", { transform: `translate(${x + 6} ${y})` });
+    g.innerHTML = `<g class="wheel"><circle r="3.2" fill="#1d2226" stroke="#9aa4ad" stroke-width=".5"/><path d="M-3 0 H3 M0 -3 V3 M-2.1 -2.1 L2.1 2.1 M2.1 -2.1 L-2.1 2.1" stroke="#9aa4ad" stroke-width=".35"/></g>`;
+    gFx.appendChild(g);
+  }
+  if (f.oled && SL.BB1.side === st.side) {
+    const s = SL.BB1, c = s.cy;
+    const g = el("g", { transform: tf(s) });
+    g.innerHTML = `<rect x="${c[0] + 1.2}" y="${c[1] + 5.2}" width="${c[2] - c[0] - 2.4}" height="${c[3] - c[1] - 11}" fill="#05070a"/>` +
+      ["esp32-cam-plugin", "IP 192.168.1.19", "WiFi -63 dBm", "Ready"].map((t, i) => `<text x="${c[0] + 2.4}" y="${c[1] + 8.6 + i * 3.1}" font-size="2.1" fill="#dff3ff" font-family="IBM Plex Mono, monospace" ${f.oled === "flicker" && i === 3 ? 'class="hotglow"' : ""}>${t}</text>`).join("");
+    gFx.appendChild(g);
+  }
+  for (const ref of f.hot) {
+    const s = SL[ref]; if (s.side !== st.side) continue;
+    const [x, y] = toWorld(s, ...mid(s));
+    gFx.appendChild(el("circle", { cx: x, cy: y, r: 4, fill: "url(#gr)", class: "hotglow" }));
+  }
+  for (const ref of f.smoke) {
+    const s = SL[ref]; if (s.side !== st.side) continue;
+    const [x, y] = toWorld(s, ...mid(s));
+    for (let i = 0; i < 4; i++) gFx.appendChild(el("circle", { cx: x + (i - 1.5) * 1.2, cy: y - 1, r: 1.6, fill: "#c9cfd4", class: "puff", style: `animation-delay:${i * .45}s` }));
+  }
+}
+function runPower(withSound) {
+  const res = simulate();
+  st.report = true;
+  fxState = Object.assign({ rgbStep: 0 }, res.fx);
+  clearInterval(rgbTimer);
+  if (Object.keys(fxState.rgb).length) {
+    rgbTimer = setInterval(() => { fxState.rgbStep++; drawFx(); if (fxState.rgbStep >= 4) clearInterval(rgbTimer); }, 650);
+  }
+  if (withSound && res.fx.beep) beep();
+  $("report").hidden = false;
+  const v = $("verdict");
+  v.className = "verdict " + res.worst;
+  v.textContent = { ok: "WORKS", warn: "WORKS, WITH WARNINGS", fail: "SOMETHING IS WRONG", fire: "DANGER: SWITCH OFF" }[res.worst];
+  $("repTitle").textContent = st.usb ? "Power-on test (USB-C plugged in)" : "Power-on test";
+  $("rows").innerHTML = res.rows.map((r) => `<div class="row ${r.lvl}"><span class="ic">${{ ok: "✔", warn: "!", fail: "✖", fire: "🔥" }[r.lvl]}</span><div><b>${r.title}</b> <div class="d">${r.d}</div></div></div>`).join("");
+  $("rows").querySelectorAll(".ref").forEach((b) => b.addEventListener("click", () => focusRef(b.dataset.ref)));
+  $("st3").classList.add("on"); $("st1").classList.remove("on");
+  $("usbBtn").textContent = st.usb ? "🔌 Unplug USB-C" : "🔌 Plug in USB-C";
+  drawFx();
+}
+function focusRef(ref) {
+  const s = SL[ref]; if (!s) return;
+  if (s.side !== st.side) setSide(s.side);
+  st.selRef = ref; st.selPart = null;
+  let [x, y] = toWorld(s, ...mid(s)); if (st.side === "B") x = BX0 + BX1 - x;
+  setVB([x - 15, y - 15, 30, 30]);
+  drawTray(); redraw(); showInfo();
+}
+
+// ------------------------------------------------------------------ check my board
+function check() {
+  const todo = D.slots.filter((s) => s.cls !== "jp");
+  const missing = todo.filter((s) => !st.placed[s.ref]);
+  const wrong = todo.filter((s) => st.placed[s.ref] && st.placed[s.ref].part !== s.ok);
+  const turned = todo.filter((s) => st.placed[s.ref] && st.placed[s.ref].part === s.ok && st.placed[s.ref].q !== 0);
+  const tips = [];
+  for (const s of turned.slice(0, 3)) tips.push(`${R(s.ref)} is the right part but points the wrong way. ${TIPS[PT[s.ok].kind](PT[s.ok])}`);
+  for (const s of wrong.slice(0, 3)) tips.push(`${R(s.ref)} does not hold the part the board asks for. Read the value next to ${s.ref} on the board, or tap it to see what is there.`);
+  if (st.jp.JP2) tips.push(`${R("JP2")} has solder on it. Should it?`);
+  st.flags = new Set([...turned, ...wrong].map((s) => s.ref));
+  $("st2").classList.add("on");
+  const info = $("info");
+  if (!missing.length && !wrong.length && !turned.length && !st.jp.JP2) {
+    info.innerHTML = `<b>Every part is in place and turned the right way.</b><div class="tip">Now press ⚡ Power on.</div>`;
+  } else {
+    info.innerHTML = `<b>${missing.length} missing · ${wrong.length} wrong part${wrong.length === 1 ? "" : "s"} · ${turned.length} turned the wrong way</b>
+      <ul class="issues">${tips.map((t) => `<li>${t}</li>`).join("")}</ul>
+      ${missing.length ? `<div class="tip">Still to place: ${[...new Set(missing.map((s) => PT[s.ok] ? PT[s.ok].label : s.ref))].slice(0, 6).join(", ")}${missing.length > 6 ? "…" : ""}.</div>` : ""}
+      <div class="tip">Red outlines on the board show the places to look at.</div>`;
+    info.querySelectorAll(".ref").forEach((b) => b.addEventListener("click", () => focusRef(b.dataset.ref)));
+  }
+  redraw();
+}
+
+// ------------------------------------------------------------------ teacher tools
+function fillAll() {
+  for (const s of D.slots) if (s.cls !== "jp") st.placed[s.ref] = Object.assign({ part: s.ok, q: 0 }, st.kit && KIT_CLASSES.has(s.cls) ? { lock: true } : {});
+  st.jp = { JP1: false, JP2: false };
+  changed(); hint("Every part is placed correctly. Try ⚡ Power on, or “Break something”.");
+}
+function breakSomething() {
+  fillAll();
+  const options = [
+    () => { const d = pick(["D7", "D17", "D10", "D20"]); st.placed[d].q = 2; return d; },
+    () => { const d = pick(["D2", "D1"]); st.placed[d].q = 1; return d; },
+    () => { delete st.placed.R13; return "R13"; },
+    () => { st.placed.R6 = { part: "R10K", q: 0, lock: st.kit }; return "R6"; },
+    () => { st.placed.BB1.q = 2; return "BB1"; },
+    () => { st.placed.U3.q = 2; delete st.placed.U3.lock; return "U3"; },
+    () => { st.placed.C2.q = 2; return "C2"; },
+    () => { st.jp.JP2 = true; return "JP2"; },
+    () => { delete st.placed.J2; return "J2"; },
+    () => { st.placed.R10 = { part: "R10K", q: 0, lock: st.kit }; st.usb = true; return "R10"; },
+    () => { delete st.placed.R4; return "R4"; },
+    () => { delete st.placed.D3; return "D3"; },
+  ];
+  st.broken = pick(options)();
+  st.report = false; $("report").hidden = true; fxState = null;
+  changed();
+  $("teachTip").textContent = "One mistake is hidden in this board. Power it on and use the report to find it. (Teacher: it is at " + st.broken + ".)";
+  hint("A mistake is hidden somewhere. Press ⚡ Power on and investigate.");
+}
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+// ------------------------------------------------------------------ zoom + pan + tap
+let drag = null;
+const pts = new Map();
+function svgPoint(cx, cy) { const r = svg.getBoundingClientRect(); const sc = Math.max(VB[2] / r.width, VB[3] / r.height); const ox = (r.width * sc - VB[2]) / 2, oy = (r.height * sc - VB[3]) / 2; return [VB[0] - ox + (cx - r.left) * sc, VB[1] - oy + (cy - r.top) * sc, sc]; }
+function zoomAt(f, cx, cy) {
+  const [x, y] = svgPoint(cx, cy);
+  const w = Math.min(BW + 6, Math.max(8, VB[2] * f)), h = w * VB[3] / VB[2];
+  setVB([x - (x - VB[0]) * w / VB[2], y - (y - VB[1]) * h / VB[3], w, h]);
+}
+svg.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(e.deltaY > 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+svg.addEventListener("pointerdown", (e) => {
+  svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 1) drag = { x: e.clientX, y: e.clientY, vb: [...VB], moved: false, target: e.target };
+  else if (pts.size === 2) { const [a, b] = [...pts.values()]; drag = { pinch: Math.hypot(a[0] - b[0], a[1] - b[1]), vb: [...VB], cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, moved: true }; }
+});
+svg.addEventListener("pointermove", (e) => {
+  if (!pts.has(e.pointerId) || !drag) return;
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (drag.pinch && pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    setVB(drag.vb); zoomAt(drag.pinch / d, drag.cx, drag.cy); return;
+  }
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+  drag.moved = true; svg.classList.add("panning");
+  const r = svg.getBoundingClientRect(), sc = Math.max(drag.vb[2] / r.width, drag.vb[3] / r.height);
+  setVB([drag.vb[0] - dx * sc, drag.vb[1] - dy * sc, drag.vb[2], drag.vb[3]]);
+});
+const endPtr = (e) => {
+  pts.delete(e.pointerId); svg.classList.remove("panning");
+  if (drag && !drag.moved && pts.size === 0) {
+    const z = drag.target.closest && drag.target.closest(".zone");
+    if (z) tapSlot(z.dataset.ref);
+    else if (st.selRef) { st.selRef = null; redraw(); showInfo(); }
+  }
+  if (pts.size === 0) drag = null;
+};
+svg.addEventListener("pointerup", endPtr); svg.addEventListener("pointercancel", endPtr);
+svg.addEventListener("keydown", (e) => { const z = e.target.closest && e.target.closest(".zone"); if (z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tapSlot(z.dataset.ref); } });
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches && e.target.matches("input, textarea")) return;
+  if ((e.key === "r" || e.key === "R") && st.selRef) rotateSel();
+  if ((e.key === "Delete" || e.key === "Backspace") && st.selRef && st.placed[st.selRef] && !st.placed[st.selRef].lock) { delete st.placed[st.selRef]; st.selRef = null; changed(); showInfo(); }
+  if (e.key === "Escape") selectPart(null);
+});
+$("zin").onclick = () => { const r = svg.getBoundingClientRect(); zoomAt(1 / 1.4, r.left + r.width / 2, r.top + r.height / 2); };
+$("zout").onclick = () => { const r = svg.getBoundingClientRect(); zoomAt(1.4, r.left + r.width / 2, r.top + r.height / 2); };
+$("zfit").onclick = fit;
+
+// ------------------------------------------------------------------ wiring
+$("sideF").onclick = () => setSide("F");
+$("sideB").onclick = () => setSide("B");
+$("kit").onchange = (e) => { st.kit = e.target.checked; applyKit(); changed(); };
+$("checkBtn").onclick = check;
+$("powerBtn").onclick = () => { runPower(true); $("report").scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+$("usbBtn").onclick = () => { st.usb = !st.usb; runPower(false); };
+$("fillBtn").onclick = fillAll;
+$("breakBtn").onclick = breakSomething;
+$("resetBtn").onclick = () => { st.placed = {}; st.jp = { JP1: false, JP2: false }; st.usb = false; st.report = false; st.broken = null; fxState = null; $("report").hidden = true; applyKit(); changed(); $("teachTip").textContent = "“Break something” hides one realistic mistake in a finished board. Power it on and find it."; ["st2", "st3"].forEach((i) => $(i).classList.remove("on")); };
+
+// ------------------------------------------------------------------ start
+function loadData() {
+  try {   // embedded copy first: fetch() is blocked for pages opened from disk
+    const t = document.getElementById("benchData").textContent.replace(/\/\*(END_)?BENCH_DATA\*\//g, "").trim();
+    const d = JSON.parse(t);
+    if (d) return Promise.resolve(d);
+  } catch (e) {}
+  return fetch("bench_data.json").then((r) => r.json());
+}
+loadData().then((data) => {
+  D = data; [BX0, BY0, BX1, BY1] = D.bbox; BW = BX1 - BX0; BH = BY1 - BY0;
+  D.slots.forEach((s) => (SL[s.ref] = s)); D.parts.forEach((p) => (PT[p.key] = p));
+  svg.append(gImg, gMirror, gLabels); gMirror.append(gZones, gParts, gFx);
+  try { const sv = JSON.parse(localStorage.getItem("bench-v5") || "null"); if (sv) { st.kit = sv.kit; st.placed = sv.placed || {}; st.jp = sv.jp || st.jp; $("kit").checked = st.kit; } } catch (e) {}
+  if (!Object.keys(st.placed).length) {   // a realistic first view: the kit, plus a few parts already placed as an example
+    applyKit();
+    for (const r of ["U1", "BB1", "D5", "D6"]) st.placed[r] = { part: SL[r].ok, q: 0 };
+  } else applyKit();
+  fit(); drawBoard(); drawTray(); progress(); showInfo();
+}).catch(() => { $("hint").textContent = "The board data is missing: run tools/make_bench_data.py, or open the page from a web server."; });
+})();
+</script>
