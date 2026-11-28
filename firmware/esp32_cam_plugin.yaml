@@ -125,14 +125,20 @@ esphome:
       - script.execute: selftest
       - script.execute: cam_boot_recover
       - lambda: |-
-          if (id(bt_running)) {                       // the board died during the test
+          if (id(bt_running)) {                       // the test ended by a reset: why?
+            // Power-on or brown-out = the battery gave up. Anything else (software
+            // restart, update, crash, watchdog) only interrupted the test.
+            const esp_reset_reason_t rr = esp_reset_reason();
+            const bool died = rr == ESP_RST_POWERON || rr == ESP_RST_BROWNOUT;
             id(bt_last) = id(bt_minutes);
-            id(bt_last_how) = 0;
+            id(bt_last_how) = died ? 0 : 2;
             id(bt_running) = false;
+            ESP_LOGW("battery", "Test ended by reset reason %d (%s)", (int) rr, died ? "power off" : "interrupted");
             id(oled_hold_until) = millis() + 30000;
             id(oled).show_page(id(page_battery));
             id(buzzer).play("bt:d=8,o=6,b=160:c,e,g,c7");
-            ESP_LOGW("battery", "Last max-power run: %d h %02d min (battery died)", id(bt_last) / 60, id(bt_last) % 60);
+            ESP_LOGW("battery", "Last max-power run: %d h %02d min (%s)", id(bt_last) / 60, id(bt_last) % 60,
+                     died ? "battery died" : "interrupted by a restart, not a battery result");
           }
           id(bt_result_publish).execute();
 
@@ -172,6 +178,9 @@ wifi:
   # ("4-Way Handshake Timeout"); it also adds lag to the drive commands.
   power_save_mode: none
   fast_connect: true
+  # No automatic restart after 15 min without Wi-Fi: it would end a battery
+  # test (and the robot keeps trying to reconnect anyway)
+  reboot_timeout: 0s
   ap:
     ssid: "${name} fallback"
   on_disconnect:
@@ -180,6 +189,9 @@ wifi:
 captive_portal:
 
 api:
+  # ESPHome restarts the board after 15 min without a Home Assistant client
+  # (the web page does not count). That broke long battery tests: turned off.
+  reboot_timeout: 0s
   on_client_disconnected:
     - script.execute: link_lost_stop
 
@@ -338,7 +350,7 @@ globals:
     type: int
     restore_value: true
     initial_value: "-1"
-  - id: bt_last_how        # 0 = the battery died, 1 = stopped by hand
+  - id: bt_last_how        # 0 = the battery died, 1 = stopped by hand, 2 = interrupted by a restart
     type: int
     restore_value: true
     initial_value: "0"
@@ -592,7 +604,7 @@ display:
           if (id(bt_last) < 0) { it.print(0, 16, id(f12), "none yet"); return; }
           it.printf(0, 16, id(f12), "%d h %02d min", id(bt_last) / 60, id(bt_last) % 60);
           if (tall) {
-            it.print(0, 32, id(f12), id(bt_last_how) == 0 ? "until power off" : "stopped by hand");
+            it.print(0, 32, id(f12), id(bt_last_how) == 0 ? "until power off" : id(bt_last_how) == 1 ? "stopped by hand" : "INTERRUPTED (restart)");
             it.print(0, 48, id(f12), "+/- 1 min");
           }
       - id: page_health
@@ -1272,9 +1284,10 @@ script:
     then:
       - lambda: |-
           if (id(bt_last) < 0) { id(bt_result).publish_state("none yet"); return; }
-          char b[64];
+          char b[96];
           snprintf(b, sizeof(b), "%d h %02d min (%s)", id(bt_last) / 60, id(bt_last) % 60,
-                   id(bt_last_how) == 0 ? "until power off" : "stopped by hand");
+                   id(bt_last_how) == 0 ? "until power off" : id(bt_last_how) == 1 ? "stopped by hand"
+                                         : "interrupted by a restart: not a battery result");
           id(bt_result).publish_state(b);
 
   # ------------------------------------------------------------ switch click
