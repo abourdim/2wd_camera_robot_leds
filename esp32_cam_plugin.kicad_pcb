@@ -177,13 +177,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "8db711e3-cb31-4d65-938f-0e6e5bce4a1a")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -328,6 +328,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -659,13 +670,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 180)
+			(layer "F.SilkS")
 			(uuid "73965952-5c7f-40ef-9827-764da7943c52")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -818,6 +829,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -2302,13 +2324,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 180)
+			(layer "F.SilkS")
 			(uuid "b1912132-bfd4-49f9-90a5-afa1dc7ddb39")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -2463,6 +2485,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -2482,13 +2515,13 @@
 			)
 		)
 		(property "Value" "2.2uF"
-			(at 0 1.68 90)
-			(layer "F.Fab")
+			(at 0 0 -90)
+			(layer "F.SilkS")
 			(uuid "ffed7335-a8ed-4fd0-8747-e98cfca8009b")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -2604,6 +2637,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/C0805_2.2uF.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -2623,13 +2667,13 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.68 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "7bf28fba-8a3d-4cb5-ab67-a34bc42b8068")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -2784,6 +2828,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/C0805_100nF.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -2803,13 +2858,13 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.68 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "46ec7c89-d4ba-4548-8146-74f5903b12d6")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -2964,6 +3019,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/C0805_100nF.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -2983,13 +3049,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "0dd9c84f-2575-4f58-99de-eaad968a2008")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -3144,6 +3210,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -3163,13 +3240,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 180)
+			(layer "F.SilkS")
 			(uuid "10fc22ea-078d-4c38-b84b-26669ce96f2d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -3324,6 +3401,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -3343,13 +3431,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "ff3c5a98-f074-45e7-b9fa-73ff25ae232d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -3504,6 +3592,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -3523,13 +3622,13 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 0 1.68 90)
-			(layer "F.Fab")
+			(at 0 0 -90)
+			(layer "F.SilkS")
 			(uuid "05e83a04-0448-448d-ba97-c42a362b4265")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -3645,6 +3744,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/C0805_1uF.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -3664,13 +3774,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "759044c8-de6d-47ec-b539-daa97f58ebd6")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -3815,6 +3925,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6058,13 +6179,13 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 0 1.65 90)
-			(layer "F.Fab")
+			(at 0 0 -90)
+			(layer "F.SilkS")
 			(uuid "38b56dc9-5a5c-4d52-8369-41d60d262163")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -6180,6 +6301,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_1K.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -6199,13 +6331,13 @@
 			)
 		)
 		(property "Value" "2.4K"
-			(at 0 1.65 90)
-			(layer "F.Fab")
+			(at 0 0 -90)
+			(layer "F.SilkS")
 			(uuid "ee11113e-e295-4ecf-b5fb-8e9d636aa5f1")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -6358,6 +6490,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_2.4K.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -7113,14 +7256,13 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 0.3825 2.25 90)
+			(at 0 0 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f193ef6c-a2f4-4627-91a4-175b1818ee8a")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -7284,6 +7426,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_10K.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7563,13 +7716,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 180)
+			(layer "F.SilkS")
 			(uuid "ae06a927-4690-416f-98ae-b72de666aa3e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -7724,6 +7877,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -7743,13 +7907,13 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 0 1.65 90)
-			(layer "F.Fab")
+			(at 0 0 -90)
+			(layer "F.SilkS")
 			(uuid "45d2031d-2754-453b-bb72-c018c1564cf1")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -7863,6 +8027,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_10K.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -8133,13 +8308,13 @@
 			)
 		)
 		(property "Value" "5.1K"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "62736244-1d65-47f1-9d91-5836612d5f26")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -8303,6 +8478,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_5.1K.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8705,13 +8891,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "64368494-660c-402a-af97-a93c58fbbff1")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -8866,6 +9052,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -8885,13 +9082,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "bd228d5d-74c5-4233-9444-8b0452a9bb6b")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -9036,6 +9233,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11182,13 +11390,13 @@
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 0 1.68 90)
-			(layer "F.Fab")
+			(at 0 0 -90)
+			(layer "F.SilkS")
 			(uuid "20bc5716-2163-4314-9903-f5d23ebec984")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -11302,6 +11510,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/C0805_10uF_10V.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -11732,13 +11951,13 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 0 1.65 90)
-			(layer "F.Fab")
+			(at 0 0 90)
+			(layer "F.SilkS")
 			(uuid "9d4a05f3-7950-43bd-8286-bb5c8e444e86")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -11902,6 +12121,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_10K.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12180,13 +12410,13 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 0 1.65 90)
-			(layer "F.Fab")
+			(at 0 0 90)
+			(layer "F.SilkS")
 			(uuid "a2946dbc-ef2a-4424-8713-7b4be756e432")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -12302,6 +12532,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_1K.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -12321,13 +12562,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "534ad534-f9e2-4fd4-87d9-dc6db800888c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -12472,6 +12713,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12750,13 +13002,13 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.68 90)
+			(at 0 0 -90)
 			(layer "F.SilkS")
 			(uuid "c09dd371-663a-4314-8692-2a5bfc40b27c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -12930,6 +13182,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/C0805_100nF.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -12949,13 +13212,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 180)
+			(layer "F.SilkS")
 			(uuid "8dbacdf2-ced5-457b-b86a-78cf023c30ee")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -13108,6 +13371,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -14108,13 +14382,13 @@
 			)
 		)
 		(property "Value" "5.1K"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 180)
+			(layer "F.SilkS")
 			(uuid "909cda37-5a3c-4dec-af05-a706ca432341")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -14286,6 +14560,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_5.1K.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -14557,13 +14842,13 @@
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 0 1.68 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "e10027ff-f3ec-431c-8fa5-41e54477d307")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -14669,6 +14954,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/C0805_10uF_10V.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14948,13 +15244,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 180)
+			(layer "F.SilkS")
 			(uuid "c015b810-7281-4684-81a7-e01bba712dea")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -15107,6 +15403,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -15740,13 +16047,13 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 0 1.65 90)
-			(layer "F.Fab")
+			(at 0 0 90)
+			(layer "F.SilkS")
 			(uuid "21330788-71d2-499d-9d76-0f33b37a854a")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -15862,6 +16169,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_10k_b.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:CP_Elec_6.3x7.7"
 		(layer "F.Cu")
@@ -15881,13 +16199,13 @@
 			)
 		)
 		(property "Value" "470uF 10V"
-			(at 0 4.35 90)
-			(layer "F.Fab")
+			(at 0 0 -90)
+			(layer "F.SilkS")
 			(uuid "296f96e8-1922-4527-90d3-d8af8e9f1a09")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -16331,6 +16649,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/CP6377_470uF_10V.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -16350,13 +16679,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 180)
+			(layer "F.SilkS")
 			(uuid "7879ba5d-d622-4fce-af10-5ac7f5817c69")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -16509,6 +16838,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -16801,13 +17141,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 0)
+			(layer "F.SilkS")
 			(uuid "d7adeb34-cf10-438b-8d9f-4d14f436758f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -16962,6 +17302,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -16981,13 +17332,13 @@
 			)
 		)
 		(property "Value" "330"
-			(at 0 1.65 0)
-			(layer "F.Fab")
+			(at 0 0 180)
+			(layer "F.SilkS")
 			(uuid "36c80348-3063-4979-b6b2-eb78a888ed36")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
@@ -17140,6 +17491,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3d_values/R0805_330.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -52378,26 +52740,18 @@
 	)
 	(group ""
 		(uuid "5b91cd44-f3cb-4da9-82a7-aefbfae08a79")
-		(members "04d7aace-a2cf-4cf6-80c3-916d25206243" "0af3f09d-f7cd-47a3-9b98-86db5940a2b1"
-			"0ca0a4f9-650d-4f57-8a3e-874e29e13354" "10529acc-2ab1-4e23-9c90-f1d46b280b6e"
-			"1bcb3ea3-4c51-4167-b4ec-fc0912f6486a" "24e1654f-3ac1-4f46-8248-3506a25b0efa"
-			"406bbd44-5df6-40d6-a4f5-a7bab822e4fb" "61074f69-0b97-4c0b-b196-2b33bcaee7ac"
-			"af6845ba-c119-42fb-8d26-1eb0bcd17fc6" "b3957485-b01b-47a0-8776-7d38ed3b2306"
-			"b831e440-8663-400c-8042-99b02c76c404" "b8ac572b-5c99-4072-878e-227acb977a49"
+		(members "0ca0a4f9-650d-4f57-8a3e-874e29e13354" "10529acc-2ab1-4e23-9c90-f1d46b280b6e"
+			"61074f69-0b97-4c0b-b196-2b33bcaee7ac" "b8ac572b-5c99-4072-878e-227acb977a49"
 			"c356b12c-dcee-4e35-a6e7-06dd1972073a" "d2fad460-7ea3-4037-8ad7-ecc33cf3b922"
 			"d70bf074-9fe7-42ce-921b-179cf5718a12" "e2ce317b-8422-4dc9-887c-cdfbafa68a30"
 		)
 	)
 	(group ""
 		(uuid "65b836b6-bc0e-4994-852f-8d717b66d613")
-		(members "05792ae5-f4b7-4675-8891-744cc122279b" "0bd97fc0-c66f-47e2-afa2-2bfa0489b578"
-			"32b71f24-2e34-46c9-9aa0-bcdcd9f24383" "4423b8d5-df89-4e4d-9f12-cf60a7226cd4"
-			"475cbe61-afd3-40cb-9e8f-aebc83a72eec" "5a91407b-6653-4b48-8527-2f6a910d2122"
-			"68eaf302-d882-4650-a658-1103be1fea56" "6e038cce-ae9a-48ba-9e5e-82b1bc39a9a2"
-			"780b22a4-4529-40c3-bfb4-8c78cd3441f6" "7a6e2199-b4a5-4210-9cca-37c6f045a129"
+		(members "05792ae5-f4b7-4675-8891-744cc122279b" "32b71f24-2e34-46c9-9aa0-bcdcd9f24383"
+			"4423b8d5-df89-4e4d-9f12-cf60a7226cd4" "6e038cce-ae9a-48ba-9e5e-82b1bc39a9a2"
 			"89fcdcef-eae6-48c7-9817-67adad8d2d74" "8bf7be79-997e-4ae5-94bc-e62cf765eb69"
-			"90e67368-73d5-47c5-976f-92c3479fea4d" "a7e210b1-ca60-4b00-8e32-a38030fd463d"
-			"cdd4cce3-af48-4258-8526-070462e6f5f6" "d2463fa3-f4e4-45e7-9cf0-f526f1a26bbd"
+			"90e67368-73d5-47c5-976f-92c3479fea4d" "cdd4cce3-af48-4258-8526-070462e6f5f6"
 			"df6ced02-51b0-44c5-9c23-0ea20e36e211" "fa9efd39-2bfe-42f7-adcf-f272d1ee8dd7"
 		)
 	)
