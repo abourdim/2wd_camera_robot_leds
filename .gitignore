@@ -1,0 +1,7 @@
+# KiCad lock files and backups
+~*.lck
+*-backups/
+*.before_*
+
+# Python caches
+__pycache__/
