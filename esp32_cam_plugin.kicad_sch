@@ -11755,7 +11755,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C784550"
+		(property "LCSC" "C2843785"
 			(at 299.72 38.1 0)
 			(effects
 				(font
@@ -13142,7 +13142,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C784550"
+		(property "LCSC" "C2843785"
 			(at 269.24 38.1 0)
 			(effects
 				(font
@@ -13840,7 +13840,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C784550"
+		(property "LCSC" "C2843785"
 			(at 267.97 69.85 0)
 			(effects
 				(font
@@ -17869,7 +17869,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C784550"
+		(property "LCSC" "C2843785"
 			(at 236.22 38.1 0)
 			(effects
 				(font
