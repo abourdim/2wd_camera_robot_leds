@@ -7067,6 +7067,94 @@
 			)
 		)
 	)
+	(footprint "robot_mech:BallCaster_W420_M3_40mm_Standoff6.5"
+		(layer "F.Cu")
+		(uuid "64d83599-0dd5-42c5-b31d-c3d0067cf46b")
+		(at 117.55 140.95)
+		(descr "W420 ball caster on 2x M3 x 6.5mm standoffs (holes 40mm apart on X) so the ball meets the floor level with 43mm wheels on under-hung N20s. Origin = caster centre. Mechanical, board only")
+		(property "Reference" "CST1"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "f9604092-39b8-4655-8694-a2b9d7523613")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "BallCaster_W420_M3_40mm_Standoff6.5"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f454764-e493-468d-b9b5-bc0305f586c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "417fee93-ce21-4aac-990d-04103d8e0802")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c8f84eac-f17d-4939-810e-7fe86eaccce4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr through_hole board_only exclude_from_bom)
+		(fp_rect
+			(start -24.5 -10)
+			(end 24.5 10)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "1b2ae539-7bed-4ed6-a2fa-88903fd4a5d4")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/kicad_parts/3dmodels/CASTER.3dshapes/BallCaster_W420_M3_40mm.step"
+			(offset
+				(xyz 0 0 -6.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/kicad_parts/3dmodels/CASTER.3dshapes/Standoff_M3_6.5mm_pair_40mm.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "688d0de4-d366-4710-bc10-db1f213055da")
@@ -10253,6 +10341,127 @@
 			)
 		)
 	)
+	(footprint "robot_mech:N20_Bracket_Motor_Wheel43"
+		(layer "F.Cu")
+		(uuid "90644f74-5507-40e7-93fa-da00deec6db4")
+		(at 93.8 75.22)
+		(descr "N20 gearmotor hung under the board in an M2 U-bracket (holes 18mm apart on Y), shaft toward -X, 43x19mm wheel 1mm outside the board edge. Origin = bracket centre. Mechanical, board only")
+		(property "Reference" "M1"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "817f50be-021c-41d8-93fb-ef105dfbe0d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "N20_Bracket_Motor_Wheel43"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d9c8ae7e-8fea-481a-a69e-a7987202fa11")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2fe3459-e624-4a84-8a4c-29c9586d25dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "941092a2-42c7-45d5-9065-997ebe452570")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr through_hole board_only exclude_from_bom)
+		(fp_rect
+			(start -4.5 -6)
+			(end 24.5 6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "064f0df8-a2fe-4818-bece-093e26b00e2d")
+		)
+		(fp_rect
+			(start -3.25 -11.2)
+			(end 3.25 11.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "7293b210-be30-4e56-aae1-adf853fd2ff2")
+		)
+		(fp_rect
+			(start -29.4 -21.5)
+			(end -10.4 21.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "708fadaf-2555-4478-be57-edab00881f89")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/kicad_parts/3dmodels/MOTOR.3dshapes/N20_Bracket_M2.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/kicad_parts/3dmodels/MOTOR.3dshapes/Motor_N20.step"
+			(offset
+				(xyz -8.1 0 -6.6)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 90 0)
+			)
+		)
+		(model "${KIPRJMOD}/kicad_parts/3dmodels/WHEEL.3dshapes/Wheel_N20_43x19mm_D3.step"
+			(offset
+				(xyz -19.9 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "claude_micro_switch:SW_ROCPU_DS037-01C_THT_Horizontal"
 		(layer "F.Cu")
 		(uuid "90e6cd71-e635-405b-8e20-bcc43d90d0e6")
@@ -12705,6 +12914,127 @@
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/LED_THT.3dshapes/LED_D3.0mm_Yellow.step"
 			(offset
 				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "robot_mech:N20_Bracket_Motor_Wheel43"
+		(layer "F.Cu")
+		(uuid "ba4ca82d-bb2d-4229-858b-82cf04bcfa18")
+		(at 141.3 75.01 180)
+		(descr "N20 gearmotor hung under the board in an M2 U-bracket (holes 18mm apart on Y), shaft toward -X, 43x19mm wheel 1mm outside the board edge. Origin = bracket centre. Mechanical, board only")
+		(property "Reference" "M2"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(uuid "617c368a-0cd1-4f09-bab5-1ee1fae00639")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "N20_Bracket_Motor_Wheel43"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bfec7c1a-8c51-484c-ace1-6566fd6653ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ecaa5a24-1d6d-4306-9e98-9b5a31781380")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ffe55c7-15e9-45de-9af1-69767908e82a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr through_hole board_only exclude_from_bom)
+		(fp_rect
+			(start -3.25 -11.2)
+			(end 3.25 11.2)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "e4691a6a-ec15-4337-aa12-21828ca8d815")
+		)
+		(fp_rect
+			(start -4.5 -6)
+			(end 24.5 6)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "b142cc9d-7e42-4c00-bf77-2a5ad608526f")
+		)
+		(fp_rect
+			(start -29.4 -21.5)
+			(end -10.4 21.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "0624b8b0-5fb1-4a84-a225-7ece5e8ed50c")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/kicad_parts/3dmodels/MOTOR.3dshapes/N20_Bracket_M2.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/kicad_parts/3dmodels/MOTOR.3dshapes/Motor_N20.step"
+			(offset
+				(xyz -8.1 0 -6.6)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 90 0)
+			)
+		)
+		(model "${KIPRJMOD}/kicad_parts/3dmodels/WHEEL.3dshapes/Wheel_N20_43x19mm_D3.step"
+			(offset
+				(xyz -19.9 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -15630,7 +15960,7 @@
 		(property "Reference" "C9"
 			(at 0 -4.35 270)
 			(layer "F.SilkS")
-			(uuid "facc5a24-ca7d-4d78-a18f-5921e87804cf")
+			(uuid "0d204eee-edbc-41bc-9237-48919bf0544a")
 			(effects
 				(font
 					(size 1 1)
@@ -15641,7 +15971,7 @@
 		(property "Value" "470uF 10V"
 			(at 0 4.35 270)
 			(layer "F.Fab")
-			(uuid "d2ef2dd9-0728-4904-9aa5-01e8a1989850")
+			(uuid "824bf50b-1cac-4030-917b-a15eeca554a6")
 			(effects
 				(font
 					(size 1 1)
@@ -15653,7 +15983,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "36245540-c206-442e-ad95-8c09cdb0171e")
+			(uuid "1b70d591-4c66-4259-a210-4133cf36278f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15665,7 +15995,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "2a50c312-4277-45d7-9977-26138a19cb22")
+			(uuid "60acbde5-6913-48ca-bfa5-242426463f25")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17118,7 +17448,7 @@
 		(property "Reference" "C2"
 			(at 0 -4.35 270)
 			(layer "F.SilkS")
-			(uuid "7863b017-bb79-4060-8cc8-ca6a2c3c8c4e")
+			(uuid "6494635a-8960-4dd8-aa98-4fed614682e6")
 			(effects
 				(font
 					(size 1 1)
@@ -17129,7 +17459,7 @@
 		(property "Value" "470uF 10V"
 			(at 0 4.35 270)
 			(layer "F.Fab")
-			(uuid "d5da2c15-184e-4a77-a5e4-ca1794e96959")
+			(uuid "ec7d0b62-b3af-4765-94b7-651a55daa95e")
 			(effects
 				(font
 					(size 1 1)
@@ -17141,7 +17471,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f4c46106-c3aa-4ac9-9127-c347d6422317")
+			(uuid "795c2793-8214-4b13-a6f2-b165128bdce2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17153,7 +17483,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e5bae064-1125-41a1-8d39-ce03b38a0f3a")
+			(uuid "0fa43a2b-9692-4a4a-a4fa-1c794f049c91")
 			(effects
 				(font
 					(size 1.27 1.27)

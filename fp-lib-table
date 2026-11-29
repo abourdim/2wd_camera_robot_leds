@@ -22,4 +22,5 @@
   (lib (name "Connector_PinHeader_2.54mm")(type "KiCad")(uri "${KIPRJMOD}/kicad_parts/footprints/Connector_PinHeader_2.54mm.pretty")(options "")(descr "Project copy in kicad_parts"))
   (lib (name "LED_THT")(type "KiCad")(uri "${KIPRJMOD}/kicad_parts/footprints/LED_THT.pretty")(options "")(descr "Project copy in kicad_parts"))
   (lib (name "Connector_USB")(type "KiCad")(uri "${KIPRJMOD}/kicad_parts/footprints/Connector_USB.pretty")(options "")(descr "Project copy in kicad_parts"))
+  (lib (name "robot_mech")(type "KiCad")(uri "${KIPRJMOD}/kicad_parts/footprints/robot_mech.pretty")(options "")(descr "N20 bracket + motor + wheel, W420 caster on standoffs (from v8)"))
 )

@@ -1,0 +1,89 @@
+(footprint "BallCaster_W420_M3_40mm_Standoff6.5"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "W420 ball caster on 2x M3 x 6.5mm standoffs (holes 40mm apart on X) so the ball meets the floor level with 43mm wheels on under-hung N20s. Origin = caster centre. Mechanical, board only")
+	(property "Reference" "CST1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "01e83dba-0440-4486-86be-998e4fc3786b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "BallCaster_W420_M3_40mm_Standoff6.5"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "04fa5867-4c09-47a4-b848-d4e1b57e6961")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f931cfd1-c27a-4acb-8a3b-2addd59e1b02")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ea979577-7fb8-4397-8af2-657bfa6d2763")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole board_only exclude_from_bom)
+	(fp_rect
+		(start -24.5 -10)
+		(end 24.5 10)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "B.Fab")
+		(uuid "2ef63010-e538-4382-afc6-216ef00a6720")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/kicad_parts/3dmodels/CASTER.3dshapes/BallCaster_W420_M3_40mm.step"
+		(offset
+			(xyz 0 0 -6.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/kicad_parts/3dmodels/CASTER.3dshapes/Standoff_M3_6.5mm_pair_40mm.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

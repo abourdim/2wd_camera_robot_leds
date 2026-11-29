@@ -1,0 +1,122 @@
+(footprint "N20_Bracket_Motor_Wheel43"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "N20 gearmotor hung under the board in an M2 U-bracket (holes 18mm apart on Y), shaft toward -X, 43x19mm wheel 1mm outside the board edge. Origin = bracket centre. Mechanical, board only")
+	(property "Reference" "M1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "fdf9102f-0576-42d1-a0ba-e1217ca94265")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "N20_Bracket_Motor_Wheel43"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2528aaba-cb7b-41d3-9273-5f6078a95100")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8daa2171-aafc-4473-a334-2a38bb820744")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "23c3a9b0-00e1-4e96-9069-0874a55feff6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole board_only exclude_from_bom)
+	(fp_rect
+		(start -4.5 -6)
+		(end 24.5 6)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "B.Fab")
+		(uuid "8d64c7d6-e583-481d-866c-0e2aa1224d9d")
+	)
+	(fp_rect
+		(start -3.25 -11.2)
+		(end 3.25 11.2)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "B.Fab")
+		(uuid "57795b7d-ddbd-4840-8ca1-d41d488d9a0c")
+	)
+	(fp_rect
+		(start -29.4 -21.5)
+		(end -10.4 21.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ba8fd432-8f55-44b7-9656-90b13d064ff2")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/kicad_parts/3dmodels/MOTOR.3dshapes/N20_Bracket_M2.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/kicad_parts/3dmodels/MOTOR.3dshapes/Motor_N20.step"
+		(offset
+			(xyz -8.1 0 -6.6)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 90 0)
+		)
+	)
+	(model "${KIPRJMOD}/kicad_parts/3dmodels/WHEEL.3dshapes/Wheel_N20_43x19mm_D3.step"
+		(offset
+			(xyz -19.9 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
