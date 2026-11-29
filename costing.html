@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-CAM Plugin Costing</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--border:#273150;--text:#e3e8f5;--muted:#8a93ab;--accent:#4f8cff;--ok:#35c48f;--warn:#f2b84b;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:24px;margin:0 0 2px}
+h2{font-size:17px;margin:34px 0 4px}
+p{margin:4px 0}
+.muted{color:var(--muted);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:20px 0 0;padding:14px 16px;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+.bar label{display:flex;gap:8px;align-items:center;font-size:14px}
+input,select{width:76px;padding:6px 8px;background:var(--bg);border:1px solid var(--border);border-radius:7px;color:var(--text);font:inherit;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:auto}
+select{width:auto}
+input.wide{width:92px}
+button{padding:8px 13px;background:var(--accent);border:0;border-radius:7px;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.spacer{margin-left:auto}
+.wrap{overflow-x:auto;margin-top:10px;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:14px}
+th{color:var(--muted);font-size:12px;font-weight:500;text-align:left;vertical-align:bottom}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:600;border-top:1px solid var(--border)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c{text-align:center}
+.ref{font-weight:600;white-space:nowrap}
+.big{font-weight:700}
+.tag{display:inline-block;padding:0 7px;border-radius:9px;background:rgba(242,184,75,.16);color:var(--warn);font-size:12px;white-space:nowrap}
+.tag.real{background:rgba(53,196,143,.14);color:var(--ok)}
+tr.est td{background:rgba(242,184,75,.05)}
+.good{color:var(--ok)}.low{color:var(--warn)}.bad{color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.card{padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+.card b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.note{margin-top:10px;padding:13px 16px;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:8px}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:3px 0}
+@media print{:root{--bg:#fff;--panel:#fff;--border:#ccc;--text:#000;--muted:#555;--accent:#000;--ok:#000;--warn:#000;--bad:#000}button{display:none}input,select{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>ESP32-CAM Plugin v5: costing and prices</h1>
+<p class="muted">Part prices from your own orders (00_inventory: LCSC, AliExpress, JLCPCB) and the LCSC price ladder in order.html, checked 2026-11-09. Prices are for a batch of about 50. Every number you change is kept in this browser.</p>
+
+<div class="bar" id="settings">
+  <label title="Converts the LCSC prices paid in dollars. Set it to today's rate.">$ → € <input id="rate" type="number" step="0.01" min="0"></label>
+  <label title="France standard rate. 0 if you are not VAT-registered (franchise en base).">VAT % <input id="vat" type="number" step="1" min="0"></label>
+  <label title="Added to material cost: dead ESP32-CAMs, lost parts, failed boards.">Spares % <input id="fail" type="number" step="1" min="0"></label>
+  <label title="What one hour of your time is worth.">Your time €/h <input id="lab" type="number" step="1" min="0"></label>
+  <label title="About 3% for card payments, 10–20% on a marketplace.">Fees % <input id="fee" type="number" step="0.5" min="0"></label>
+  <label title="Price ÷ full cost you aim for. About 2× selling yourself, 2.5–3× through a shop.">Target × <input id="target" type="number" step="0.1" min="1"></label>
+  <span class="spacer"></span>
+  <button class="ghost" id="csv" type="button">Download CSV</button>
+  <button class="ghost" id="reset" type="button">Reset to order prices</button>
+</div>
+
+<div class="cards">
+  <div class="card"><span class="muted">Board parts</span><b id="kBoard"></b><span class="muted" id="kBoardE"></span></div>
+  <div class="card"><span class="muted">Robot parts</span><b id="kRobot"></b><span class="muted" id="kRobotE"></span></div>
+  <div class="card"><span class="muted">Packaging</span><b id="kPack"></b><span class="muted" id="kPackE"></span></div>
+  <div class="card"><span class="muted">Profit on all units below</span><b id="kProfit"></b><span class="muted" id="kUnits"></span></div>
+</div>
+
+<h2>Products</h2>
+<p class="muted">Tick what goes in each product, set your minutes per unit, the price the customer pays (VAT included) and how many you expect to sell.</p>
+<div class="wrap"><table>
+  <thead><tr>
+    <th>Product</th><th class="c">Board</th><th class="c">Robot</th><th class="c">Pack</th><th class="num">Your minutes</th>
+    <th class="num">Material</th><th class="num">Your time</th><th class="num">Full cost</th>
+    <th class="num">Price incl. VAT</th><th class="num">Excl. VAT</th><th class="num">Fees</th>
+    <th class="num">Profit / unit</th><th class="num">Margin</th><th class="num">Price ÷ cost</th>
+    <th class="num">Units</th><th class="num">Profit</th><th class="num">Price for target</th>
+  </tr></thead>
+  <tbody id="prods"></tbody>
+  <tfoot><tr><td colspan="14">Total</td><td class="num" id="tUnits"></td><td class="num" id="tProfit"></td><td></td></tr></tfoot>
+</table></div>
+<p class="muted">Price ÷ cost compares the price excluding VAT and fees with the full cost. Green: at or above the target. Amber: profitable but below. Red: losing money. Click a "Price for target" to use it.</p>
+
+<h2>Parts per unit</h2>
+<p class="muted">Edit quantity, price and currency. <span class="tag">Estimate</span> rows have no purchase record: replace them with real prices.</p>
+<div class="wrap"><table>
+  <thead><tr><th>Group</th><th>Ref</th><th>Part</th><th class="num">Qty</th><th class="num">Unit price</th><th>Cur.</th><th class="num">Unit €</th><th class="num">Line €</th><th>Price is</th><th>Source</th></tr></thead>
+  <tbody id="parts"></tbody>
+</table></div>
+
+<div class="note">
+  <b>Not included</b>
+  <ul>
+    <li>Postage to the customer, CE / WEEE compliance, insurance, your website.</li>
+    <li>A workshop seat is priced on your time: robot kit cost + session hours × your rate, shared by the group.</li>
+    <li>The "9800 mAh" 18650 cells in your orders are not genuine capacity: the battery row assumes a genuine protected cell.</li>
+    <li>The PCB price is your 10-board order with shipping. At 50 boards or more it falls to about €0.60–1.</li>
+  </ul>
+</div>
+</main>
+
+<script>
+const LO = "LCSC price ladder at 50 boards, checked 2026-11-09 (order.html)";
+const DEFAULT = {
+  set: { rate: 0.92, vat: 20, fail: 5, lab: 20, fee: 3, target: 2 },
+  prods: [
+    { name: "Solder-it-yourself kit", b: 1, r: 0, p: 1, min: 10, price: 29, units: 50, note: "10 min to count and bag the parts" },
+    { name: "Ready-made board, flashed and tested", b: 1, r: 0, p: 1, min: 30, price: 42, units: 20, note: "25 min soldering, 5 min production test" },
+    { name: "Robot kit (board kit + robot parts)", b: 1, r: 1, p: 1, min: 15, price: 55, units: 30, note: "15 min to count and bag" },
+    { name: "Ready-made robot", b: 1, r: 1, p: 1, min: 45, price: 79, units: 10, note: "Board, motors, wheels, battery, test drive" },
+  ],
+  parts: [
+    ["Board","U1","ESP32-CAM with OV2640 camera",1,2.39,"€",1,"AliExpress 2026-08-25: 3 for €7.16"],
+    ["Board","BB1","0.96\" OLED 128x64 SSD1306",1,1.69,"€",1,"AliExpress 2025-06-02: 10 for €16.90"],
+    ["Board","PCB","v5 PCB, 2 layers",1,1.85,"€",1,"JLCPCB 2026-09-16 (v4): 10 boards €18.54 with shipping"],
+    ["Board","U3 U5","PCF8574AM I/O expander",2,0.3044,"$",1,LO],
+    ["Board","U7","TP4056 charger",1,0.148,"$",1,LO],
+    ["Board","U8","AP2112K-3.3 regulator",1,0.1464,"$",1,LO],
+    ["Board","J3","USB-C power connector",1,0.1636,"$",1,LO],
+    ["Board","U2 U4","L9110S motor driver",2,0.103,"€",1,"LCSC 2026-09-09: 100 for €10.30"],
+    ["Board","D1–D4","TX1812CXA NeoPixel 5050",4,0.0432,"$",1,"LCSC 2020-11-21: 100 for $4.32"],
+    ["Board","D5–D12","3 mm yellow LED",8,0.0258,"$",1,LO],
+    ["Board","D14, D16–D22","3 mm green LED",8,0.0243,"$",1,LO],
+    ["Board","D13 D15","0805 red and green LEDs",2,0.0036,"€",1,"LCSC 2025-07-07: 1000 for €3.60"],
+    ["Board","BZ1","TDK PS1240P02BT buzzer",1,0.0809,"€",1,"LCSC 2025-07-07: 100 for €8.09"],
+    ["Board","U6","SK12D07 slide switch",1,0.0133,"€",1,"LCSC 2024-09-09: 500 for €6.65"],
+    ["Board","SW2 SW3","DS037 tact switch",2,0.132,"€",1,"LCSC 2025-06-23: 200 for €26.40"],
+    ["Board","SW1","TS665TP 6x6 tact switch",1,0.0165,"$",1,"LCSC 2020-07-21: 50 for $0.83"],
+    ["Board","J1 J2 J5","2-pin terminal block 2.54 mm",3,0.0987,"€",1,"LCSC 2025-06-23: 500 for €49.35"],
+    ["Board","J4","JST PH 2-pin header",1,0.0265,"$",1,"LCSC 2024-05-17: 100 for $2.65"],
+    ["Board","C2","470 µF 10 V electrolytic",1,0.0286,"$",1,"LCSC 2020-07-21: 100 for $2.86"],
+    ["Board","C1 C3 C8","100 nF 0805",3,0.0067,"$",1,"LCSC 2020-07-21: 500 for $3.37"],
+    ["Board","C4 C6","10 µF 0805",2,0.027,"$",1,"LCSC 2020-07-21: 100 for $2.70"],
+    ["Board","C5","1 µF 0805",1,0.0104,"$",1,"LCSC 2020-07-21: 100 for $1.04"],
+    ["Board","C7","2.2 µF 0805",1,0.0244,"$",1,LO],
+    ["Board","R1–R3, R5–R9, R16, R19–R25","330 Ω 0805",16,0.0015,"$",1,"LCSC 2025-11-24: 1000 for $1.50"],
+    ["Board","R10 R11","5.1 kΩ 0805",2,0.0014,"€",1,"LCSC 2025-07-07: 1000 for €1.40"],
+    ["Board","R4 R12 R13 R15","10 kΩ 0805",4,0.0015,"$",0,"No record found: priced like the 330 Ω"],
+    ["Board","R14 R18","1 kΩ 0805",2,0.001,"€",1,"LCSC 2025-07-07: 5000 for €5.00"],
+    ["Board","R17","2.4 kΩ 0805",1,0.0028,"$",1,LO],
+    ["Board","–","Female headers for ESP32-CAM and OLED",1,0.25,"€",0,"Estimate"],
+    ["Board","–","Solder, flux, wire",1,0.30,"€",0,"Estimate"],
+    ["Robot","–","GA12-N20 gear motor 6 V 300 rpm",2,2.20,"€",1,"AliExpress 2026-10-15: 20 for €44.01. Check this is your motor"],
+    ["Robot","–","43 mm wheel for N20",2,0.91,"€",1,"AliExpress 2026-10-02: 30 for €27.23"],
+    ["Robot","–","N20 motor bracket",2,0.15,"€",0,"Estimate"],
+    ["Robot","MK1 MK2","Ball caster",2,0.50,"€",0,"No purchase record found"],
+    ["Robot","–","Protected 18650 cell, genuine capacity",1,3.50,"€",0,"Estimate: genuine cell, not the '9800 mAh' ones"],
+    ["Robot","–","1x18650 holder with leads",1,0.32,"€",1,"AliExpress 2025-07-05: 40 for €12.97"],
+    ["Robot","–","Screws, nuts, spacers",1,0.30,"€",0,"Estimate"],
+    ["Pack","–","Bag or box, labels",1,0.60,"€",0,"Estimate"],
+    ["Pack","–","Printed card with QR codes to the wiki and the bench",1,0.20,"€",0,"Estimate"],
+  ].map(([g, ref, part, qty, price, cur, real, src]) => ({ g, ref, part, qty, price, cur, real, src })),
+};
+
+const KEY = "esp32-cam-plugin-v5-costing";
+const clone = (o) => JSON.parse(JSON.stringify(o));
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || clone(DEFAULT); } catch (e) { S = clone(DEFAULT); }
+if (!S.parts || S.parts.length !== DEFAULT.parts.length) S = clone(DEFAULT);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const eur = (x, d = 2) => (x < 0 ? "−" : "") + "€" + Math.abs(x).toFixed(d);
+const num = (v) => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+
+function unitEur(p) { return p.cur === "$" ? p.price * S.set.rate : p.price; }
+function groups() {
+  const t = { Board: 0, Robot: 0, Pack: 0 }, e = { Board: 0, Robot: 0, Pack: 0 };
+  for (const p of S.parts) { const l = p.qty * unitEur(p); t[p.g] += l; if (!p.real) e[p.g] += l; }
+  return { t, e };
+}
+function calc(pr, G) {
+  const s = S.set, vat = s.vat / 100, fee = s.fee / 100;
+  const material = (pr.b * G.Board + pr.r * G.Robot + pr.p * G.Pack) * (1 + s.fail / 100);
+  const labour = pr.min / 60 * s.lab, cost = material + labour;
+  const ht = pr.price / (1 + vat), fees = pr.price * fee, profit = ht - fees - cost;
+  const margin = ht ? profit / ht : 0, ratio = cost ? (ht - fees) / cost : 0;
+  const denom = 1 - fee * (1 + vat);
+  const target = denom > 0 ? Math.ceil(s.target * cost * (1 + vat) / denom) : NaN;
+  return { material, labour, cost, ht, fees, profit, margin, ratio, target, total: profit * pr.units };
+}
+
+function buildSettings() {
+  for (const k of Object.keys(DEFAULT.set)) {
+    const el = $(k); el.value = S.set[k];
+    el.oninput = () => { S.set[k] = num(el.value); save(); render(); };
+  }
+}
+function buildProds() {
+  $("prods").innerHTML = S.prods.map((p, i) => `<tr>
+    <td class="ref" title="${esc(p.note)}">${esc(p.name)}</td>
+    ${["b", "r", "p"].map((k) => `<td class="c"><input type="checkbox" data-i="${i}" data-k="${k}" ${p[k] ? "checked" : ""} aria-label="${k}"></td>`).join("")}
+    <td class="num"><input type="number" min="0" step="5" data-i="${i}" data-k="min" value="${p.min}" aria-label="minutes"></td>
+    <td class="num" id="m${i}"></td><td class="num" id="l${i}"></td><td class="num big" id="c${i}"></td>
+    <td class="num"><input class="wide" type="number" min="0" step="1" data-i="${i}" data-k="price" value="${p.price}" aria-label="price"></td>
+    <td class="num" id="h${i}"></td><td class="num" id="f${i}"></td><td class="num big" id="p${i}"></td>
+    <td class="num" id="g${i}"></td><td class="num big" id="x${i}"></td>
+    <td class="num"><input type="number" min="0" step="1" data-i="${i}" data-k="units" value="${p.units}" aria-label="units"></td>
+    <td class="num" id="t${i}"></td>
+    <td class="num"><a href="#" id="tp${i}" data-i="${i}" title="Use this price"></a></td>
+  </tr>`).join("");
+  $("prods").querySelectorAll("input").forEach((el) => {
+    el.addEventListener(el.type === "checkbox" ? "change" : "input", () => {
+      const p = S.prods[el.dataset.i];
+      p[el.dataset.k] = el.type === "checkbox" ? (el.checked ? 1 : 0) : num(el.value);
+      save(); render();
+    });
+  });
+  $("prods").querySelectorAll("a[data-i]").forEach((a) => a.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    const i = +a.dataset.i, v = calc(S.prods[i], groups().t).target;
+    if (isFinite(v)) { S.prods[i].price = v; save(); buildProds(); render(); }
+  }));
+}
+function buildParts() {
+  $("parts").innerHTML = S.parts.map((p, i) => `<tr class="${p.real ? "" : "est"}">
+    <td>${esc(p.g)}</td><td class="ref">${esc(p.ref)}</td><td>${esc(p.part)}</td>
+    <td class="num"><input type="number" min="0" step="1" data-i="${i}" data-k="qty" value="${p.qty}" aria-label="quantity"></td>
+    <td class="num"><input class="wide" type="number" min="0" step="0.0001" data-i="${i}" data-k="price" value="${p.price}" aria-label="unit price"></td>
+    <td><select data-i="${i}" data-k="cur" aria-label="currency"><option${p.cur === "€" ? " selected" : ""}>€</option><option${p.cur === "$" ? " selected" : ""}>$</option></select></td>
+    <td class="num" id="u${i}"></td><td class="num" id="w${i}"></td>
+    <td>${p.real ? '<span class="tag real">Real</span>' : '<span class="tag">Estimate</span>'}</td>
+    <td class="muted">${esc(p.src)}</td>
+  </tr>`).join("");
+  $("parts").querySelectorAll("input,select").forEach((el) => {
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+      const p = S.parts[el.dataset.i], k = el.dataset.k;
+      p[k] = k === "cur" ? el.value : num(el.value);
+      save(); render();
+    });
+  });
+}
+
+function render() {
+  const { t: G, e: E } = groups();
+  $("kBoard").textContent = eur(G.Board); $("kBoardE").textContent = "of which estimates " + eur(E.Board);
+  $("kRobot").textContent = eur(G.Robot); $("kRobotE").textContent = "of which estimates " + eur(E.Robot);
+  $("kPack").textContent = eur(G.Pack); $("kPackE").textContent = "of which estimates " + eur(E.Pack);
+  S.parts.forEach((p, i) => { $("u" + i).textContent = eur(unitEur(p), 4); $("w" + i).textContent = eur(p.qty * unitEur(p), 4); });
+  let units = 0, total = 0;
+  S.prods.forEach((pr, i) => {
+    const r = calc(pr, G);
+    $("m" + i).textContent = eur(r.material); $("l" + i).textContent = eur(r.labour); $("c" + i).textContent = eur(r.cost);
+    $("h" + i).textContent = eur(r.ht); $("f" + i).textContent = eur(r.fees);
+    const cls = r.profit < 0 ? "bad" : r.ratio >= S.set.target ? "good" : "low";
+    $("p" + i).textContent = eur(r.profit); $("p" + i).className = "num big " + cls;
+    $("g" + i).textContent = (r.margin * 100).toFixed(1) + "%";
+    $("x" + i).textContent = r.ratio.toFixed(2) + "×"; $("x" + i).className = "num big " + cls;
+    $("t" + i).textContent = eur(r.total);
+    $("tp" + i).textContent = isFinite(r.target) ? "€" + r.target : "–";
+    units += pr.units; total += r.total;
+  });
+  $("tUnits").textContent = units; $("tProfit").textContent = eur(total);
+  $("kProfit").textContent = eur(total); $("kUnits").textContent = units + " units, after VAT, fees and your time";
+}
+
+$("reset").onclick = () => {
+  if (!confirm("Reset every price, setting and product to the values from your orders?")) return;
+  S = clone(DEFAULT); save(); buildSettings(); buildProds(); buildParts(); render();
+};
+$("csv").onclick = () => {
+  const G = groups().t, q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+  const L = [["Product", "Full cost €", "Price incl. VAT €", "Profit per unit €", "Price ÷ cost", "Units", "Profit €"].map(q).join(",")];
+  for (const pr of S.prods) { const r = calc(pr, G); L.push([pr.name, r.cost.toFixed(2), pr.price, r.profit.toFixed(2), r.ratio.toFixed(2), pr.units, r.total.toFixed(2)].map(q).join(",")); }
+  L.push("");
+  L.push(["Group", "Ref", "Part", "Qty", "Unit price", "Currency", "Line €", "Price is", "Source"].map(q).join(","));
+  for (const p of S.parts) L.push([p.g, p.ref, p.part, p.qty, p.price, p.cur, (p.qty * unitEur(p)).toFixed(4), p.real ? "Real" : "Estimate", p.src].map(q).join(","));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + L.join("\r\n")], { type: "text/csv" }));
+  a.download = "costing_v5.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+buildSettings(); buildProds(); buildParts(); render();
+</script>
+</body>
+</html>
