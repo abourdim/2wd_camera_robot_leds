@@ -5,7 +5,7 @@
 	(uuid "dbbbba06-7409-4f29-8de0-f03aa8699b3b")
 	(paper "A3")
 	(title_block
-		(date "2026-10-27")
+		(date "2026-11-29")
 		(rev "v5.1")
 	)
 	(lib_symbols
@@ -6044,18 +6044,6 @@
 		(uuid bc293b57-0f09-4fcf-b3ec-c53f875abeda)
 	)
 	(rectangle
-		(start 236.22 235.712)
-		(end 295.91 281.94)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type none)
-		)
-		(uuid bf6967e8-cb27-44a4-a649-1bf5d98bffff)
-	)
-	(rectangle
 		(start 15.24 96.52)
 		(end 96.52 194.31)
 		(stroke
@@ -6078,17 +6066,6 @@
 			(type none)
 		)
 		(uuid d1213d5e-9761-482a-9901-455d6b5c0d34)
-	)
-	(text "01: add a buzzer\n02: remove pir\n03: add the little castle footprint\n04: update elements with new claude lib....\n05: move motor connector to top near the motor itself\n06: add a 6 pins serial programming connector\n07: add switch on off\n08: add power led\n09: add battery level\n10: add input button\n11: add resistor to motor drivers\n12: add 2 contact switches for collisions detection\n13: add second 4 pins for i2C\n14: add 470uf capacitors\n15: grounded pin solder jumper on buttom layer\n16: add servo\n17: screws for oled\n\n\n\n\n\n\n\n"
-		(exclude_from_sim no)
-		(at 237.49 262.89 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4844158e-66fb-4db0-9aaa-2f965b78d293")
 	)
 	(text "v5.1: R26 isolates the camera clock (IO0) from the buttons. NeoPixels D1-D4 now on VCC. C10 = 3V3 bulk next to the ESP32-CAM. D23 = red power LED on VCC."
 		(exclude_from_sim no)
@@ -10250,6 +10227,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C19272815"
+			(at 168.91 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "597484e2-e743-4c33-94eb-2ca00c7443c6")
 		)
@@ -10519,6 +10505,15 @@
 			)
 		)
 		(property "Description" "Charge status LED, 0805"
+			(at 116.84 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7496832"
 			(at 116.84 181.61 0)
 			(effects
 				(font
@@ -10799,6 +10794,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C393937"
+			(at 83.82 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3b056ee1-115d-4cc6-8ea4-fcc580d56c62")
 		)
@@ -10962,6 +10966,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C5188442"
+			(at 194.31 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -11142,7 +11155,7 @@
 		(at 83.82 180.34 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "2097ad88-1906-4799-8e1b-50e57ec76e74")
@@ -11740,6 +11753,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C784550"
+			(at 299.72 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -12392,6 +12414,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C2930231"
+			(at 171.45 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "bed22e0f-d38b-4e71-a3a9-21e7af65c8e7")
 		)
@@ -12712,7 +12743,7 @@
 		(at 85.09 41.91 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "43998f91-e923-48ac-b3fa-e3ec3f9e777a")
@@ -13066,7 +13097,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "4e90f722-64dc-4588-9944-06561494cd3c")
 		(property "Reference" "D2"
@@ -13109,6 +13140,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C784550"
+			(at 269.24 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -13214,7 +13254,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "10K"
 			(at 154.94 83.82 0)
 			(effects
 				(font
@@ -13247,6 +13287,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C2930231"
+			(at 152.4 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -13315,6 +13364,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C27834"
+			(at 58.42 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -13782,6 +13840,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C784550"
+			(at 267.97 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "0dacc519-67b0-4e40-a980-aaaf60411693")
 		)
@@ -13854,6 +13921,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C344178"
+			(at 27.94 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -13989,6 +14065,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C314285"
+			(at 60.96 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "29db2fd4-baeb-44ba-b99c-6705f225d7df")
 		)
@@ -14048,6 +14133,15 @@
 			)
 		)
 		(property "Description" "Charge-done LED resistor"
+			(at 109.22 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C95781"
 			(at 109.22 181.61 0)
 			(effects
 				(font
@@ -14281,6 +14375,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C7496834"
+			(at 116.84 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "be3baf5c-3615-44cd-ba08-4961d8f57e9b")
 		)
@@ -14348,6 +14451,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C173752"
+			(at 25.4 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -15243,6 +15355,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C386085"
+			(at 116.84 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e58132af-2ac4-4d46-b68c-852d8f7eab62")
 		)
@@ -15849,6 +15970,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C19272815"
+			(at 168.91 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "987a9801-e545-4d0d-9c45-a6bb5fbae4da")
 		)
@@ -15889,7 +16019,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "94aca91f-b014-43aa-862c-a115e0530a60")
 		(property "Reference" "BB1"
 			(at 139.7 130.81 0)
@@ -16906,7 +17036,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "a9c69dc6-e170-43ff-a931-92f057830daf")
 		(property "Reference" "U1"
@@ -17504,6 +17634,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C5188442"
+			(at 194.31 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "257299c2-e3d6-408e-9189-f3f19bf449d8")
 		)
@@ -17685,7 +17824,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b9336b7f-9898-433b-965f-69ac0ffc0ffe")
 		(property "Reference" "D1"
@@ -17728,6 +17867,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C784550"
+			(at 236.22 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -17954,6 +18102,15 @@
 			)
 		)
 		(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
+			(at 39.37 179.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C51118"
 			(at 39.37 179.07 0)
 			(effects
 				(font
@@ -18352,6 +18509,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C283540"
+			(at 33.02 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "A12"
@@ -19185,6 +19351,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C2930231"
+			(at 165.1 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "645101af-9a92-40de-9ae6-a55f66cf6cc1")
 		)
@@ -19327,7 +19502,7 @@
 				)
 			)
 		)
-		(property "lcsc" "C2837532"
+		(property "LCSC" "C2837532"
 			(at 160.02 88.9 0)
 			(effects
 				(font
@@ -19754,6 +19929,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C386085"
+			(at 157.48 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e23f6276-5f84-4f16-938e-790386686cb1")
 		)
@@ -20043,6 +20227,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C2930231"
+			(at 17.78 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -20417,6 +20610,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C27834"
+			(at 52.07 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -21187,6 +21389,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C95781"
+			(at 109.22 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "fdbac1e2-1e73-4a32-b32c-e84178b29975")
 		)
@@ -21322,6 +21533,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C5188442"
+			(at 43.18 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3b8adccf-16ff-486e-85c5-8f32d2748349")
 		)
@@ -21389,7 +21609,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C95781"
 			(at 40.64 251.46 0)
 			(effects
 				(font
@@ -21463,6 +21683,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C76871"
+			(at 193.04 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -21720,6 +21949,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C19110"
+			(at 50.8 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"

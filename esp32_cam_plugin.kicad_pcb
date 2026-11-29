@@ -8,8 +8,8 @@
 	)
 	(paper "A4")
 	(title_block
-		(date "2026-10-27")
-		(rev "v5")
+		(date "2026-11-29")
+		(rev "v5.1")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -206,6 +206,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7bfd6233-495b-42b9-96e5-06018fc956b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C344178"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfc514f3-594e-4059-a697-2183c885da79")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -454,6 +466,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C393937"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "46f2a87a-22e8-4297-ba98-29c7807d4c50")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/1269ef17-6fe7-4cb5-9118-3c7d3c1978cb")
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
@@ -660,6 +684,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "aae2b0cb-d614-4438-8128-c40aa309f1cb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C173752"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75b5f78b-575a-44b0-aac6-b5fb82cf0d96")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1276,7 +1312,7 @@
 		(path "/94aca91f-b014-43aa-862c-a115e0530a60")
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files dnp)
 		(fp_line
 			(start -13 -14)
 			(end -13 14)
@@ -1512,13 +1548,24 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/kicad_parts/3dmodels/OLED.3dshapes/OLED_SSD1306_0.96in_I2C.step"
 			(offset
-				(xyz 0 0.065 4.5)
+				(xyz 0 0.065 8.5)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
 				(xyz 0 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/kicad_parts/3dmodels/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x04_P2.54mm_Vertical.step"
+			(offset
+				(xyz -3.81 12.065 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -90)
 			)
 		)
 	)
@@ -1823,7 +1870,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C95781"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2230,6 +2277,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f294a482-daff-4a18-bd0c-f128a031c97f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C314285"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5fbcd0ca-7159-4650-af6e-00da872c270d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3231,6 +3290,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1b280a56-a383-4fe4-9b7a-4441fd6b5b7d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C386085"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "976c5253-8603-44ec-99fd-3e5b78904663")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4298,6 +4369,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C784550"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0450ed05-c7ed-4867-8de1-8f58a4058369")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/62393c68-f22f-4ede-ac21-356716494c05")
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
@@ -4893,7 +4976,7 @@
 		(path "/a9c69dc6-e170-43ff-a931-92f057830daf")
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files dnp)
 		(fp_line
 			(start -2.07 -22.36)
 			(end -2.07 17.64)
@@ -5249,6 +5332,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2837532"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b27fb0b-6c34-4fbd-9dde-e8d3956daa9c")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -6526,6 +6621,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C19110"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "011519a5-bc81-4149-a01d-fa9b32273348")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/f9f41b98-c6a8-4377-a86b-843b19e6248c")
 		(sheetname "/")
@@ -7119,7 +7226,7 @@
 				)
 			)
 		)
-		(attr through_hole board_only exclude_from_bom)
+		(attr through_hole board_only exclude_from_pos_files exclude_from_bom)
 		(fp_rect
 			(start -24.5 -10)
 			(end 24.5 10)
@@ -7647,6 +7754,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C5188442"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1cc615b0-88d4-4e1a-b4a2-75b9f6df0ab6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/f5ca891d-bd3b-4144-9d70-7f1740258546")
 		(sheetname "/")
@@ -8020,6 +8139,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C2930231"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f3ab78e-5d5b-4d9a-800d-08fb3c8d8b46")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d4f2586f-0a25-4a9a-bc6a-43c868e2a21c")
 		(sheetname "/")
@@ -8165,6 +8296,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "384113cf-8730-4351-8191-6f166c96e44b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C27834"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8b22075c-0d51-4c3c-ac55-04e816b2bb5b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8515,6 +8658,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C95781"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3910047e-aea1-4d1c-961c-e4af28a33a3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/684b54cc-b766-4028-b1fc-8d6d2f09e0c1")
 		(sheetname "/")
@@ -8667,6 +8822,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C2930231"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b389422-a4e3-4a24-9158-3a75befc22d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/391dc389-a1c7-428b-a7d8-7a353ac25604")
 		(sheetname "/")
@@ -8812,6 +8979,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b3156a09-b299-417e-9123-99cdde5d19a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C784550"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "43ff7fad-02e2-4171-8c9b-40344a00ee9a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10049,6 +10228,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C2930231"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6931e06-73fd-427a-a5bb-e038913349f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/e0bcb013-07a7-4ce2-a54e-cdb434ce4e27")
 		(sheetname "/")
@@ -10194,6 +10385,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e40f2acb-24e6-4258-825a-dfb386af4419")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C7496834"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ad61fd7-ec9b-4f3a-976f-75b40c4614e4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10393,7 +10596,7 @@
 				)
 			)
 		)
-		(attr through_hole board_only exclude_from_bom)
+		(attr through_hole board_only exclude_from_pos_files exclude_from_bom)
 		(fp_rect
 			(start -4.5 -6)
 			(end 24.5 6)
@@ -11129,6 +11332,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C19272815"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "54999198-4493-44ac-a840-f4f5b71b673c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/0151e4c5-ae9b-444c-89f7-0b73d8b315b6")
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
@@ -11394,6 +11609,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b2f0513d-7d6a-4163-8e80-c90e46e4d1b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C386085"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb6cfd81-1639-46bf-b359-2295f998c088")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11928,6 +12155,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "10090704-5805-4cdd-ba05-6dd2bbc9cb50")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C5188442"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b1e9ad8-4cea-4c4a-ba5a-6463b4b8427e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12975,7 +13214,7 @@
 				)
 			)
 		)
-		(attr through_hole board_only exclude_from_bom)
+		(attr through_hole board_only exclude_from_pos_files exclude_from_bom)
 		(fp_rect
 			(start -3.25 -11.2)
 			(end 3.25 11.2)
@@ -13089,6 +13328,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "41344a62-0f09-4acd-81f4-f5995d22f21f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C51118"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71229d11-1278-4a95-87ec-6cfe38303970")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13352,6 +13603,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c5b8627d-4d55-4f5b-9606-c480dd3622e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C27834"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52266843-a30f-4469-9d98-2b2e7a8f1842")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13951,6 +14214,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C5188442"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88fd74c5-d177-4b4e-a4ab-4b9fe6c11c2d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/b4354607-2a83-41be-9388-73ff42345ebc")
 		(sheetname "/")
@@ -14355,6 +14630,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cc56d414-401e-4610-a19c-46538afbbc0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C283540"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "284e54a1-8c9b-4100-83b5-299fcaa03352")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16706,6 +16993,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C19272815"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14266d21-b728-4525-81e3-eb989b02381b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9219f573-869e-4292-8ed1-ea1226b65a7b")
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
@@ -16980,6 +17279,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C76871"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f57c4107-875a-40cc-96dc-4be0d923b2f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "BUZZER-*")
 		(path "/f79997fc-0efa-49d8-a958-8b644b1e9e8a")
 		(sheetname "/")
@@ -17141,6 +17452,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "112cdedb-5b43-4f00-b100-f594954c8926")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C95781"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3dc26ae-8848-47c1-a20e-496e2eea700e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18568,7 +18891,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "10K"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "a3aeb364-1123-4132-bcf0-175e32acb546")
@@ -18596,6 +18919,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d2fdc78b-c215-4c3a-ab58-1d8c1bb85b99")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2930231"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "156a1216-d4c9-436e-93f5-493dd61bbdb4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18748,6 +19083,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8492dee0-aa63-4ac3-8c3a-6b30b6dfae9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C7496832"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c52f8a7b-b3a1-44ce-a3f9-fba4a4eda3f7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18954,7 +19301,7 @@
 		(path "/43998f91-e923-48ac-b3fa-e3ec3f9e777a")
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_line
 			(start -1.397 1.016)
 			(end 1.397 1.016)
@@ -19164,7 +19511,7 @@
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
 		(zone_connect 1)
-		(attr exclude_from_pos_files allow_soldermask_bridges)
+		(attr exclude_from_pos_files exclude_from_bom allow_soldermask_bridges)
 		(fp_rect
 			(start -1.225 0.75)
 			(end 1.225 -0.75)
@@ -19362,10 +19709,22 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C784550"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "792bbba2-28d4-4bbb-8815-c223a1de4586")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b9336b7f-9898-433b-965f-69ac0ffc0ffe")
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
-		(attr smd)
+		(attr smd exclude_from_pos_files dnp)
 		(fp_line
 			(start 3.65 -2.75)
 			(end 3.65 -1.6)
@@ -19614,10 +19973,22 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C784550"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53ad15b5-cd76-4de4-8957-4f793402dfe4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4e90f722-64dc-4588-9944-06561494cd3c")
 		(sheetname "/")
 		(sheetfile "esp32_cam_plugin.kicad_sch")
-		(attr smd)
+		(attr smd exclude_from_pos_files dnp)
 		(fp_line
 			(start 3.65 -2.75)
 			(end 3.65 -1.6)

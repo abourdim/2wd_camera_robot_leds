@@ -247,13 +247,24 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/kicad_parts/3dmodels/OLED.3dshapes/OLED_SSD1306_0.96in_I2C.step"
 		(offset
-			(xyz 0 0.065 4.5)
+			(xyz 0 0.065 8.5)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
 			(xyz 0 0 180)
+		)
+	)
+	(model "${KIPRJMOD}/kicad_parts/3dmodels/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x04_P2.54mm_Vertical.step"
+		(offset
+			(xyz -3.81 12.065 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 -90)
 		)
 	)
 )
