@@ -576,6 +576,14 @@
         "pattern": "Net-(J5-*"
       },
       {
+        "netclass": "Power",
+        "pattern": "Net-(J1-*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(J2-*"
+      },
+      {
         "netclass": "Supply3V3",
         "pattern": "3V3"
       },

@@ -7609,6 +7609,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 247.65) (xy 101.6 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82053394-c9f9-447f-8da1-924f4de0c617")
+	)
+	(wire
+		(pts
 			(xy 38.1 39.37) (xy 41.91 39.37)
 		)
 		(stroke
@@ -10215,7 +10225,7 @@
 				)
 			)
 		)
-		(property "Footprint" "l9110s:so-8"
+		(property "Footprint" "l9110s:so-8_HandSolder"
 			(at 168.91 33.02 0)
 			(effects
 				(font
@@ -10490,7 +10500,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
 			(at 116.84 181.61 0)
 			(effects
 				(font
@@ -11058,7 +11068,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 361.95 198.12 90)
 			(effects
 				(font
@@ -11296,7 +11306,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias"
+		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias_HandSolder"
 			(at 134.62 173.99 0)
 			(effects
 				(font
@@ -13213,7 +13223,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 150.622 82.55 90)
 			(effects
 				(font
@@ -13281,7 +13291,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 58.42 130.81 0)
 			(effects
 				(font
@@ -14019,7 +14029,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 109.22 181.61 0)
 			(effects
 				(font
@@ -14214,71 +14224,6 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR070")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 101.6 248.92 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "695ef948-8374-4c0a-8f22-667581021cdf")
-		(property "Reference" "#PWR072"
-			(at 101.6 251.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VCC"
-			(at 101.6 245.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.6 248.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 248.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 101.6 248.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "fe5c4c06-a61e-4f77-9b0f-7c4a355d15af")
-		)
-		(instances
-			(project "esp32_cam_plugin"
-				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -14588,7 +14533,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7_HandSolder"
 			(at 119.38 83.82 0)
 			(effects
 				(font
@@ -14748,7 +14693,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 361.95 182.88 90)
 			(effects
 				(font
@@ -15036,6 +14981,68 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR067")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "tinkerforge:3V3")
+		(at 101.6 247.65 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7fcc2c80-a7dc-4b53-806f-06ba805b9a51")
+		(property "Reference" "#PWR072"
+			(at 101.6 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "3V3"
+			(at 101.6 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 247.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 247.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 247.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "63bbe84f-17f2-48c1-961f-84efc4e241a3")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -15434,7 +15441,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 379.73 91.44 90)
 			(effects
 				(font
@@ -15817,7 +15824,7 @@
 				)
 			)
 		)
-		(property "Footprint" "l9110s:so-8"
+		(property "Footprint" "l9110s:so-8_HandSolder"
 			(at 168.91 54.61 0)
 			(effects
 				(font
@@ -17172,7 +17179,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 361.95 208.28 90)
 			(effects
 				(font
@@ -17333,7 +17340,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
+		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm_HandSolder"
 			(at 356.87 44.45 0)
 			(effects
 				(font
@@ -17537,7 +17544,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 379.73 101.6 90)
 			(effects
 				(font
@@ -18321,7 +18328,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-17"
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-17_HandSolder"
 			(at 36.83 116.84 0)
 			(effects
 				(font
@@ -18402,7 +18409,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 379.73 86.36 90)
 			(effects
 				(font
@@ -18654,7 +18661,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7_HandSolder"
 			(at 76.2 254 0)
 			(effects
 				(font
@@ -18920,7 +18927,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
+		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm_HandSolder"
 			(at 356.87 151.13 0)
 			(effects
 				(font
@@ -19294,7 +19301,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPST_Omron_B3FS-100xP"
+		(property "Footprint" "Button_Switch_SMD:SW_SPST_Omron_B3FS-100xP_HandSolder"
 			(at 160.02 83.82 0)
 			(effects
 				(font
@@ -19851,7 +19858,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 361.95 187.96 90)
 			(effects
 				(font
@@ -20529,7 +20536,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 361.95 203.2 90)
 			(effects
 				(font
@@ -21355,7 +21362,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 40.64 251.46 0)
 			(effects
 				(font
@@ -21498,7 +21505,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 361.95 193.04 90)
 			(effects
 				(font
