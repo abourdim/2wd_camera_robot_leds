@@ -5,7 +5,7 @@
 	(uuid "dbbbba06-7409-4f29-8de0-f03aa8699b3b")
 	(paper "A3")
 	(title_block
-		(date "2026-11-29")
+		(date "2026-11-30")
 		(rev "v5.1")
 	)
 	(lib_symbols
@@ -5912,8 +5912,8 @@
 		)
 	)
 	(rectangle
-		(start 334.01 20.32)
-		(end 400.05 64.77)
+		(start 334.01 127)
+		(end 400.05 171.45)
 		(stroke
 			(width 0)
 			(type default)
@@ -5924,8 +5924,8 @@
 		(uuid 12b68e3b-78e5-49a0-bb8b-77e8728caeda)
 	)
 	(rectangle
-		(start 334.01 127)
-		(end 400.05 171.45)
+		(start 334.01 20.32)
+		(end 400.05 64.77)
 		(stroke
 			(width 0)
 			(type default)
@@ -5972,8 +5972,8 @@
 		(uuid 808b5c95-741f-40b8-a43c-c7735e863e2e)
 	)
 	(rectangle
-		(start 334.01 67.31)
-		(end 400.05 109.22)
+		(start 331.47 173.99)
+		(end 398.78 215.9)
 		(stroke
 			(width 0)
 			(type default)
@@ -5984,8 +5984,8 @@
 		(uuid 80e633af-c1b3-4526-9430-83d066e731a9)
 	)
 	(rectangle
-		(start 331.47 173.99)
-		(end 398.78 215.9)
+		(start 334.01 67.31)
+		(end 400.05 109.22)
 		(stroke
 			(width 0)
 			(type default)
