@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(date "2026-11-30")
-		(rev "v5.1")
+		(rev "v5.2")
 	)
 	(lib_symbols
 		(symbol "02_SK12D07VG4:SK12D07VG4"
@@ -543,6 +543,197 @@
 						(effects
 							(font
 								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Battery_Management:DW01A"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -6.604 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "DW01A"
+				(at 4.318 6.604 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://hmsemi.com/downfile/DW01A.PDF"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Overcharge, overcurrent and overdischarge protection IC for single cell lithium-ion/polymer battery"
+				(at 0.254 1.524 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "battery protection li-ion lipo overcurrent overdischarge overcharge"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "DW01A_0_1"
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -2.54 -7.62 90)
+					(length 2.54)
+					(name "OD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 2.54 -7.62 90)
+					(length 2.54)
+					(name "OC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "CS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "DW01A_1_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin no_connect line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(hide yes)
+					(name "TD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
 							)
 						)
 					)
@@ -3811,6 +4002,594 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Transistor_FET:AO3400A"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "AO3400A"
+				(at 5.08 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+				(at 5.08 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "N-Channel MOSFET"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "AO3400A_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.921 0.381) (xy 3.683 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AO3400A_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_FET:AO3401A"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "AO3401A"
+				(at 5.08 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+				(at 5.08 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "P-Channel MOSFET"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "AO3401A_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 -0.508) (xy 2.921 -0.381) (xy 3.683 -0.381) (xy 3.81 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AO3401A_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "claude_micro_switch:DS037-01C-30-C"
 			(pin_names
 				(offset 0.762)
@@ -6067,7 +6846,18 @@
 		)
 		(uuid d1213d5e-9761-482a-9901-455d6b5c0d34)
 	)
-	(text "v5.1: R26 isolates the camera clock (IO0) from the buttons. NeoPixels D1-D4 now on VCC. C10 = 3V3 bulk next to the ESP32-CAM. D23 = red power LED on VCC."
+	(text "v5.2 battery protection (J4/J5 -> BAT_P/BAT_N):\nQ1 AO3401A blocks a reversed battery.\nU9 DW01A + Q2/Q3 AO3400A cut the battery at ~2.4 V (over-discharge),\n~4.3 V (over-charge) and ~2-3 A (over-current, Q2+Q3 Rds as sense)."
+		(exclude_from_sim no)
+		(at 238.76 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "06816fc9-9e98-4d97-bfc0-78fa25ce4735")
+	)
+	(text "v5.1: R26 isolates the camera clock (IO0) from the buttons. NeoPixels D1-D4 now on VCC. C9 = 3V3 bulk next to the ESP32-CAM. D23 = red power LED on VCC."
 		(exclude_from_sim no)
 		(at 30.48 236.22 0)
 		(effects
@@ -6157,6 +6947,12 @@
 		(uuid "6afe918c-3886-4134-bb01-1187d3f47a35")
 	)
 	(junction
+		(at 236.22 218.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "788229a0-2feb-4533-9785-a76e20c6d48b")
+	)
+	(junction
 		(at 116.84 161.29)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6181,10 +6977,22 @@
 		(uuid "994c7e80-9fd6-4e73-aa19-2a3baea3d5dd")
 	)
 	(junction
+		(at 240.03 228.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "99c62952-4a63-4a5d-8caa-411bb2b1a185")
+	)
+	(junction
 		(at 157.48 168.91)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9c53f0bc-eeff-4d31-b28d-1b8023e07056")
+	)
+	(junction
+		(at 240.03 223.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9ec74b69-61c5-4d47-965f-e61d63d428f1")
 	)
 	(junction
 		(at 342.9 177.8)
@@ -6264,6 +7072,10 @@
 		(at 346.71 41.91)
 		(uuid "bf4f345f-1903-480b-8549-e1079acf17c1")
 	)
+	(no_connect
+		(at 264.16 223.52)
+		(uuid "f5df0d31-3860-4aba-8711-cc3e80c253a8")
+	)
 	(wire
 		(pts
 			(xy 182.88 58.42) (xy 189.23 58.42)
@@ -6296,7 +7108,17 @@
 	)
 	(wire
 		(pts
-			(xy 49.53 154.94) (xy 48.26 154.94)
+			(xy 240.03 223.52) (xy 243.84 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03098c7a-2c46-42aa-8bc5-9a54c0ae180c")
+	)
+	(wire
+		(pts
+			(xy 190.5 209.55) (xy 190.5 210.82)
 		)
 		(stroke
 			(width 0)
@@ -6346,6 +7168,16 @@
 	)
 	(wire
 		(pts
+			(xy 232.41 228.6) (xy 232.41 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06d256f0-1db3-4fb2-a1dd-78bb22aa9331")
+	)
+	(wire
+		(pts
 			(xy 342.9 193.04) (xy 345.44 193.04)
 		)
 		(stroke
@@ -6356,16 +7188,6 @@
 	)
 	(wire
 		(pts
-			(xy 87.63 180.34) (xy 90.17 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0737cad2-7c5b-4e31-8175-dde2d1a36056")
-	)
-	(wire
-		(pts
 			(xy 365.76 203.2) (xy 372.11 203.2)
 		)
 		(stroke
@@ -6373,16 +7195,6 @@
 			(type default)
 		)
 		(uuid "0872b521-7611-4d0e-9097-2bdbde0d8059")
-	)
-	(wire
-		(pts
-			(xy 78.74 180.34) (xy 78.74 179.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08845ede-20ce-4b34-a8f6-af55a1abab94")
 	)
 	(wire
 		(pts
@@ -6586,7 +7398,7 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 154.94) (xy 30.48 154.94)
+			(xy 190.5 222.25) (xy 190.5 223.52)
 		)
 		(stroke
 			(width 0)
@@ -6636,7 +7448,7 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 158.75) (xy 31.75 157.48)
+			(xy 194.31 222.25) (xy 193.04 222.25)
 		)
 		(stroke
 			(width 0)
@@ -6756,6 +7568,16 @@
 	)
 	(wire
 		(pts
+			(xy 256.54 233.68) (xy 256.54 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ae2cded-1e2e-451a-abad-508235d76afb")
+	)
+	(wire
+		(pts
 			(xy 287.02 41.91) (xy 287.02 34.29)
 		)
 		(stroke
@@ -6836,7 +7658,7 @@
 	)
 	(wire
 		(pts
-			(xy 49.53 152.4) (xy 49.53 154.94)
+			(xy 187.96 209.55) (xy 190.5 209.55)
 		)
 		(stroke
 			(width 0)
@@ -6876,6 +7698,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 233.68) (xy 251.46 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3648cab2-b352-4816-815b-ea744df6491d")
+	)
+	(wire
+		(pts
 			(xy 342.9 213.36) (xy 345.44 213.36)
 		)
 		(stroke
@@ -6886,7 +7718,17 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 157.48) (xy 50.8 158.75)
+			(xy 223.52 218.44) (xy 236.22 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38a2e7ac-3df6-49fd-a4e4-27b5a247d674")
+	)
+	(wire
+		(pts
+			(xy 193.04 208.28) (xy 194.31 208.28)
 		)
 		(stroke
 			(width 0)
@@ -6936,6 +7778,16 @@
 	)
 	(wire
 		(pts
+			(xy 213.36 218.44) (xy 213.36 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d2d1e2d-4b87-43d0-821f-72a7e878e245")
+	)
+	(wire
+		(pts
 			(xy 365.76 177.8) (xy 372.11 177.8)
 		)
 		(stroke
@@ -6946,23 +7798,33 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 180.34) (xy 90.17 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3dd05041-3f88-4973-af65-e99d0e002879")
-	)
-	(wire
-		(pts
-			(xy 30.48 157.48) (xy 31.75 157.48)
+			(xy 193.04 223.52) (xy 193.04 222.25)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "3dd6e894-c8bd-407d-ae5b-b41858b08384")
+	)
+	(wire
+		(pts
+			(xy 266.7 242.57) (xy 266.7 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f3cdfa3-4b41-4096-bf78-e821e1d8be23")
+	)
+	(wire
+		(pts
+			(xy 236.22 218.44) (xy 236.22 215.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4204d6ae-1083-4f29-b800-a7912ed843b8")
 	)
 	(wire
 		(pts
@@ -6983,6 +7845,16 @@
 			(type default)
 		)
 		(uuid "422260f1-8170-4b03-bbab-a9c7a9d3e02b")
+	)
+	(wire
+		(pts
+			(xy 232.41 254) (xy 232.41 242.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "426e512b-7cdb-4a4b-99b8-f058ae774d4f")
 	)
 	(wire
 		(pts
@@ -7116,6 +7988,16 @@
 	)
 	(wire
 		(pts
+			(xy 243.84 228.6) (xy 240.03 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53e77de9-d1a2-48ed-9a59-fd89ccf178a9")
+	)
+	(wire
+		(pts
 			(xy 166.37 88.9) (xy 165.1 88.9)
 		)
 		(stroke
@@ -7186,6 +8068,16 @@
 	)
 	(wire
 		(pts
+			(xy 261.62 242.57) (xy 266.7 242.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a533188-04c1-4dea-b89c-32ae3bb89078")
+	)
+	(wire
+		(pts
 			(xy 182.88 33.02) (xy 186.69 33.02)
 		)
 		(stroke
@@ -7216,6 +8108,16 @@
 	)
 	(wire
 		(pts
+			(xy 232.41 228.6) (xy 240.03 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5cdfbdf6-6000-465d-9f6e-4ec99ab5a0cd")
+	)
+	(wire
+		(pts
 			(xy 346.71 143.51) (xy 344.17 143.51)
 		)
 		(stroke
@@ -7233,6 +8135,16 @@
 			(type default)
 		)
 		(uuid "5d944f54-6d34-4406-8f42-4fb3adc01125")
+	)
+	(wire
+		(pts
+			(xy 232.41 254) (xy 266.7 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fc639a5-93b7-4ad2-a537-50d982593c93")
 	)
 	(wire
 		(pts
@@ -7446,6 +8358,16 @@
 	)
 	(wire
 		(pts
+			(xy 213.36 210.82) (xy 213.36 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72c615ce-8972-4c7a-8f7c-d3fda0fd49e9")
+	)
+	(wire
+		(pts
 			(xy 104.14 41.91) (xy 104.14 43.18)
 		)
 		(stroke
@@ -7506,7 +8428,7 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 152.4) (xy 31.75 154.94)
+			(xy 187.96 222.25) (xy 190.5 222.25)
 		)
 		(stroke
 			(width 0)
@@ -7523,6 +8445,16 @@
 			(type default)
 		)
 		(uuid "79978960-ef43-4026-a6e6-47b0c60579a6")
+	)
+	(wire
+		(pts
+			(xy 264.16 228.6) (xy 269.24 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79c6a2c6-1564-4e66-aa78-f1a2a8c5cf66")
 	)
 	(wire
 		(pts
@@ -7553,16 +8485,6 @@
 			(type default)
 		)
 		(uuid "7b197033-d445-4f73-851f-8e881e92fb7b")
-	)
-	(wire
-		(pts
-			(xy 80.01 180.34) (xy 78.74 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c9a2d0c-89e3-4e79-8b4c-6415549137a7")
 	)
 	(wire
 		(pts
@@ -7956,6 +8878,16 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 205.74) (xy 223.52 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6db7847-248c-4192-a304-80919684e084")
+	)
+	(wire
+		(pts
 			(xy 367.03 146.05) (xy 369.57 146.05)
 		)
 		(stroke
@@ -7963,6 +8895,16 @@
 			(type default)
 		)
 		(uuid "a6ed9bff-0fd4-47dd-b0a3-d7588f425e77")
+	)
+	(wire
+		(pts
+			(xy 240.03 237.49) (xy 251.46 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a885dc7d-eeb9-4b3d-bf61-7ce510ded338")
 	)
 	(wire
 		(pts
@@ -8016,6 +8958,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 210.82) (xy 213.36 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad1fc61a-1ac9-4e0b-ae6e-d0d8f01e5908")
+	)
+	(wire
+		(pts
 			(xy 342.9 203.2) (xy 345.44 203.2)
 		)
 		(stroke
@@ -8056,6 +9008,16 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 215.9) (xy 223.52 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6f48f34-1d61-4683-81a7-a5a14705e0ed")
+	)
+	(wire
+		(pts
 			(xy 257.81 66.04) (xy 256.54 66.04)
 		)
 		(stroke
@@ -8063,6 +9025,16 @@
 			(type default)
 		)
 		(uuid "b81ab780-6c50-4b66-b90e-ef442f960dd4")
+	)
+	(wire
+		(pts
+			(xy 269.24 233.68) (xy 269.24 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8fa0ca1-e7d7-439b-89b2-18737c8ae184")
 	)
 	(wire
 		(pts
@@ -8206,6 +9178,16 @@
 	)
 	(wire
 		(pts
+			(xy 248.92 242.57) (xy 251.46 242.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c87073dd-bcb4-4421-b965-30febbd08316")
+	)
+	(wire
+		(pts
 			(xy 289.56 34.29) (xy 288.29 34.29)
 		)
 		(stroke
@@ -8273,6 +9255,16 @@
 			(type default)
 		)
 		(uuid "ce17aa49-1fd6-46c0-bbfa-fd834c84df0d")
+	)
+	(wire
+		(pts
+			(xy 236.22 223.52) (xy 240.03 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce2b23a8-fd2a-42c1-a1e8-5ef952b0c25e")
 	)
 	(wire
 		(pts
@@ -8686,7 +9678,7 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 157.48) (xy 50.8 157.48)
+			(xy 193.04 210.82) (xy 193.04 208.28)
 		)
 		(stroke
 			(width 0)
@@ -9054,6 +10046,28 @@
 			)
 		)
 	)
+	(global_label "BAT_N"
+		(shape bidirectional)
+		(at 194.31 208.28 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "31fd5972-4076-45a1-a608-f515587a8995")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.0308 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "esp32_io_15"
 		(shape input)
 		(at 148.59 55.88 180)
@@ -9384,6 +10398,28 @@
 			)
 		)
 	)
+	(global_label "BAT_P"
+		(shape bidirectional)
+		(at 223.52 203.2 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6cf6d79a-e544-466e-be7b-7f77c98bda46")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 223.52 203.2 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "ftdi_tx"
 		(shape input)
 		(at 163.83 147.32 180)
@@ -9578,6 +10614,28 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BAT_P"
+		(shape bidirectional)
+		(at 187.96 209.55 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "957733a4-e5d0-4078-8c51-a7024f1ec076")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 178.2997 209.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -9956,6 +11014,50 @@
 			)
 		)
 	)
+	(global_label "BAT_N"
+		(shape bidirectional)
+		(at 194.31 222.25 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e4a81d4a-1f79-467b-97c1-adb8a08b7e18")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.0308 222.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BAT_P"
+		(shape bidirectional)
+		(at 187.96 222.25 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e5fedd8d-f24d-4683-9b8b-f2275f734aa1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 178.2997 222.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "ftdi_rx"
 		(shape input)
 		(at 123.19 135.89 180)
@@ -10270,16 +11372,34 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VDDA")
-		(at 31.75 152.4 0)
+		(lib_id "Device:R_Small")
+		(at 236.22 220.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "03dcb7d5-258e-44b2-b455-78623e8ed2aa")
-		(property "Reference" "#PWR042"
-			(at 31.75 156.21 0)
+		(uuid "04577491-db31-488b-aca7-88f09bb88048")
+		(property "Reference" "R27"
+			(at 238.76 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100"
+			(at 238.76 221.742 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 236.22 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10287,25 +11407,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "VDDA"
-			(at 31.75 148.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 31.75 152.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 31.75 152.4 0)
+		(property "Datasheet" "~"
+			(at 236.22 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10314,20 +11417,33 @@
 			)
 		)
 		(property "Description" ""
-			(at 31.75 152.4 0)
+			(at 236.22 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 236.22 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
-			(uuid "b962b8aa-9742-46c4-aac6-1f03b4b75682")
+			(uuid "973cc9d2-8aa4-4dfd-9d11-0228d42470a7")
+		)
+		(pin "2"
+			(uuid "7fc7e1c7-177c-4029-ab73-f73e21abf8b0")
 		)
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR042")
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -10406,7 +11522,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "06dea2ba-0f05-4831-804b-15f58492a61e")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR043"
 			(at 91.44 156.21 0)
 			(effects
 				(font
@@ -10455,7 +11571,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR045")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -10671,6 +11787,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Transistor_FET:AO3400A")
+		(at 256.54 240.03 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0dd1fc1f-bc1f-4d81-972f-1a4393114cfc")
+		(property "Reference" "Q3"
+			(at 258.44 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 255.91 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
+			(at 256.54 240.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+			(at 256.54 240.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Charge switch, driven by DW01A OC"
+			(at 256.54 240.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C20917"
+			(at 256.54 240.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2cda0833-01ab-40b6-9256-774ebeab54c7")
+		)
+		(pin "2"
+			(uuid "b289bc0f-627f-4e4b-a486-614cfd67496a")
+		)
+		(pin "3"
+			(uuid "35dd14be-25df-4eab-913d-0a5b8ddcf317")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "Q3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "02_SK12D07VG4:SK12D07VG4")
 		(at 83.82 156.21 90)
 		(unit 1)
@@ -10816,6 +12013,71 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VDDA")
+		(at 236.22 215.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "12f96526-03db-495c-95a6-49e54704a4c9")
+		(property "Reference" "#PWR066"
+			(at 236.22 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VDDA"
+			(at 236.22 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 236.22 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d4b5039c-451a-42cd-a317-11204f6a12dc")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -11001,7 +12263,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "1f9dbe57-d247-488c-9b45-dbaab2ef5b15")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR054"
 			(at 27.94 179.07 0)
 			(effects
 				(font
@@ -11050,7 +12312,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR058")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -11145,72 +12407,6 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 83.82 180.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "2097ad88-1906-4799-8e1b-50e57ec76e74")
-		(property "Reference" "JP2"
-			(at 83.82 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Open"
-			(at 83.82 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_TrianglePad1.0x1.5mm"
-			(at 83.82 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 83.82 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 83.82 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "726af2a2-f81e-4370-8cac-7c3d7c65d6c1")
-		)
-		(pin "2"
-			(uuid "a11239d2-8756-443a-8603-12e119d29e06")
-		)
-		(instances
-			(project "esp32_cam_plugin"
-				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "JP2")
 					(unit 1)
 				)
 			)
@@ -11418,7 +12614,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "221f7908-9eb4-4a94-93f5-0c99d95e975d")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR056"
 			(at 60.96 176.53 0)
 			(effects
 				(font
@@ -11471,7 +12667,7 @@
 			)
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR060")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -11582,7 +12778,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "24ce3d7b-e380-4c8c-a6da-841135ba5119")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR045"
 			(at 389.89 158.75 0)
 			(effects
 				(font
@@ -11632,7 +12828,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR047")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -11647,7 +12843,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "264e758d-a112-4997-ab6f-70098565cbf6")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR057"
 			(at 106.68 177.8 0)
 			(effects
 				(font
@@ -11697,7 +12893,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR061")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -12033,6 +13229,71 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 269.24 236.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "28ef5be6-e690-44a5-b79e-bfc84346020f")
+		(property "Reference" "#PWR068"
+			(at 269.24 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 269.24 240.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 269.24 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 269.24 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 269.24 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ae5ce9b9-f6d8-4828-b4e9-406cf0d54987")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -12581,6 +13842,71 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 248.92 242.57 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "3ffee5a6-00e7-4621-bd67-88fd3018cf24")
+		(property "Reference" "#PWR069"
+			(at 242.57 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 245.11 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 248.92 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 248.92 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ee43744f-4d71-44af-82f5-781c2d7372da")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "#PWR069")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 379.73 96.52 90)
 		(unit 1)
@@ -12870,68 +14196,6 @@
 		)
 	)
 	(symbol
-		(lib_id "tinkerforge:3V3")
-		(at 90.17 177.8 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "480c9d7e-7371-49ae-ae2f-e564389fd05a")
-		(property "Reference" "#PWR063"
-			(at 90.17 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "3V3"
-			(at 90.17 173.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 90.17 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 90.17 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 90.17 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "77b917c3-ee68-4736-aa89-c264a2f4b59c")
-		)
-		(instances
-			(project "esp32_cam_plugin"
-				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR063")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 349.25 198.12 180)
 		(unit 1)
@@ -13034,7 +14298,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "4bd58ae5-aa16-468c-ac83-f25a65f7be69")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR060"
 			(at 106.68 185.42 0)
 			(effects
 				(font
@@ -13084,7 +14348,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR066")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -13167,70 +14431,6 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 50.8 158.75 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4f494bf3-16f0-4377-8d9c-f63e3df2c689")
-		(property "Reference" "#PWR049"
-			(at 50.8 165.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 54.61 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 50.8 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 50.8 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "90d12cf6-f953-4230-bb4e-7616c11b84ce")
-		)
-		(instances
-			(project "esp32_cam_plugin"
-				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -13479,7 +14679,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5ae63db3-2f91-4bf4-b2f5-3593bede5a63")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR062"
 			(at 134.62 193.04 0)
 			(effects
 				(font
@@ -13529,7 +14729,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR068")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -13732,7 +14932,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "6178d86b-33d3-43c7-928d-0a31c54a36fc")
-		(property "Reference" "#PWR073"
+		(property "Reference" "#PWR071"
 			(at 76.2 253.19 0)
 			(effects
 				(font
@@ -13782,7 +14982,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR073")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -13948,6 +15148,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Transistor_FET:AO3400A")
+		(at 234.95 237.49 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "64f07e7f-cdab-46ec-aa6b-89535b5b471f")
+		(property "Reference" "Q2"
+			(at 229.87 239.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 229.87 236.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
+			(at 234.95 237.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+			(at 234.95 237.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Discharge switch, driven by DW01A OD"
+			(at 234.95 237.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C20917"
+			(at 234.95 237.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "47616e61-27e9-4f10-8cfb-b3fd094d5d08")
+		)
+		(pin "2"
+			(uuid "7cd3e827-380a-4f49-ae40-bcea490727eb")
+		)
+		(pin "3"
+			(uuid "e81f65ad-ae6e-48b9-b122-6c1047e822dc")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 33.02 138.43 0)
 		(mirror y)
@@ -14084,6 +15365,84 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 213.36 215.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "671629e5-663a-4b4d-ad82-d6fd4a0e2dd1")
+		(property "Reference" "R26"
+			(at 215.9 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10K"
+			(at 215.9 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 213.36 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 213.36 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2930231"
+			(at 213.36 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "005ff714-1d21-4a10-8037-5cad50eaf5e3")
+		)
+		(pin "2"
+			(uuid "4f75bd5f-9b04-4375-bccc-38a602236608")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "R26")
 					(unit 1)
 				)
 			)
@@ -14268,7 +15627,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "693a5104-0e58-40ab-94f4-1fee0bc86856")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR064"
 			(at 50.8 195.58 0)
 			(effects
 				(font
@@ -14317,7 +15676,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR070")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -14401,15 +15760,15 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x02_Pin")
-		(at 25.4 154.94 0)
+		(at 190.5 228.6 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "70033674-4692-4e65-804a-55b1aafdcbd8")
-		(property "Reference" "J4"
-			(at 26.67 153.67 90)
+		(property "Reference" "J5"
+			(at 189.23 227.33 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14418,7 +15777,7 @@
 			)
 		)
 		(property "Value" "Conn_01x02_Pin"
-			(at 27.305 153.67 90)
+			(at 189.23 226.695 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14428,7 +15787,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
-			(at 25.4 154.94 0)
+			(at 190.5 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14437,7 +15796,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 25.4 154.94 0)
+			(at 190.5 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14446,7 +15805,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 25.4 154.94 0)
+			(at 190.5 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14454,7 +15813,7 @@
 			)
 		)
 		(property "LCSC" "C173752"
-			(at 25.4 154.94 0)
+			(at 190.5 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14471,7 +15830,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "J4")
+					(reference "J5")
 					(unit 1)
 				)
 			)
@@ -14562,7 +15921,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "75f6bd16-87bd-4404-8d84-efbcbac4bbde")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR058"
 			(at 157.48 180.34 0)
 			(effects
 				(font
@@ -14612,7 +15971,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR062")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -15042,7 +16401,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7f385c49-bcdf-44f6-8a13-72ba3fda7f3a")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR061"
 			(at 153.67 187.96 0)
 			(effects
 				(font
@@ -15092,7 +16451,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR067")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -15107,7 +16466,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7fcc2c80-a7dc-4b53-806f-06ba805b9a51")
-		(property "Reference" "#PWR072"
+		(property "Reference" "#PWR070"
 			(at 101.6 251.46 0)
 			(effects
 				(font
@@ -15154,7 +16513,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR072")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -15640,7 +16999,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8cdb9d6c-4a38-4f20-9baa-b423c19586ed")
-		(property "Reference" "#PWR052"
+		(property "Reference" "#PWR048"
 			(at 389.89 168.91 0)
 			(effects
 				(font
@@ -15690,7 +17049,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR052")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -15799,7 +17158,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8dc7771f-8c9b-4d86-bf27-ccdae31ab85d")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR047"
 			(at 344.17 167.64 0)
 			(effects
 				(font
@@ -15849,7 +17208,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR051")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -15914,6 +17273,87 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:AO3401A")
+		(at 220.98 210.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "91b7d999-0a12-47ed-b415-9a4d5703574e")
+		(property "Reference" "Q1"
+			(at 226.06 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3401A"
+			(at 226.06 207.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
+			(at 220.98 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+			(at 220.98 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Reverse battery protection: P-MOSFET, drain on the battery"
+			(at 220.98 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15127"
+			(at 220.98 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "47f2a31e-5a66-4090-a31f-b1327ab77b0a")
+		)
+		(pin "2"
+			(uuid "7b5fe088-4bad-46b2-b48f-fc82d78912d0")
+		)
+		(pin "3"
+			(uuid "224955d1-ccf1-451d-8984-882b958686b0")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "Q1")
 					(unit 1)
 				)
 			)
@@ -16107,7 +17547,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "96bef09b-3991-4668-a74d-66e7445977a0")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR055"
 			(at 50.8 176.53 0)
 			(effects
 				(font
@@ -16154,7 +17594,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR059")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -16220,70 +17660,6 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 31.75 158.75 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "985d64f6-111f-4b0f-b114-f4806988b24c")
-		(property "Reference" "#PWR048"
-			(at 31.75 165.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 35.56 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 31.75 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 31.75 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 31.75 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3fbd6817-a5cb-46aa-adeb-04802ac3b503")
-		)
-		(instances
-			(project "esp32_cam_plugin"
-				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -16457,7 +17833,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9ba96d2f-4ba3-4a1c-8b42-2f1101acba17")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR053"
 			(at 162.56 172.72 0)
 			(effects
 				(font
@@ -16507,7 +17883,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR057")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -16897,7 +18273,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a38b8093-2f33-486d-8954-5d948f44db4f")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR044"
 			(at 341.63 157.48 0)
 			(effects
 				(font
@@ -16947,7 +18323,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR046")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -17285,6 +18661,96 @@
 		)
 	)
 	(symbol
+		(lib_id "Battery_Management:DW01A")
+		(at 254 226.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "af1663a4-3c21-4926-9847-e375c8445a93")
+		(property "Reference" "U9"
+			(at 246.38 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DW01A"
+			(at 246.38 219.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6_Handsoldering"
+			(at 254 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://hmsemi.com/downfile/DW01A.PDF"
+			(at 254 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single-cell Li-ion protection: over-charge, over-discharge, over-current"
+			(at 254 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C351410"
+			(at 254 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "44c42f98-1f6e-4ba3-813a-65b86c5af82d")
+		)
+		(pin "2"
+			(uuid "429ae5c0-f18e-4532-a48e-b28977269ffd")
+		)
+		(pin "3"
+			(uuid "5036595f-9c0b-416a-bb6a-3dc14213e741")
+		)
+		(pin "4"
+			(uuid "15a91f32-2d8c-4111-891f-142fed676408")
+		)
+		(pin "5"
+			(uuid "f896b7ba-c8d8-4ddc-8b49-5082248247f9")
+		)
+		(pin "6"
+			(uuid "f56ca2b3-2326-40eb-8872-6e028f25a86a")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "U9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 361.95 208.28 90)
 		(unit 1)
@@ -17387,7 +18853,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b22e593e-eb57-4e91-a307-7d3eb4edb8a3")
-		(property "Reference" "#PWR075"
+		(property "Reference" "#PWR073"
 			(at 101.6 268.43 0)
 			(effects
 				(font
@@ -17437,7 +18903,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR075")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -17761,7 +19227,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b911ffa1-e16d-4b72-97ae-03cf985c591c")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR046"
 			(at 111.76 165.1 0)
 			(effects
 				(font
@@ -17811,7 +19277,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR050")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -17908,7 +19374,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ba33ee7d-2efc-46fb-b546-6c5828695599")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR050"
 			(at 17.78 170.18 0)
 			(effects
 				(font
@@ -17957,7 +19423,85 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR054")
+					(reference "#PWR050")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 269.24 231.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bb13f3d2-9d75-4ace-b0ac-d50de8612d69")
+		(property "Reference" "R28"
+			(at 271.78 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1K"
+			(at 271.78 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 269.24 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 269.24 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 269.24 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C95781"
+			(at 269.24 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "07c4e60b-7841-4414-b180-d16862f71f0d")
+		)
+		(pin "2"
+			(uuid "fb98d008-e9cd-408e-acbb-24b2ee936651")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -18144,70 +19688,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 78.74 179.07 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c0beaeba-8730-4e58-840b-531fcc016dda")
-		(property "Reference" "#PWR065"
-			(at 78.74 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VCC"
-			(at 74.93 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 78.74 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 78.74 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "867a3860-fb42-4cb5-8f7a-b8af790aefed")
-		)
-		(instances
-			(project "esp32_cam_plugin"
-				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR065")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 60.96 189.23 0)
 		(unit 1)
@@ -18216,7 +19696,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c523fa9f-5d23-46be-9032-950d671275cd")
-		(property "Reference" "#PWR071"
+		(property "Reference" "#PWR065"
 			(at 60.96 195.58 0)
 			(effects
 				(font
@@ -18265,7 +19745,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR071")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -18280,7 +19760,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c5d84c5b-324e-4514-abbc-959682aefea5")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR063"
 			(at 39.37 195.58 0)
 			(effects
 				(font
@@ -18329,7 +19809,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR069")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -18747,7 +20227,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "cb631504-9265-479f-bb4f-91a113b4703a")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR042"
 			(at 73.66 156.21 0)
 			(effects
 				(font
@@ -18796,7 +20276,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR044")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -18811,7 +20291,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "cb9d4e82-3a06-4049-b216-0c50021248d4")
-		(property "Reference" "C9"
+		(property "Reference" "C10"
 			(at 79.7 252.5 0)
 			(effects
 				(font
@@ -18872,7 +20352,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "C9")
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -19396,7 +20876,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d632af36-1d88-4d62-8cde-04f32cb33494")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR051"
 			(at 24.13 170.18 0)
 			(effects
 				(font
@@ -19445,7 +20925,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR055")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -19954,70 +21434,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VDDA")
-		(at 49.53 152.4 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "de336e2a-97ac-43b1-9e45-b8c41548324c")
-		(property "Reference" "#PWR043"
-			(at 49.53 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VDDA"
-			(at 49.53 148.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 49.53 152.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 49.53 152.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 49.53 152.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3453de10-c904-4e16-8d8e-b693c84160dc")
-		)
-		(instances
-			(project "esp32_cam_plugin"
-				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR043")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 361.95 187.96 90)
 		(unit 1)
@@ -20120,7 +21536,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e0582c4b-6298-4a3d-b754-642a38893e06")
-		(property "Reference" "#PWR074"
+		(property "Reference" "#PWR072"
 			(at 76.2 260.81 0)
 			(effects
 				(font
@@ -20170,7 +21586,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR074")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -20409,7 +21825,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e7295862-0dd6-4b82-9b58-5e46f38f7424")
-		(property "Reference" "R27"
+		(property "Reference" "R30"
 			(at 105.1 249.96 0)
 			(effects
 				(font
@@ -20488,7 +21904,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "R27")
+					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -20503,7 +21919,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e737ac13-4f1a-41d7-b47b-4fb29b6e24a4")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR052"
 			(at 116.84 172.72 0)
 			(effects
 				(font
@@ -20553,7 +21969,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR056")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -21115,6 +22531,71 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 213.36 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "f00ac39e-571e-4e4e-af1f-1c43289f12fa")
+		(property "Reference" "#PWR067"
+			(at 213.36 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 213.36 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 213.36 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5be02464-6862-450a-911c-a95cf681182f")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "#PWR067")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 356.87 163.83 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -21122,7 +22603,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f1ae6a90-70f4-4239-a041-35438d3dd0f5")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR049"
 			(at 356.87 170.18 0)
 			(effects
 				(font
@@ -21172,7 +22653,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR053")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -21480,16 +22961,16 @@
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 43.18 154.94 0)
-		(mirror y)
+		(at 190.5 215.9 90)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "f5ca891d-bd3b-4144-9d70-7f1740258546")
-		(property "Reference" "J5"
-			(at 40.64 154.94 0)
+		(property "Reference" "J4"
+			(at 190.5 218.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21498,7 +22979,7 @@
 			)
 		)
 		(property "Value" "Screw_Terminal_01x02"
-			(at 38.1 165.1 90)
+			(at 200.66 220.98 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21508,7 +22989,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
-			(at 43.18 154.94 0)
+			(at 190.5 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21517,7 +22998,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 43.18 154.94 0)
+			(at 190.5 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21526,7 +23007,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 43.18 154.94 0)
+			(at 190.5 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21534,7 +23015,7 @@
 			)
 		)
 		(property "LCSC" "C5188442"
-			(at 43.18 154.94 0)
+			(at 190.5 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21551,7 +23032,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "J5")
+					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -21566,7 +23047,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f6f72cfe-49a2-43b3-9dc8-a9dddaedb189")
-		(property "Reference" "R26"
+		(property "Reference" "R29"
 			(at 44.14 249.96 0)
 			(effects
 				(font
@@ -21627,7 +23108,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "R26")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -21798,6 +23279,84 @@
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 240.03 226.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f803a03f-36e0-472e-8055-cab60d0a19ed")
+		(property "Reference" "C9"
+			(at 232.918 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 232.156 227.076 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 240.03 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 240.03 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C314285"
+			(at 240.03 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4a5d8a57-f683-4202-aa32-7a5d16e084c7")
+		)
+		(pin "2"
+			(uuid "d4627113-6a36-4536-8cf9-62f417d76193")
+		)
+		(instances
+			(project "esp32_cam_plugin"
+				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
+					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -22142,7 +23701,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ff736709-6ee4-4813-a5b6-d1e00132735a")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR059"
 			(at 342.9 177.8 90)
 			(effects
 				(font
@@ -22192,7 +23751,7 @@
 		(instances
 			(project "esp32_cam_plugin"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
-					(reference "#PWR064")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
