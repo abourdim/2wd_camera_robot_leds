@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(date "2026-12-02")
-		(rev "v5.2")
+		(rev "v1.0")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -25634,7 +25634,7 @@
 		(layer "Edge.Cuts")
 		(uuid "b8df7002-52e0-4164-a17c-754158608a7f")
 	)
-	(gr_text "WORKSHOP-DIY - ID-02\n02/12/2026 - v5.2\n2wd_camera_robot_leds"
+	(gr_text "WORKSHOP-DIY - ID-02\n02/12/2026 - v1.0\n2wd_camera_robot_leds"
 		(at 107.81 120.57 0)
 		(layer "F.SilkS")
 		(uuid "08eff922-46ff-44fe-b524-8b769a8559d6")
@@ -25647,7 +25647,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "WORKSHOP-DIY - ID-02\n02/12/2026 - v5.2\n2wd_camera_robot_leds"
+	(gr_text "WORKSHOP-DIY - ID-02\n02/12/2026 - v1.0\n2wd_camera_robot_leds"
 		(at 126.94 120.74 0)
 		(layer "B.SilkS")
 		(uuid "fd4b8639-0c98-4e19-9abb-336e389e5efa")

@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(date "2026-12-02")
-		(rev "v5.2")
+		(rev "v1.0")
 	)
 	(lib_symbols
 		(symbol "02_SK12D07VG4:SK12D07VG4"
