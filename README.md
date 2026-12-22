@@ -1,6 +1,8 @@
 # 2WD Camera Robot LEDs
 
-![3D view of the robot, with wheels, camera, OLED and LEDs](2wd_camera_robot_leds.png)
+| Top | Bottom |
+|---|---|
+| ![Top of the robot: camera, OLED, LEDs and bumper switches](2wd_camera_robot_leds.png) | ![Bottom of the robot: motors, ball caster and two RGB LEDs](2wd_camera_robot_leds2.png) |
 
 A two-wheel robot board for children's workshops. An ESP32-CAM plugs into it and drives:
 
@@ -41,7 +43,7 @@ Also out of date: the assembly simulator, the interactive BOM and the `mech_*.pn
 | `business/` | `order.html`: what to order from LCSC for N boards, with stock and prices. `costing.html` and `costing_v5.xlsx`: cost per board, kit and robot, and the profit at a given price. |
 | `laser/` | Laser files. `cut4.svg` is the board-shaped plate, `BallCaster_W420.svg` is the caster template, `gerber_2wd_camera_robot_leds.lbrn2` is the LightBurn project. |
 | `TODO.html`, `session_2026-12-02_hardware_review.html` | What is left to do, and the notes of the v5.2 hardware review. |
-| `2wd_camera_robot_leds.png` | 3D view of the v5.2 board, exported from KiCad. |
+| `2wd_camera_robot_leds.png`, `2wd_camera_robot_leds2.png` | 3D views of the v5.2 board, top and bottom, exported from KiCad. |
 | `chassis.svg`, `mech_*.png` | Chassis outline and older 3D pictures of the robot (v5.1). |
 | `routing/` | Freerouting input files (`.dsn`) from the autorouting of the PCB. |
 | `2wd_camera_robot_leds-backups/` | KiCad's automatic backups. Not in git. |
