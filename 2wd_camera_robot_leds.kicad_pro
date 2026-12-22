@@ -471,7 +471,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "esp32_cam_plugin.kicad_pro",
+    "filename": "2wd_camera_robot_leds.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -610,7 +610,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "gerber_esp32_cam_plugin",
+      "plot": "gerber_2wd_camera_robot_leds",
       "pos_files": "",
       "specctra_dsn": "",
       "step": "",

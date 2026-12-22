@@ -205,7 +205,7 @@
 // ---- board pictures (generated from board_3d_top.webp / board_3d_bottom.webp, 520 px WebP)
 // Made with KiCad 10:
 //   kicad-cli pcb render --side top|bottom --width 1600 --height 1600 --quality basic
-//             --preset follow_pcb_editor --background transparent -o render.png esp32_cam_plugin.kicad_pcb
+//             --preset follow_pcb_editor --background transparent -o render.png 2wd_camera_robot_leds.kicad_pcb
 // then cropped to the board and saved as 520 px WebP (quality 80). To refresh, paste
 //   python -c "import base64;print(base64.b64encode(open('board_3d_top.webp','rb').read()).decode())"
 // between the quotes below. Function declaration = hoisted, usable above.

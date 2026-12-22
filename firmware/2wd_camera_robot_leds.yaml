@@ -1,7 +1,7 @@
-# ESPHome firmware: esp32_cam_plugin v5 + ESP32-CAM (AI-Thinker, OV2640, PSRAM)
+# ESPHome firmware: 2wd_camera_robot_leds v5 + ESP32-CAM (AI-Thinker, OV2640, PSRAM)
 # Needs ESPHome 2026.x (written against 2026.7.3), built with PlatformIO.
 #
-# Pins (from esp32_cam_plugin.kicad_pcb nets):
+# Pins (from 2wd_camera_robot_leds.kicad_pcb nets):
 #   L9110 U2   IA = GPIO13, IB = GPIO2   -> motor A on J1
 #   L9110 U4   IA = GPIO15, IB = GPIO14  -> motor B on J2
 #              (PWM on both inputs; both high = brake)

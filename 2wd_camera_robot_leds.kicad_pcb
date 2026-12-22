@@ -83,7 +83,7 @@
 			(mirror no)
 			(drillshape 0)
 			(scaleselection 1)
-			(outputdirectory "gerber_esp32_cam_plugin")
+			(outputdirectory "gerber_2wd_camera_robot_leds")
 		)
 	)
 	(net 0 "")
@@ -237,7 +237,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/6376ba66-fb75-4640-8a2d-38b13d66a4de")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -489,7 +489,7 @@
 		)
 		(path "/1269ef17-6fe7-4cb5-9118-3c7d3c1978cb")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 4.4 2.2)
@@ -715,7 +715,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/70033674-4692-4e65-804a-55b1aafdcbd8")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 4.06 6.36)
@@ -1171,7 +1171,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/fe0a226f-d014-4dc3-bba9-aeeb826af047")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -1320,7 +1320,7 @@
 		)
 		(path "/94aca91f-b014-43aa-862c-a115e0530a60")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole exclude_from_pos_files dnp)
 		(fp_line
 			(start -13 -14)
@@ -1672,7 +1672,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/997104d3-843d-4e07-bb07-cd6c67338b45")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -1895,7 +1895,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/f6f72cfe-49a2-43b3-9dc8-a9dddaedb189")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -2086,7 +2086,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/cb5e8d4e-0146-48f1-865b-7fc16db00f3f")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -2308,7 +2308,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/66764897-ddbd-44f1-b45b-201b6ca81776")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -2499,7 +2499,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/28dcda9b-8cfd-4459-a875-662d063e65cc")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 1.08)
@@ -2722,7 +2722,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/04577491-db31-488b-aca7-88f09bb88048")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -2913,7 +2913,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/9c4dba34-f838-4f01-9059-0e6d144e47c8")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -3104,7 +3104,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/226f6d36-228e-4ea8-a337-79bf2d9ebe4c")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -3282,7 +3282,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ec92dd0b-e90f-4c4d-a11e-a989113d39b4")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 1 -0.96)
@@ -3486,7 +3486,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/de009e7d-2133-474c-ba78-a5dea9ca907f")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -3651,7 +3651,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/671629e5-663a-4b4d-ad82-d6fd4a0e2dd1")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -3842,7 +3842,7 @@
 		(property ki_fp_filters "*SO*3.9x4.*P1.27mm*EP2.4*x3.3*mm*")
 		(path "/21861da6-6445-4911-88b9-e6dab2e13ae7")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.06 -2.56)
@@ -4368,7 +4368,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/db4d4642-e134-4598-9219-867b3c80da2a")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -4559,7 +4559,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/5bef833e-252c-44ce-af59-c1e425ef3f3f")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -4722,7 +4722,7 @@
 		)
 		(path "/62393c68-f22f-4ede-ac21-356716494c05")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -3.65 -2.75)
@@ -5009,7 +5009,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/8ad12938-68aa-4de9-9997-164276945090")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -5314,7 +5314,7 @@
 		)
 		(path "/a9c69dc6-e170-43ff-a931-92f057830daf")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole exclude_from_pos_files dnp)
 		(fp_line
 			(start -2.07 -22.36)
@@ -5677,7 +5677,7 @@
 		(property ki_fp_filters "SW*Omron*B3FS*")
 		(path "/d7c201ba-5c1e-4d07-b47b-82d6c7382f2a")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -5.1 -3.3)
@@ -6064,7 +6064,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/ea3ba4b4-0895-4775-989c-beff9521e3f2")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -6255,7 +6255,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/2770a4a9-9f12-41ad-a722-80a26e0685ab")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -6505,7 +6505,7 @@
 		(property ki_fp_filters "SOIC*7.5x10.3mm?P1.27mm*")
 		(path "/b26ea87a-c26d-415b-90b9-e4313e8a8e05")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.06 -5.06)
@@ -6962,7 +6962,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/f9f41b98-c6a8-4377-a86b-843b19e6248c")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -7153,7 +7153,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/e7295862-0dd6-4b82-9b58-5e46f38f7424")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -7344,7 +7344,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ea8213e2-cbff-4a1b-adf9-216c3bb1a254")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -7682,7 +7682,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/f993f419-8bc0-4b21-8e65-60c2fde2b9d3")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -7849,7 +7849,7 @@
 		(property ki_fp_filters "SOT?23*")
 		(path "/af1663a4-3c21-4926-9847-e375c8445a93")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.9 1.61)
@@ -8136,7 +8136,7 @@
 		)
 		(path "/64f07e7f-cdab-46ec-aa6b-89535b5b471f")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.76 -1.58)
@@ -8438,7 +8438,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/4977e30f-e0af-49f8-a411-669ace9a8e57")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 1.08)
@@ -8660,7 +8660,7 @@
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/f5ca891d-bd3b-4144-9d70-7f1740258546")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 4.16 3.22)
@@ -9045,7 +9045,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/d4f2586f-0a25-4a9a-bc6a-43c868e2a21c")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -9209,7 +9209,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/ea212131-b6f8-4c65-975c-636d4450d1b9")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -9374,7 +9374,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/5a26f10b-6e30-41b6-895a-ae2054a820f8")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -9554,7 +9554,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/8ae0ed04-4583-41e1-ab0f-3435562a072e")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -9718,7 +9718,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/684b54cc-b766-4028-b1fc-8d6d2f09e0c1")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -9882,7 +9882,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/391dc389-a1c7-428b-a7d8-7a353ac25604")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -10045,7 +10045,7 @@
 		)
 		(path "/26aa7e0b-e1a4-4d67-8ace-41a59c67a812")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -3.65 -2.75)
@@ -10332,7 +10332,7 @@
 		(property ki_fp_filters "SOIC*7.5x10.3mm?P1.27mm*")
 		(path "/d38e9322-8d0a-430a-a93b-d902b4e306f1")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.06 -5.06)
@@ -10816,7 +10816,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/d4132bb0-25fe-475b-aa83-d3fc024b0c84")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 1.08)
@@ -11065,7 +11065,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/8d943aff-5f71-4653-bf9e-3cc09341bbb2")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 1.08)
@@ -11288,7 +11288,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/e0bcb013-07a7-4ce2-a54e-cdb434ce4e27")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -11452,7 +11452,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/6c262b99-d043-44f3-97b8-a1728281cb59")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 1 -0.96)
@@ -11776,7 +11776,7 @@
 		)
 		(path "/e4d329af-7eba-4118-a0b5-71d8a428ed71")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -4.21 1.14)
@@ -12086,7 +12086,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/920c7c1f-4279-467d-b435-be9c3a1673d0")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -12238,7 +12238,7 @@
 		)
 		(path "/a2b6a107-7769-422b-a73b-cb04e51b9ec7")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -4.21 1.14)
@@ -12545,7 +12545,7 @@
 		)
 		(path "/0151e4c5-ae9b-444c-89f7-0b73d8b315b6")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.413 -1.9812)
@@ -12830,7 +12830,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/8a435869-e989-474a-b558-f0f10d52f6a2")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -13021,7 +13021,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/423fe9e3-7072-48ba-9acc-27960e481821")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -13212,7 +13212,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/7808c176-97fc-4ac5-9c6a-9ab7d7c3afeb")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -13376,7 +13376,7 @@
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/1acee0e3-c315-4e18-a22d-4736a734ba03")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.8 2.66)
@@ -13824,7 +13824,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/b163dbf2-9def-4dc5-a253-40370aed8e46")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -14015,7 +14015,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/d8088f1b-2d59-4514-b05f-cdeb89753922")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -14206,7 +14206,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/bd96b345-005d-4853-a329-195afb85b00a")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -14431,7 +14431,7 @@
 		(property ki_fp_filters "SOT?23*")
 		(path "/91b7d999-0a12-47ed-b415-9a4d5703574e")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.76 -1.58)
@@ -14827,7 +14827,7 @@
 		(property ki_fp_filters "SOT?23?5*")
 		(path "/bda84443-c91f-4b62-bde7-4beee3e2b899")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.9 1.61)
@@ -15102,7 +15102,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/5074c3f2-9229-410a-a5b1-e7870d2526af")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -15293,7 +15293,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/cdc39968-650d-4da3-9e05-5327e255b5b9")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 1.08)
@@ -15542,7 +15542,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/5f51c337-e716-4d93-93c4-3d67cfbc17f6")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -15706,7 +15706,7 @@
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/b4354607-2a83-41be-9388-73ff42345ebc")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.8 2.66)
@@ -16129,7 +16129,7 @@
 		(property ki_fp_filters "USB*C*Receptacle*")
 		(path "/c858c4d7-4332-4ad8-88a2-8b3f9a7e5f42")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 4.58 2)
@@ -16487,7 +16487,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/78af5666-fbb3-4f1e-94a6-4e0e335d8724")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -16736,7 +16736,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/b4bcd6b5-8b48-4b92-aa14-00fe14ce8cfa")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -16927,7 +16927,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/689fae40-7d85-41a9-a2d9-6f1f891fbfa0")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 1.08)
@@ -17177,7 +17177,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/e007ba4c-0ad3-454a-8fa4-88f40ae94adc")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -17368,7 +17368,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/d132cd8d-4e5c-456e-b51a-9c3013033643")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 1.08)
@@ -17592,7 +17592,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/f803a03f-36e0-472e-8055-cab60d0a19ed")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -17783,7 +17783,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/207e44c6-0f9b-404a-9567-be22c50518cf")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -17948,7 +17948,7 @@
 		(property ki_fp_filters "CP_*")
 		(path "/cb9d4e82-3a06-4049-b216-0c50021248d4")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.345563 3.41)
@@ -18403,7 +18403,7 @@
 		)
 		(path "/0dd1fc1f-bc1f-4d81-972f-1a4393114cfc")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.76 -1.58)
@@ -18705,7 +18705,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/f2141c8b-a00e-4950-a26a-d8eebbfb3635")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -18926,7 +18926,7 @@
 		)
 		(path "/9219f573-869e-4292-8ed1-ea1226b65a7b")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.413 -1.9812)
@@ -19213,7 +19213,7 @@
 		(property ki_fp_filters "BUZZER-*")
 		(path "/f79997fc-0efa-49d8-a958-8b644b1e9e8a")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_arc
 			(start -3.9 1.499999)
@@ -19393,7 +19393,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/f2bfc08e-5b24-4d7b-be30-5b8003085621")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -19584,7 +19584,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/15bdabcf-e171-4e65-98d8-1a96e2a7aa2d")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -19775,7 +19775,7 @@
 		(property ki_fp_filters "CP_*")
 		(path "/76319ed4-9d08-4175-aac7-518d68973de8")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.345563 3.41)
@@ -20229,7 +20229,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/bb13f3d2-9d75-4ace-b0ac-d50de8612d69")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -20420,7 +20420,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/f7aaf9cd-297e-4d21-8f0d-fe10f3f12c2f")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -20611,7 +20611,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/c8c6fcea-656c-4fbe-a977-d1d554cdb0d0")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -20802,7 +20802,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/da905707-7a31-4c3f-b209-13c62dda58e5")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 1.08)
@@ -21025,7 +21025,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/4face4ba-6152-4ab3-84fd-b78c0538ab54")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -21189,7 +21189,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/09822f3a-1c89-4f57-9a4c-e0f62480ab93")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -1.86 0.96)
@@ -21384,7 +21384,7 @@
 		(property ki_fp_filters "SolderJumper*Open*")
 		(path "/43998f91-e923-48ac-b3fa-e3ec3f9e777a")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_line
 			(start -1.397 1.016)
@@ -21602,7 +21602,7 @@
 		)
 		(path "/b9336b7f-9898-433b-965f-69ac0ffc0ffe")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd exclude_from_pos_files dnp)
 		(fp_line
 			(start 3.65 -2.75)
@@ -21868,7 +21868,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/a4fe044d-3bf8-498c-9891-69d4c08daaa8")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd exclude_from_pos_files dnp)
 		(fp_line
 			(start -0.261252 0.735)
@@ -22027,7 +22027,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/9bfe4517-665c-4265-a9ef-5d70a7dacd08")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd exclude_from_pos_files dnp)
 		(fp_line
 			(start -0.261252 0.735)
@@ -22184,7 +22184,7 @@
 		)
 		(path "/4e90f722-64dc-4588-9944-06561494cd3c")
 		(sheetname "/")
-		(sheetfile "esp32_cam_plugin.kicad_sch")
+		(sheetfile "2wd_camera_robot_leds.kicad_sch")
 		(attr smd exclude_from_pos_files dnp)
 		(fp_line
 			(start 3.65 -2.75)

@@ -1,4 +1,4 @@
-// demo.h - helpers for the ESP32-CAM plugin demo modes (included by esp32_cam_plugin.yaml)
+// demo.h - helpers for the ESP32-CAM plugin demo modes (included by 2wd_camera_robot_leds.yaml)
 //
 //   picture    : JPEG frame -> 128x64 grey -> dithered 1-bit (viewfinder, photo)
 //   tracking   : where something moved in the picture (eyes follow, Follow mode)

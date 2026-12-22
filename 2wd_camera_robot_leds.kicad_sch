@@ -11625,7 +11625,7 @@
 			(uuid "f8e5db1a-2e04-49f7-9c49-7c413b052d7a")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U2")
 					(unit 1)
@@ -11703,7 +11703,7 @@
 			(uuid "7fc7e1c7-177c-4029-ab73-f73e21abf8b0")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R27")
 					(unit 1)
@@ -11767,7 +11767,7 @@
 			(uuid "83ac40de-05ba-4be5-99c6-d28e117373ec")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR034")
 					(unit 1)
@@ -11831,7 +11831,7 @@
 			(uuid "d7d779fd-6e41-452c-8d16-c21dba4cca94")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR051")
 					(unit 1)
@@ -11907,7 +11907,7 @@
 			(uuid "0518a8b7-06e6-45fd-bdba-809219bfd745")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D15")
 					(unit 1)
@@ -11975,7 +11975,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR042")
 					(unit 1)
@@ -12040,7 +12040,7 @@
 			(uuid "4876b362-c2ea-4bfb-b028-4355b4a5964f")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR023")
 					(unit 1)
@@ -12121,7 +12121,7 @@
 			(uuid "35dd14be-25df-4eab-913d-0a5b8ddcf317")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "Q3")
 					(unit 1)
@@ -12186,7 +12186,7 @@
 			(uuid "63af1bd8-2556-45f3-bed0-c3bf03e88059")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR031")
 					(unit 1)
@@ -12337,7 +12337,7 @@
 			(uuid "d6f5cbdf-078c-4400-8d36-ffdf701708bb")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U6")
 					(unit 1)
@@ -12402,7 +12402,7 @@
 			(uuid "d4b5039c-451a-42cd-a317-11204f6a12dc")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR074")
 					(unit 1)
@@ -12496,7 +12496,7 @@
 			(uuid "873cfeff-d7d9-476e-8bff-ac127f013794")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R3")
 					(unit 1)
@@ -12573,7 +12573,7 @@
 			(uuid "920885e1-938e-4ae4-8c4d-3ef7abd684a3")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "J1")
 					(unit 1)
@@ -12637,7 +12637,7 @@
 			(uuid "7a03ce86-4cfc-4e9f-b723-9730291bc064")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR062")
 					(unit 1)
@@ -12731,7 +12731,7 @@
 			(uuid "1950ffc7-0bef-4251-a4b8-57bd42d9d408")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R22")
 					(unit 1)
@@ -12807,7 +12807,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR021")
 					(unit 1)
@@ -12924,7 +12924,7 @@
 			(uuid "1e467952-e85c-45db-9d72-ea2fd553fd50")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U7")
 					(unit 1)
@@ -12992,7 +12992,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR064")
 					(unit 1)
@@ -13088,7 +13088,7 @@
 			(uuid "2307a392-880f-4108-80a5-006ba0661680")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C7")
 					(unit 1)
@@ -13153,7 +13153,7 @@
 			(uuid "61c3a893-cad7-45ea-be66-0c02af4b47e2")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR053")
 					(unit 1)
@@ -13218,7 +13218,7 @@
 			(uuid "2584f429-bcbb-4cb4-9ead-a4d0c22dd534")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR065")
 					(unit 1)
@@ -13300,7 +13300,7 @@
 			(uuid "5a41f2b4-6cd9-4bb5-979a-44f6d7a1b26c")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D3")
 					(unit 1)
@@ -13394,7 +13394,7 @@
 			(uuid "36bfa560-1e99-483c-9b69-38e890f747c5")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D22")
 					(unit 1)
@@ -13459,7 +13459,7 @@
 			(uuid "e4006d8c-bfb4-49ca-8ccf-f308cb5d60aa")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR016")
 					(unit 1)
@@ -13553,7 +13553,7 @@
 			(uuid "626fb1b2-d436-49c8-b3cc-b2840ae59748")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D7")
 					(unit 1)
@@ -13618,7 +13618,7 @@
 			(uuid "ae5ce9b9-f6d8-4828-b4e9-406cf0d54987")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR076")
 					(unit 1)
@@ -13683,7 +13683,7 @@
 			(uuid "67fa1a8a-040f-4bed-9997-f04a8ba9a09b")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR037")
 					(unit 1)
@@ -13747,7 +13747,7 @@
 			(uuid "cfa62372-86b2-4505-860e-f1d3f6ac2f91")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR033")
 					(unit 1)
@@ -13812,7 +13812,7 @@
 			(uuid "1f258181-5175-41b4-abf3-8df96a4d4955")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR018")
 					(unit 1)
@@ -13876,7 +13876,7 @@
 			(uuid "17984436-de74-4570-bd24-87783326cba8")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR045")
 					(unit 1)
@@ -13941,7 +13941,7 @@
 			(uuid "f2f95843-63dd-4139-9520-f2045d3913f4")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR020")
 					(unit 1)
@@ -14006,7 +14006,7 @@
 			(uuid "33ac8e8b-ae3f-421b-9ff1-dccf100c2b88")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR019")
 					(unit 1)
@@ -14095,7 +14095,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R13")
 					(unit 1)
@@ -14160,7 +14160,7 @@
 			(uuid "08e0e36c-b017-4bf7-8db0-ed51d8bd763c")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR039")
 					(unit 1)
@@ -14225,7 +14225,7 @@
 			(uuid "e744468c-1d65-42a9-a750-f67bbbec9d24")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR03")
 					(unit 1)
@@ -14290,7 +14290,7 @@
 			(uuid "ee43744f-4d71-44af-82f5-781c2d7372da")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR077")
 					(unit 1)
@@ -14384,7 +14384,7 @@
 			(uuid "03f80e43-7136-49be-9824-2a650a19a3f2")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R7")
 					(unit 1)
@@ -14448,7 +14448,7 @@
 			(uuid "135bd272-1ed2-4038-80dc-cf83296037ff")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR040")
 					(unit 1)
@@ -14514,7 +14514,7 @@
 			(uuid "d3a7bd0a-997d-4a56-bc68-162e3df47b4e")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "JP1")
 					(unit 1)
@@ -14579,7 +14579,7 @@
 			(uuid "baec2338-f3e4-45e5-8164-d676afa304a4")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR032")
 					(unit 1)
@@ -14673,7 +14673,7 @@
 			(uuid "3c5c9533-7231-40c0-a667-cdd0600f81b4")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D19")
 					(unit 1)
@@ -14738,7 +14738,7 @@
 			(uuid "2d8a2230-dda2-4c54-b371-6f822322ca67")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR068")
 					(unit 1)
@@ -14820,7 +14820,7 @@
 			(uuid "e596342a-c647-4548-91ca-4771ad6d0d30")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D2")
 					(unit 1)
@@ -14897,7 +14897,7 @@
 			(uuid "67130e2e-45ee-4ec9-bd91-ce4edded9fb6")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R4")
 					(unit 1)
@@ -14986,7 +14986,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R11")
 					(unit 1)
@@ -15054,7 +15054,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR043")
 					(unit 1)
@@ -15132,7 +15132,7 @@
 			(uuid "1dc9ea20-f978-4e68-bc50-9a5c9a86e783")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C4")
 					(unit 1)
@@ -15197,7 +15197,7 @@
 			(uuid "b05d5d66-4196-4734-9475-8c9c10044ae2")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR070")
 					(unit 1)
@@ -15291,7 +15291,7 @@
 			(uuid "8903a735-36d2-4e02-a568-dc160a14ea61")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R1")
 					(unit 1)
@@ -15356,7 +15356,7 @@
 			(uuid "22767103-5806-4caa-9956-7f1da714f1d6")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR028")
 					(unit 1)
@@ -15450,7 +15450,7 @@
 			(uuid "fff2d47c-0994-4fe2-b80f-e4e8be08b60b")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R2")
 					(unit 1)
@@ -15515,7 +15515,7 @@
 			(uuid "89e0f15c-6f1d-4768-92f7-c4468e4d0759")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR079")
 					(unit 1)
@@ -15597,7 +15597,7 @@
 			(uuid "5ca003df-2cde-4983-89ce-9732d7c8a34f")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D4")
 					(unit 1)
@@ -15674,7 +15674,7 @@
 			(uuid "9395875b-d421-4341-8bba-dc181ca3f350")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C9")
 					(unit 1)
@@ -15755,7 +15755,7 @@
 			(uuid "e81f65ad-ae6e-48b9-b122-6c1047e822dc")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "Q2")
 					(unit 1)
@@ -15820,7 +15820,7 @@
 			(uuid "51193a6d-3a30-4de5-bce6-431c8693f9b0")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR046")
 					(unit 1)
@@ -15897,7 +15897,7 @@
 			(uuid "74daff1c-6e43-41ed-9241-58656c778e23")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C12")
 					(unit 1)
@@ -15975,7 +15975,7 @@
 			(uuid "4f75bd5f-9b04-4375-bccc-38a602236608")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R26")
 					(unit 1)
@@ -16051,7 +16051,7 @@
 			(uuid "b18db342-023f-4105-84b0-b5bb6fbb4cda")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R18")
 					(unit 1)
@@ -16145,7 +16145,7 @@
 			(uuid "052e3647-a51d-48f1-a083-a90b03bfc864")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D6")
 					(unit 1)
@@ -16209,7 +16209,7 @@
 			(uuid "1e5d4a52-1494-4854-8e87-4a49867de481")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR072")
 					(unit 1)
@@ -16285,7 +16285,7 @@
 			(uuid "62fe4622-1d15-4fad-bd0e-7754fea275ae")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D13")
 					(unit 1)
@@ -16350,7 +16350,7 @@
 			(uuid "a073633b-e898-4018-9ec9-381ba0110987")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#FLG03")
 					(unit 1)
@@ -16428,7 +16428,7 @@
 			(uuid "1ad1efca-7f13-4560-8e4f-2a1d6342d3f7")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "J5")
 					(unit 1)
@@ -16493,7 +16493,7 @@
 			(uuid "e5d7c906-7366-4864-9f33-6706aaa6a239")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#FLG02")
 					(unit 1)
@@ -16569,7 +16569,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR02")
 					(unit 1)
@@ -16634,7 +16634,7 @@
 			(uuid "17906620-d8a1-4628-a5f7-8fc43a6c811f")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR066")
 					(unit 1)
@@ -16730,7 +16730,7 @@
 			(uuid "6f85fa8e-5087-4485-802b-59fee584e103")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C2")
 					(unit 1)
@@ -16796,7 +16796,7 @@
 			(uuid "186853e7-c767-4362-becc-2405a9ed8375")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR048")
 					(unit 1)
@@ -16890,7 +16890,7 @@
 			(uuid "41b8bd34-2a91-49fc-8430-35a99747fc2b")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R19")
 					(unit 1)
@@ -16984,7 +16984,7 @@
 			(uuid "ae46e744-b2b0-4331-846f-3ec34747efcf")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D21")
 					(unit 1)
@@ -17049,7 +17049,7 @@
 			(uuid "408e17c2-fdde-474e-8c42-f5e302f12b4d")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR012")
 					(unit 1)
@@ -17114,7 +17114,7 @@
 			(uuid "6a3476f2-732f-4d6b-8b32-f60857db6dbf")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR069")
 					(unit 1)
@@ -17176,7 +17176,7 @@
 			(uuid "63bbe84f-17f2-48c1-961f-84efc4e241a3")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR078")
 					(unit 1)
@@ -17241,7 +17241,7 @@
 			(uuid "0332f11a-58d7-4df3-ab65-85a213c8ed4c")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR029")
 					(unit 1)
@@ -17317,7 +17317,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR010")
 					(unit 1)
@@ -17382,7 +17382,7 @@
 			(uuid "c34ea978-4437-48f7-aab5-0e34b9e78a4a")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR011")
 					(unit 1)
@@ -17447,7 +17447,7 @@
 			(uuid "be5520eb-123c-464e-b228-a62d05f37de1")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#FLG05")
 					(unit 1)
@@ -17525,7 +17525,7 @@
 			(uuid "b75c5f2c-75a9-4e2f-bdab-e2586a229cc8")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C8")
 					(unit 1)
@@ -17589,7 +17589,7 @@
 			(uuid "18d29eb2-89e9-4d24-9f2f-954492651207")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR09")
 					(unit 1)
@@ -17683,7 +17683,7 @@
 			(uuid "6d9fdbe3-6bc5-4eba-b781-b4ef8c4e432e")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D20")
 					(unit 1)
@@ -17777,7 +17777,7 @@
 			(uuid "7d8010ba-3c75-4bbd-84d3-933074c1375e")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R6")
 					(unit 1)
@@ -17842,7 +17842,7 @@
 			(uuid "7dd456b8-0c0e-4fa6-8c15-c24e79db4b9e")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR056")
 					(unit 1)
@@ -17936,7 +17936,7 @@
 			(uuid "8b7701eb-204a-4105-aabf-e873ad50e497")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D16")
 					(unit 1)
@@ -18001,7 +18001,7 @@
 			(uuid "4345d0c5-38ac-4038-8d7f-8c62bf7dbb5b")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR055")
 					(unit 1)
@@ -18065,7 +18065,7 @@
 			(uuid "8bfbc9d7-6645-4bf3-8516-bedad7198fcc")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR017")
 					(unit 1)
@@ -18146,7 +18146,7 @@
 			(uuid "224955d1-ccf1-451d-8984-882b958686b0")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "Q1")
 					(unit 1)
@@ -18224,7 +18224,7 @@
 			(uuid "4cd196a4-774c-46d5-ab2f-f1d11b5c4da9")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C3")
 					(unit 1)
@@ -18317,7 +18317,7 @@
 			(uuid "ac9eb258-6e3e-41b2-bffa-e6e9a4a5d851")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U4")
 					(unit 1)
@@ -18403,7 +18403,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "BB1")
 					(unit 1)
@@ -18465,7 +18465,7 @@
 			(uuid "48f327ca-a8c4-41c8-9fdb-75e36a656f95")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR063")
 					(unit 1)
@@ -18530,7 +18530,7 @@
 			(uuid "8b2c8c07-a716-4686-a202-c95cbea9caf5")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR07")
 					(unit 1)
@@ -18595,7 +18595,7 @@
 			(uuid "9996a2bd-3713-4c4f-9793-88a637d1b6bc")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR038")
 					(unit 1)
@@ -18689,7 +18689,7 @@
 			(uuid "8ecc0ca0-eac4-4428-abe0-a035a69e4856")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D14")
 					(unit 1)
@@ -18754,7 +18754,7 @@
 			(uuid "00e97c38-9200-4da3-a061-774545e83913")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR026")
 					(unit 1)
@@ -18819,7 +18819,7 @@
 			(uuid "e6c23e19-1169-4eab-8a81-d41f46abba97")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR061")
 					(unit 1)
@@ -18897,7 +18897,7 @@
 			(uuid "125bed58-1eca-4c63-81d0-2fd73ef783ed")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C6")
 					(unit 1)
@@ -18993,7 +18993,7 @@
 			(uuid "1d4af513-26d3-4123-ab1f-72bd77c05c36")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R17")
 					(unit 1)
@@ -19055,7 +19055,7 @@
 			(uuid "3852fbe2-25a9-46f5-b4ca-942ca8f28298")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR05")
 					(unit 1)
@@ -19117,7 +19117,7 @@
 			(uuid "87637f37-7b9f-43c5-868c-e098a952514c")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR022")
 					(unit 1)
@@ -19193,7 +19193,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR049")
 					(unit 1)
@@ -19272,7 +19272,7 @@
 			(uuid "2b75550a-c343-4fac-9d98-55d7b0167273")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "SW2")
 					(unit 1)
@@ -19337,7 +19337,7 @@
 			(uuid "93f06ee3-472d-404c-b1d7-97ec27ffc068")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR052")
 					(unit 1)
@@ -19415,7 +19415,7 @@
 			(uuid "54bc4dad-2463-4991-85f0-8ecec4947b83")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C5")
 					(unit 1)
@@ -19491,7 +19491,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR015")
 					(unit 1)
@@ -19681,7 +19681,7 @@
 			(uuid "60ca5706-d9c7-454d-8dff-d0e9cfdf0fef")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U1")
 					(unit 1)
@@ -19746,7 +19746,7 @@
 			(uuid "ee361a60-42f7-4e36-a197-eb983f464663")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR08")
 					(unit 1)
@@ -19836,7 +19836,7 @@
 			(uuid "f56ca2b3-2326-40eb-8872-6e028f25a86a")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U9")
 					(unit 1)
@@ -19901,7 +19901,7 @@
 			(uuid "5ac80e42-0a60-4173-aeca-b3f95b4db4fc")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR030")
 					(unit 1)
@@ -19995,7 +19995,7 @@
 			(uuid "38ac0cb3-9048-4a2c-a2e9-2077b4a2adc5")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R24")
 					(unit 1)
@@ -20060,7 +20060,7 @@
 			(uuid "04a3be80-e573-41d8-b5e5-0ac3ad6243c5")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR081")
 					(unit 1)
@@ -20198,7 +20198,7 @@
 			(uuid "26fbca00-a015-4ee5-bc1c-a442f4c3a342")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U3")
 					(unit 1)
@@ -20275,7 +20275,7 @@
 			(uuid "fef93031-56fe-41e3-8f5f-0dd600a7c283")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "J2")
 					(unit 1)
@@ -20369,7 +20369,7 @@
 			(uuid "e096d27a-996f-4559-87a3-479885d6f90e")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R8")
 					(unit 1)
@@ -20434,7 +20434,7 @@
 			(uuid "1d503693-0828-49cd-9d7c-794a454d2d7e")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR054")
 					(unit 1)
@@ -20516,7 +20516,7 @@
 			(uuid "19790805-aba2-401c-88f8-8917a8bc8174")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D1")
 					(unit 1)
@@ -20580,7 +20580,7 @@
 			(uuid "4eede95d-528c-4108-b966-cf9194e69a0a")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR058")
 					(unit 1)
@@ -20658,7 +20658,7 @@
 			(uuid "fb98d008-e9cd-408e-acbb-24b2ee936651")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R28")
 					(unit 1)
@@ -20752,7 +20752,7 @@
 			(uuid "19259f58-9f18-40d4-ba26-2367a0f162cb")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D5")
 					(unit 1)
@@ -20838,7 +20838,7 @@
 			(uuid "dcd1f402-74b0-4fed-9c2e-05d9eb78bf7b")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U8")
 					(unit 1)
@@ -20902,7 +20902,7 @@
 			(uuid "a3fd6e07-3afd-4cd2-b9b8-a684e5b13808")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR073")
 					(unit 1)
@@ -20966,7 +20966,7 @@
 			(uuid "62056b89-d6bc-402d-bef0-bd76fe0b082f")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR071")
 					(unit 1)
@@ -21028,7 +21028,7 @@
 			(uuid "cb1f3a0d-15fb-4616-88b0-aaea3dce55d3")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR025")
 					(unit 1)
@@ -21090,7 +21090,7 @@
 			(uuid "deb7e1a0-ba38-4e03-a0a3-93b41c3d8cd7")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR06")
 					(unit 1)
@@ -21181,7 +21181,7 @@
 			(uuid "8ebc3dbf-7f38-47d6-bb96-ad66511f6636")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "J3")
 					(unit 1)
@@ -21275,7 +21275,7 @@
 			(uuid "ba311a72-b5db-4f5b-a1ee-643f1eda0d08")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R5")
 					(unit 1)
@@ -21369,7 +21369,7 @@
 			(uuid "88fb4f6a-a622-40fc-b32a-80081340a404")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D11")
 					(unit 1)
@@ -21433,7 +21433,7 @@
 			(uuid "cea8a86d-706c-41cb-9560-2ee7ce8c67c2")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR050")
 					(unit 1)
@@ -21509,7 +21509,7 @@
 			(uuid "25dde57b-f2cf-4a6b-b3a4-ba7d72e8ee62")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C14")
 					(unit 1)
@@ -21603,7 +21603,7 @@
 			(uuid "a3d61e85-36c0-4e0f-8abd-32397c0b2193")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D9")
 					(unit 1)
@@ -21697,7 +21697,7 @@
 			(uuid "a12192b6-a80c-4572-b61e-15987a8df7b6")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D8")
 					(unit 1)
@@ -21835,7 +21835,7 @@
 			(uuid "bd5c3ec6-9737-4c6c-b5e3-da906e2cc5d2")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "U5")
 					(unit 1)
@@ -21929,7 +21929,7 @@
 			(uuid "3f281a59-7607-4661-8637-199cb366cb58")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D17")
 					(unit 1)
@@ -22018,7 +22018,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R12")
 					(unit 1)
@@ -22082,7 +22082,7 @@
 			(uuid "b1680811-9507-4f89-963f-e7faf084e4d7")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR059")
 					(unit 1)
@@ -22157,7 +22157,7 @@
 			(uuid "13809c12-cf2c-42ff-99ad-181a50d864ee")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "SW1")
 					(unit 1)
@@ -22253,7 +22253,7 @@
 			(uuid "909d0cdc-c688-4f2d-8d8c-175cd9a3fe35")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C1")
 					(unit 1)
@@ -22318,7 +22318,7 @@
 			(uuid "462c5788-7ccd-4bff-873b-96268c392af2")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR035")
 					(unit 1)
@@ -22412,7 +22412,7 @@
 			(uuid "04e74a65-65fc-4882-8d58-ffaddda76a87")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D18")
 					(unit 1)
@@ -22506,7 +22506,7 @@
 			(uuid "d1b4be31-78a3-42e5-9e14-6e56dc761527")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R25")
 					(unit 1)
@@ -22571,7 +22571,7 @@
 			(uuid "b10d862c-f1f7-4085-b5c7-df63d6799b05")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR013")
 					(unit 1)
@@ -22637,7 +22637,7 @@
 			(uuid "2a629635-a7c3-439d-a8d7-99b612f704fe")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#FLG04")
 					(unit 1)
@@ -22715,7 +22715,7 @@
 			(uuid "5e29d511-1709-466b-8ae7-426f497a0e13")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C10")
 					(unit 1)
@@ -22780,7 +22780,7 @@
 			(uuid "67fc2023-d2e1-484f-8a03-e6cc1c6d7c16")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR036")
 					(unit 1)
@@ -22874,7 +22874,7 @@
 			(uuid "fbc0d514-903c-4884-b779-99ff24d4982d")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R20")
 					(unit 1)
@@ -22939,7 +22939,7 @@
 			(uuid "ca463910-00ee-4e02-8287-6e7728309067")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR080")
 					(unit 1)
@@ -23016,7 +23016,7 @@
 			(uuid "4f963b8b-0806-41c7-9036-5773e07a297d")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R15")
 					(unit 1)
@@ -23084,7 +23084,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR01")
 					(unit 1)
@@ -23163,7 +23163,7 @@
 			(uuid "57a13648-bcf2-471a-b060-28031ff36b65")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "SW3")
 					(unit 1)
@@ -23257,7 +23257,7 @@
 			(uuid "31db6bf4-7fad-42f4-a159-479b349741c5")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R30")
 					(unit 1)
@@ -23322,7 +23322,7 @@
 			(uuid "226824b6-bf9d-4cdd-a2d0-cb97eb7a9a2d")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR060")
 					(unit 1)
@@ -23411,7 +23411,7 @@
 					(unit 1)
 				)
 			)
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R10")
 					(unit 1)
@@ -23476,7 +23476,7 @@
 			(uuid "8cedb9a1-1860-457f-bed6-ae16cbafe1a0")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR014")
 					(unit 1)
@@ -23570,7 +23570,7 @@
 			(uuid "2c716c6d-c65a-431a-a2c6-313d5ebfdd8c")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R23")
 					(unit 1)
@@ -23664,7 +23664,7 @@
 			(uuid "3d2e5a77-0b7f-4081-bac5-f685febfa556")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D10")
 					(unit 1)
@@ -23749,7 +23749,7 @@
 			(uuid "65b99cf2-6df7-4e49-83f8-558ebe963523")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D23")
 					(unit 1)
@@ -23814,7 +23814,7 @@
 			(uuid "e9739e67-59f3-4a97-ab5d-7b272224d95a")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR047")
 					(unit 1)
@@ -23876,7 +23876,7 @@
 			(uuid "d5d021e9-c047-4fd7-ab1e-5d59a79e2da3")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR04")
 					(unit 1)
@@ -23941,7 +23941,7 @@
 			(uuid "5be02464-6862-450a-911c-a95cf681182f")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR075")
 					(unit 1)
@@ -24006,7 +24006,7 @@
 			(uuid "15a4bfed-61c4-4e85-87dc-16b22ab09f8f")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#FLG01")
 					(unit 1)
@@ -24071,7 +24071,7 @@
 			(uuid "c6c3c954-4762-4cd0-980f-cc2fa3df70c2")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR057")
 					(unit 1)
@@ -24165,7 +24165,7 @@
 			(uuid "1fadbbbb-f378-4b66-a909-39e7614d15d6")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "D12")
 					(unit 1)
@@ -24230,7 +24230,7 @@
 			(uuid "1529041d-0f6d-4e83-8d6e-c2aae30f1fe8")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR024")
 					(unit 1)
@@ -24306,7 +24306,7 @@
 			(uuid "3054fcd2-7977-4b6b-a992-d119cae6e7d9")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R14")
 					(unit 1)
@@ -24371,7 +24371,7 @@
 			(uuid "f9ed33ae-50e9-4f1d-b9a4-a2270702cd28")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR044")
 					(unit 1)
@@ -24450,7 +24450,7 @@
 			(uuid "7a6c19f2-1f97-489d-be3b-c0034e5aed19")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "J4")
 					(unit 1)
@@ -24526,7 +24526,7 @@
 			(uuid "d044833c-4136-4c47-aebc-b443b5b67b31")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R29")
 					(unit 1)
@@ -24602,7 +24602,7 @@
 			(uuid "5259ed66-a5b8-448f-b081-f9e24a05a22e")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "bz1")
 					(unit 1)
@@ -24696,7 +24696,7 @@
 			(uuid "5bcc22c2-990a-4083-b194-352e078849a1")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R21")
 					(unit 1)
@@ -24774,7 +24774,7 @@
 			(uuid "d4627113-6a36-4536-8cf9-62f417d76193")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C13")
 					(unit 1)
@@ -24868,7 +24868,7 @@
 			(uuid "62021c68-4652-43b4-a992-3c2f0b8d2da7")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R16")
 					(unit 1)
@@ -24946,7 +24946,7 @@
 			(uuid "bba794ff-5751-4048-a593-cad9458ad6cd")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "C11")
 					(unit 1)
@@ -25010,7 +25010,7 @@
 			(uuid "7a80d392-5fca-4ee7-a62b-52866e9dcf75")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR027")
 					(unit 1)
@@ -25104,7 +25104,7 @@
 			(uuid "ba4c1968-0a7b-49f4-863a-62fe5c0d3cd0")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "R9")
 					(unit 1)
@@ -25169,7 +25169,7 @@
 			(uuid "3a9065e8-4465-410f-a21c-6653178e567d")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR067")
 					(unit 1)
@@ -25231,7 +25231,7 @@
 			(uuid "135fbb6f-a425-4662-b1bf-a5913a22184c")
 		)
 		(instances
-			(project "esp32_cam_plugin"
+			(project "2wd_camera_robot_leds"
 				(path "/dbbbba06-7409-4f29-8de0-f03aa8699b3b"
 					(reference "#PWR041")
 					(unit 1)

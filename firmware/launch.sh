@@ -13,7 +13,7 @@
 set -u
 cd "$(dirname "$0")" || exit 1
 
-YAML="esp32_cam_plugin.yaml"
+YAML="2wd_camera_robot_leds.yaml"
 NAME="esp32-cam-plugin"
 ESPHOME_VERSION="${ESPHOME_VERSION:-2026.7.3}"
 VENV="$HOME/esphome-venv"
