@@ -6958,7 +6958,7 @@
 		)
 		(uuid "06816fc9-9e98-4d97-bfc0-78fa25ce4735")
 	)
-	(text "v5.1: R29 isolates the camera clock (IO0) from the buttons. NeoPixels D1-D4 now on VCC. C10 = 3V3 bulk next to the ESP32-CAM. D23 = red power LED on VCC."
+	(text "v5.1: R29 isolates the camera clock (IO0) from the buttons. NeoPixels D1-D4 now on VCC. C14 = 3V3 bulk next to the ESP32-CAM. D23 = red power LED on VCC."
 		(exclude_from_sim no)
 		(at 30.48 236.22 0)
 		(effects
@@ -6969,7 +6969,7 @@
 		)
 		(uuid "91bfa86b-2c64-4cd3-b7b6-961354a9a3b2")
 	)
-	(text "C11-C14: 100 nF at each NeoPixel VDD pin. C11 at D3 and C12 at D4 (front, JLC);\nC13 at D1 and C14 at D2 (back, hand-soldered together with D1/D2, so DNP)."
+	(text "C3-C6: 100 nF at each NeoPixel VDD pin. C3 at D3 and C4 at D4 (front, JLC);\nC5 at D1 and C6 at D2 (back, hand-soldered together with D1/D2, so DNP)."
 		(exclude_from_sim no)
 		(at 236.22 107.95 0)
 		(effects
@@ -18343,7 +18343,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "oled_128x32"
+		(property "Value" "oled_128x64"
 			(at 134.62 143.51 0)
 			(effects
 				(font

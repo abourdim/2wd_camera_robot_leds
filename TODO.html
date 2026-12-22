@@ -37,16 +37,16 @@ button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--borde
 <h2>Before ordering v5.2</h2>
 
 <div class="item"><input type="checkbox" id="fab"><div><div class="t">Regenerate the production files <span class="tag warn">blocking</span></div>
-<div class="d">Run Fabrication Toolkit again. <code>production/</code> was generated before the NeoPixel chain change, so its netlist still has the old data nets.</div></div></div>
+<div class="d">Run Fabrication Toolkit again. The current files have the right copper and nets (checked 2026-12-22), but not the new board name or the moved labels.</div></div></div>
 
 <div class="item"><input type="checkbox" id="revert"><div><div class="t">Reload the files in KiCad</div>
-<div class="d">The schematic and PCB were edited on disk while KiCad had them open. Use File › Revert in both editors before saving anything from KiCad.</div></div></div>
+<div class="d">The schematic and PCB were edited on disk on 2026-12-22. If either is open from before, use File › Revert before saving anything from KiCad.</div></div></div>
 
 <div class="item"><input type="checkbox" id="review"><div><div class="t">Review the autorouted board by hand</div>
 <div class="d">Freerouting placed all tracks. Check especially around U9, Q1–Q3, the motor drivers and the two long NeoPixel data runs (D3 → D4 about 105 mm, D1 → D2 about 99 mm).</div></div></div>
 
-<div class="item"><input type="checkbox" id="commit"><div><div class="t">Commit v5.2</div>
-<div class="d">Nothing from this session is committed yet: battery-protection fix, orders and costing, routing, labels, NeoPixel chain, ERC clean-up.</div></div></div>
+<div class="item"><input type="checkbox" id="commit"><div><div class="t">Commit v5.2 <span class="tag ok">done</span></div>
+<div class="d">Committed 2026-12-22: battery-protection fix, orders and costing, routing, labels, NeoPixel chain, ERC clean-up.</div></div></div>
 
 <h2>Hardware upgrades (chosen ideas)</h2>
 
@@ -86,11 +86,11 @@ button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--borde
 <div class="item"><input type="checkbox" id="flash"><div><div class="t">Flash LED flickers with NeoPixel data</div>
 <div class="d">IO4 also drives the ESP32-CAM's white flash LED. Options: remove the module's flash transistor in the kit instructions, or a 0 Ω option moving the NeoPixel data to IO12 and the buzzer to a PCF8574 pin (fixed-tone beeps only).</div></div></div>
 
-<div class="item"><input type="checkbox" id="switch"><div><div class="t">Check the power switch rating</div>
-<div class="d">U6 (SK12D07VG4) is probably rated about 0.3 A DC but carries two motor drivers plus the ESP32. Confirm on the datasheet; if too low, use a bigger switch or let U6 drive a P-MOSFET gate.</div></div></div>
+<div class="item"><input type="checkbox" id="switch"><div><div class="t">Power switch is under-rated <span class="tag warn">decide before ordering</span></div>
+<div class="d">U6 (SK12D07VG4, C393937) is listed at 0.5 A by JLCPCB and LCSC, but carries two motor drivers plus the ESP32. Use a bigger switch or let U6 drive a P-MOSFET gate.</div></div></div>
 
 <div class="item"><input type="checkbox" id="decap"><div><div class="t">100 nF next to each NeoPixel <span class="tag ok">done</span></div>
-<div class="d">Added C11 (at D3) and C12 (at D4) on the front for JLC, and C13 (at D1) and C14 (at D2) on the back, marked DNP and hand-soldered with D1/D2. All 0805 C314285, from your existing stock of 500. VCC and three displaced tracks re-routed; the 100 nF line on the order and costing pages is now 8 per board.</div></div></div>
+<div class="d">Added C3 (at D3) and C4 (at D4) on the front for JLC, and C5 (at D1) and C6 (at D2) on the back, marked DNP and hand-soldered with D1/D2. All 0805 C314285, from your existing stock of 500. VCC and three displaced tracks re-routed; the 100 nF line on the order and costing pages is now 8 per board.</div></div></div>
 
 <div class="item"><input type="checkbox" id="io2"><div><div class="t">Check the IO2 strap against the L9110</div>
 <div class="d">IO2 must be low or floating to enter programming mode. If the L9110 inputs have pull-ups, serial flashing on the board would fail. Only matters if you flash with the module plugged in.</div></div></div>
