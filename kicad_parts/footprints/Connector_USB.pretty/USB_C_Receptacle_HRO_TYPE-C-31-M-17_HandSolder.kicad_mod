@@ -239,7 +239,7 @@
 	)
 	(pad "S1" thru_hole oval
 		(at -4.32 -3)
-		(size 1 1.7)
+		(size 1.5 2.4)
 		(drill oval 0.5 1.2)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
@@ -248,7 +248,7 @@
 	)
 	(pad "S1" thru_hole oval
 		(at -4.32 0.8)
-		(size 1 1.7)
+		(size 1.5 2.4)
 		(drill oval 0.5 1.2)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
@@ -257,7 +257,7 @@
 	)
 	(pad "S1" thru_hole oval
 		(at 4.32 -3)
-		(size 1 1.7)
+		(size 1.5 2.4)
 		(drill oval 0.5 1.2)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
@@ -266,7 +266,7 @@
 	)
 	(pad "S1" thru_hole oval
 		(at 4.32 0.8)
-		(size 1 1.7)
+		(size 1.5 2.4)
 		(drill oval 0.5 1.2)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")

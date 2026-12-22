@@ -5,7 +5,9 @@
 #   L9110 U2   IA = GPIO13, IB = GPIO2   -> motor A on J1
 #   L9110 U4   IA = GPIO15, IB = GPIO14  -> motor B on J2
 #              (PWM on both inputs; both high = brake)
-#   RGB chain  D3 -> D2 -> D1 -> D4 (TX1812), DIN = GPIO4. The module's white
+#   RGB chain  D3 -> D4 -> D1 -> D2 (XL-5050RGBC-2812B), DIN = GPIO4. D3/D4 are
+#              JLC-fitted and come first, so they work without the hand-soldered
+#              D1/D2 (v5.2 schematic). The module's white
 #              flash LED hangs on the same line and flickers with the data.
 #   Buzzer     BZ1 on GPIO12 (strapping pin: must stay LOW at boot, no pull-up)
 #   I2C        SDA = GPIO3 (U0R), SCL = GPIO1 (U0T) -> UART0, so serial logging off

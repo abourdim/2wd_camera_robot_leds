@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-CAM plugin v5.2: to do</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--border:#dde1e8;--text:#1d2330;--muted:#636b7c;--accent:#2f6fde;--warn:#a86500;--ok:#1f8a5b;--code:#f0f2f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--panel:#161d2e;--border:#273150;--text:#e3e8f5;--muted:#8a93ab;--accent:#7fb0ff;--warn:#f2b84b;--ok:#35c48f;--code:#1f2740}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 18px 64px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:17px;margin:26px 0 8px}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+.item{display:flex;gap:12px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--panel);margin-top:8px}
+.item input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.item.done{opacity:.55}
+.item.done .t{text-decoration:line-through}
+.t{font-weight:600}
+.d{color:var(--muted);font-size:14px;margin-top:2px}
+.d ul{margin:4px 0;padding-left:20px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:0 7px;border-radius:9px;margin-left:6px;vertical-align:2px;border:1px solid var(--border);color:var(--muted)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+#count{font-weight:600}
+button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--text);cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>ESP32-CAM plugin v5.2: to do</h1>
+<p class="muted">From the hardware review session of 2 December 2026. Ticks are saved in this browser only. <span id="count"></span> <button id="reset">Clear ticks</button></p>
+
+<h2>Before ordering v5.2</h2>
+
+<div class="item"><input type="checkbox" id="fab"><div><div class="t">Regenerate the production files <span class="tag warn">blocking</span></div>
+<div class="d">Run Fabrication Toolkit again. <code>production/</code> was generated before the NeoPixel chain change, so its netlist still has the old data nets.</div></div></div>
+
+<div class="item"><input type="checkbox" id="revert"><div><div class="t">Reload the files in KiCad</div>
+<div class="d">The schematic and PCB were edited on disk while KiCad had them open. Use File › Revert in both editors before saving anything from KiCad.</div></div></div>
+
+<div class="item"><input type="checkbox" id="review"><div><div class="t">Review the autorouted board by hand</div>
+<div class="d">Freerouting placed all tracks. Check especially around U9, Q1–Q3, the motor drivers and the two long NeoPixel data runs (D3 → D4 about 105 mm, D1 → D2 about 99 mm).</div></div></div>
+
+<div class="item"><input type="checkbox" id="commit"><div><div class="t">Commit v5.2</div>
+<div class="d">Nothing from this session is committed yet: battery-protection fix, orders and costing, routing, labels, NeoPixel chain, ERC clean-up.</div></div></div>
+
+<h2>Hardware upgrades (chosen ideas)</h2>
+
+<div class="item"><input type="checkbox" id="qwiic"><div><div class="t">Qwiic / STEMMA QT I2C socket <span class="tag">idea 2</span></div>
+<div class="d">Lets children plug in sensors without soldering (distance, motion, colour, servo boards).
+<ul>
+<li>J6: JST SH 1.0 mm 4-pin vertical, BM04B-SRSS-TB, LCSC C160390. Footprint <code>JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical</code>.</li>
+<li>Pins: 1 GND, 2 3V3, 3 SDA = <code>ftdi_tx</code>, 4 SCL = <code>ftdi_rx</code>.</li>
+<li>Vertical entry, so it needs no board edge. Keep it out from under the OLED (BB1).</li>
+</ul></div></div></div>
+
+<div class="item"><input type="checkbox" id="loadshare"><div><div class="t">USB / battery load sharing <span class="tag">idea 5</span></div>
+<div class="d">With USB plugged in the robot runs from USB, so the charger sees only the battery and can finish.
+<ul>
+<li>Q4 AO3401A (C15127): drain on VDDA, source on new net <code>vsys</code>, gate on +5V.</li>
+<li>D24 B5819W SOD-123 (C8598): anode +5V, cathode <code>vsys</code>.</li>
+<li>R31 100 kΩ 0805 (C17407): +5V to GND, pulls the gate low when USB is unplugged.</li>
+<li>U6 pin 2 moves from VDDA to <code>vsys</code>. Add <code>vsys</code> to the Power netclass (0.6 mm).</li>
+<li>Best spot is near J3/U7; the top-front area is crowded, so some tracks there will need re-routing.</li>
+</ul></div></div></div>
+
+<div class="item"><input type="checkbox" id="silk"><div><div class="t">Teaching silkscreen <span class="tag">idea 9</span></div>
+<div class="d"><ul>
+<li>QR code linking to the lesson or firmware page (decide the URL first).</li>
+<li>Power-path labels: USB → charger → battery → switch → 3.3 V.</li>
+<li>LED numbers matching the firmware, so children can find "LED 5" in their code.</li>
+</ul></div></div></div>
+
+<div class="item"><input type="checkbox" id="usbc"><div><div class="t">Stronger USB-C connector <span class="tag">idea 10</span> <span class="tag ok">pads done</span></div>
+<div class="d">Done: J3's four shell-leg pads went from 1.0 × 1.7 mm to 1.5 × 2.4 mm (same 0.5 × 1.2 mm slot), in the project footprint and on the board. The +5V track on the back that ran between the left shell legs was moved to the middle of the gap. Still open: optionally a chassis clip, and J3's 3D model, which is the GCT USB4125 instead of the HRO part. Tick when those are settled.</div></div></div>
+
+<div class="item done-ish"><input type="checkbox" id="boot"><div><div class="t">Motor 2 boot twitch <span class="tag ok">withdrawn</span></div>
+<div class="d">On closer check, IO14 and IO15 both idle high at reset, which makes the L9110 brake, so motor 2 cannot actually move. No change needed; tick to hide.</div></div></div>
+
+<h2>Open review findings</h2>
+
+<div class="item"><input type="checkbox" id="flash"><div><div class="t">Flash LED flickers with NeoPixel data</div>
+<div class="d">IO4 also drives the ESP32-CAM's white flash LED. Options: remove the module's flash transistor in the kit instructions, or a 0 Ω option moving the NeoPixel data to IO12 and the buzzer to a PCF8574 pin (fixed-tone beeps only).</div></div></div>
+
+<div class="item"><input type="checkbox" id="switch"><div><div class="t">Check the power switch rating</div>
+<div class="d">U6 (SK12D07VG4) is probably rated about 0.3 A DC but carries two motor drivers plus the ESP32. Confirm on the datasheet; if too low, use a bigger switch or let U6 drive a P-MOSFET gate.</div></div></div>
+
+<div class="item"><input type="checkbox" id="decap"><div><div class="t">100 nF next to each NeoPixel <span class="tag ok">done</span></div>
+<div class="d">Added C11 (at D3) and C12 (at D4) on the front for JLC, and C13 (at D1) and C14 (at D2) on the back, marked DNP and hand-soldered with D1/D2. All 0805 C314285, from your existing stock of 500. VCC and three displaced tracks re-routed; the 100 nF line on the order and costing pages is now 8 per board.</div></div></div>
+
+<div class="item"><input type="checkbox" id="io2"><div><div class="t">Check the IO2 strap against the L9110</div>
+<div class="d">IO2 must be low or floating to enter programming mode. If the L9110 inputs have pull-ups, serial flashing on the board would fail. Only matters if you flash with the module plugged in.</div></div></div>
+
+<div class="item"><input type="checkbox" id="names"><div><div class="t">Rename the D1–D4 symbol and value <span class="tag ok">value done</span></div>
+<div class="d">The value now reads XL-5050RGBC-2812B in the schematic and on the PCB, which is what the BOM shows. The library symbol is still <code>haksys:led_tx1812db_3528</code>: it lives in your shared library outside the project (<code>D:/work/hardware/kicad/haksys_library</code>), so rename it there if you want.</div></div></div>
+
+<div class="item"><input type="checkbox" id="charge"><div><div class="t">Workshop note: charge with the switch off</div>
+<div class="d">Until load sharing is added, the charger cannot finish while the robot is running; the red LED stays on.</div></div></div>
+</main>
+<script>
+const KEY='esp32-cam-plugin-v5-2-todo';
+const st=JSON.parse(localStorage.getItem(KEY)||'{}');
+const boxes=[...document.querySelectorAll('.item input')];
+function paint(){
+  boxes.forEach(b=>b.closest('.item').classList.toggle('done',b.checked));
+  const n=boxes.filter(b=>b.checked).length;
+  document.getElementById('count').textContent=`${n} of ${boxes.length} done.`;
+}
+boxes.forEach(b=>{b.checked=!!st[b.id];b.addEventListener('change',()=>{st[b.id]=b.checked;localStorage.setItem(KEY,JSON.stringify(st));paint();});});
+document.getElementById('reset').onclick=()=>{boxes.forEach(b=>{b.checked=false;delete st[b.id];});localStorage.setItem(KEY,JSON.stringify(st));paint();};
+paint();
+</script>
+</body>
+</html>

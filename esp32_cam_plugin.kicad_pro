@@ -590,6 +590,18 @@
       {
         "netclass": "Ground",
         "pattern": "GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "BAT_P"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "BAT_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(Q2-D)"
       }
     ]
   },
