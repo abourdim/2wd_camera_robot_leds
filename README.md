@@ -26,7 +26,7 @@ Article (FR/EN/AR), written for v5: <https://abourdim.github.io/wiki/cam-plugin-
 > - The power switch U6 is rated 0.5 A but carries the motors, the ESP32 and the LEDs. This needs a design change first.
 > - The files in `production/` were exported before the project was renamed and the labels were moved. They must be exported again.
 
-Also out of date: the assembly simulator, the interactive BOM and the `mech_*.png` pictures still show v5.1, without the battery protection parts. The full list is in `TODO.html`.
+Also out of date: the assembly simulator, the interactive BOM and `mech_side_view.png` still show v5.1, without the battery protection parts. The full list is in `TODO.html`.
 
 ## Folders
 
@@ -44,7 +44,8 @@ Also out of date: the assembly simulator, the interactive BOM and the `mech_*.pn
 | `laser/` | Laser files. `cut4.svg` is the board-shaped plate, `BallCaster_W420.svg` is the caster template, `gerber_2wd_camera_robot_leds.lbrn2` is the LightBurn project. |
 | `TODO.html`, `session_2026-12-02_hardware_review.html` | What is left to do, and the notes of the v5.2 hardware review. |
 | `2wd_camera_robot_leds.png`, `2wd_camera_robot_leds2.png` | 3D views of the v5.2 board, top and bottom, exported from KiCad. |
-| `chassis.svg`, `mech_*.png` | Chassis outline and older 3D pictures of the robot (v5.1). |
+| `chassis.svg` | Chassis outline. |
+| `mech_3d_view.png`, `mech_side_view.png` | The same v5.2 top view, and an older side view (v5.1). |
 | `routing/` | Freerouting input files (`.dsn`) from the autorouting of the PCB. |
 | `2wd_camera_robot_leds-backups/` | KiCad's automatic backups. Not in git. |
 
